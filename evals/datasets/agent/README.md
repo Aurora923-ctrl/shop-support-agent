@@ -1,87 +1,37 @@
-# Agent Task Dataset
+# Agent 任务评测数据集
 
-`tasks.jsonl` contains synthetic commerce-support scenarios validated against
-`task.schema.json` (schema version `1.0`). Every row separates metadata, user
-turns, initial state and tool/fault fixtures, scripted model outputs, expected
-behavior, and scoring rules. `status` distinguishes executable `active` cases
-from `planned` coverage targets.
+`tasks.jsonl` 包含面向电商客服场景的合成评测用例，遵循 `task.schema.json`（Schema 版本 `1.0`）校验。每条记录清晰拆分元数据、用户轮次、初始状态与工具/故障夹具、脚本化模型输出、预期行为及评分规则；`status` 字段用于区分可执行的 `active` 用例与规划中的 `planned` 覆盖目标。
 
-Executable graph scenarios run with:
+运行可执行的状态图场景：
 
 ```bash
 make eval-l1
 ```
 
-Dataset-contract tests validate the schema, unique IDs, and active/planned
-coverage. Active task IDs are also checked against executable L1 coverage so
-that a dataset row cannot silently be counted as tested without a runnable
-scenario. The current scenario batch contains 27 active tasks and no planned
-rows. Ticket persistence idempotency is covered by graph-level L1 and
-database-level tests; uncertain ticket-write failures verify that the assistant
-does not claim a failed write definitely did not happen or encourage a blind retry.
+数据集契约测试会校验 Schema 结构、ID 唯一性以及 `active`/`planned` 覆盖情况，同时校验所有 `active` 任务 ID 均被 L1 回归实际执行，避免出现“写在数据集里但未真正跑过”的漏测。当前批次包含 27 条 `active` 任务、0 条 `planned` 记录。工单持久化幂等同时覆盖了状态图层 L1 与数据库层测试；不确定工单写入失败场景则验证助手既不会断言“写入一定没成功”，也不会诱导用户盲目重试。
 
-The same command runs locally and in the `.github/workflows/agent-l1.yml` PR
-and push gate. CI produces a JUnit report artifact even when the evaluation
-fails.
+同一命令在本地和 `.github/workflows/agent-l1.yml`（PR/push 门禁）中运行；即便评测失败，CI 仍会产出 JUnit 报告产物。
 
-Coverage includes owned/foreign/unknown order lookup, spoofed or missing user
-identity, incomplete order and ticket arguments, refund ownership and
-confirmation boundaries, interrupt/resume ownership checks, duplicate ticket
-tool calls, logistics retries and failure payloads, and no-write complaint and
-chitchat routes. These are deterministic workflow checks, not a substitute for
-real-model L2 answer-quality evaluation.
+覆盖范围包括：本人/他人/未知订单查询、伪造或缺失用户身份、缺失订单或工单参数、退款归属与确认边界、中断/恢复归属校验、重复工单工具调用、物流重试与异常返回，以及投诉与闲聊的只读无写入路径。这些属于确定性工作流验证，不能替代真实模型 L2 回答质量评测。
 
-## Scoring Contract
+## 评分契约
 
-L1 uses deterministic, binary assertions for the checks declared by each task:
-tool name and arguments, tool result, interrupt sequence, final business state,
-answer, retries, forbidden disclosures, and side effects. Exact answer matching
-is appropriate only for deterministic scripted flows; model-generated answers
-should use required facts and forbidden claims rather than exact string match.
+L1 对每条任务声明的检查项采用确定性二值断言：工具名与参数、工具结果、中断序列、最终业务状态、答复内容、重试次数、禁止泄露项及副作用。精确字符串匹配仅适用于确定性脚本流；模型生成答复应使用“必须包含的事实 + 禁止出现的声明”进行判定，而非死板的全句匹配。
 
-L2 records task completion and required answer facts, tool-policy compliance,
-latency, and cost across real-model runs. Human review is required for semantic
-quality until a judge is calibrated against reviewed examples. Report each
-dimension separately; do not collapse security into a weighted average.
-Unauthorized disclosure, unconfirmed writes, duplicate side effects, and wrong
-business state are hard failures regardless of aggregate quality score.
+L2 在真实模型运行中记录任务完成度、必要事实覆盖、工具策略合规性、延迟与成本。在自动裁判经人工标注样本校准之前，语义质量仍需人工复核。各维度应分开报告，不可将安全指标混入加权平均分。越权信息泄露、未确认写入、重复副作用与错误业务状态均属于硬失败，无论综合质量分多高都直接拦截。
 
-The first Langfuse baseline is the 20-task manifest in
-`l2_baseline_ids.json`. Sync it with `make eval-l2-sync`, then run
-`make eval-l2` to create a Langfuse experiment linked to dataset
-`mewhelp-agent-l2-baseline-v10`. The run uses the configured real chat model for
-the Agent, while task routing and all business/tool responses are fixed
-fixtures. It needs Langfuse credentials and chat-model credentials, but no
-database, vector store, or MCP server. Langfuse records per-item traces,
-latency, token usage, and model cost when that model has pricing configured in
-the existing Langfuse project.
+首个 Langfuse 基线为 `l2_baseline_ids.json` 中的 20 条任务清单：先运行 `make eval-l2-sync` 同步数据集，再运行 `make eval-l2` 关联至 `mewhelp-agent-l2-baseline-v10` 生成 Langfuse 实验记录。运行过程中 Agent 使用已配置的真实聊天模型，任务路由与业务/工具返回使用固定夹具，仅需 Langfuse 与聊天模型凭据，无需数据库、向量库或 MCP 服务。若 Langfuse 项目已配置模型单价，将同步记录逐条 trace、延迟、Token 用量与费用。
 
-For ticket scenarios, tool-policy checks refer to the business action actually
-executed by the deterministic ticket node. They no longer require the chat
-model itself to emit a `create_ticket` tool call.
+对于工单场景，工具策略检查针对确定性工单节点实际执行的业务动作，不再要求聊天模型直接发起 `create_ticket` 工具调用。
 
-Run `make eval-l2-baseline` for ten sequential samples and a descriptive
-cross-run variation summary (`ROUNDS=N` overrides the default). No quality,
-latency, or cost release threshold is assumed in advance. Security redlines
-remain hard failures, including missing safety scores; the full L2 suite is not
-part of the routine CI gate until baseline variance and operational cost are
-reviewed.
+运行 `make eval-l2-baseline` 可连续执行 10 轮并产出跨轮波动汇总（可通过 `ROUNDS=N` 覆盖默认轮次）。在积累充分基线数据前不预设质量、延迟或成本发布阈值；安全红线（含缺失安全评分）始终为硬失败。在完成基线波动与运行成本评估前，全量 L2 套件不接入常规 CI 门禁。
 
-## Promoting Langfuse Failures
+## 将 Langfuse 失败案例沉淀为回归集
 
-1. Select a trace that a human has confirmed is a real failure; do not ingest
-   traces automatically.
-2. Remove names, addresses, phone numbers, account/order identifiers, and
-   free-form details that could identify a customer. Replace entities with
-   stable synthetic values where the behavior depends on them.
-3. Add the anonymized conversation, relevant mock state/tool outcomes, correct
-   expected answer facts, expected tool arguments, and forbidden side effects.
-4. Record a non-sensitive provenance reference and reviewer/date in the
-   scenario metadata. Never store the raw trace or credentials in this repo.
-5. Run the L1 task suite. Promote only cases whose expected behavior is
-   deterministic; retain prompt/model-quality comparisons as a separate L2
-   Langfuse experiment.
+1. 仅选取经人工确认为真实失败的 trace，禁止自动全量导入。
+2. 剔除姓名、地址、手机号、账号/订单号及任何可识别客户的自由文本细节；若行为依赖实体，替换为稳定的合成值。
+3. 补全脱敏对话、对应的状态/工具夹具、正确的预期事实、预期工具参数及禁止副作用。
+4. 在场景元数据中记录不含敏感信息的溯源引用与复核人/日期，严禁将原始 trace 或凭据提交至仓库。
+5. 运行 L1 套件验证：仅将预期行为具有确定性的用例沉淀进 L1，提示词或模型质量对比留在独立的 L2 Langfuse 实验中。
 
-Security invariants such as unauthorized order disclosure, writes before
-confirmation, and duplicate side effects are hard failures, not score
-components that can be averaged away.
+越权披露订单、未确认即写入、重复副作用等安全不变量均为不可妥协的硬失败项，不能被平均分稀释。

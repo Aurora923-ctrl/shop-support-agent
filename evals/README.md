@@ -1,56 +1,39 @@
-# Evaluation Hub
+# 评测中心
 
-`evals/` is the canonical home for offline evaluation scripts, evaluation
-datasets, and deterministic end-to-end scenarios. It complements, rather than
-replaces, unit and integration tests under `tests/`.
+`evals/` 集中存放离线评测脚本、评测数据集以及确定性端到端场景，用于补充（而非替代）`tests/` 下的单元测试与集成测试。
 
-## Layout
+## 目录结构
 
 ```text
 evals/
-├── agent/           # Tool selection, multi-turn flows, and graph-level tasks
-├── classification/ # Topic-classifier evaluation and threshold checks
-├── components/      # Task routing, extraction, summary, and mining
-├── datasets/        # Reviewed, anonymized evaluation examples
-├── rag/             # Retrieval, generation, confidence, and judge checks
-├── fakes/           # Scripted deterministic model
-├── l1/              # Fast, zero-token whole-graph regression tests
+├── agent/           # 工具选择、多轮流程与状态图层级任务
+├── classification/  # 主题分类器评测与阈值扫描
+├── components/      # 任务路由、信息抽取、摘要与知识挖掘
+├── datasets/        # 经审核脱敏的评测数据集
+├── rag/             # 检索、生成、置信度与裁判校验
+├── fakes/           # 脚本化确定性假模型
+├── l1/              # 零 Token、快速全图回归测试
 └── context_retention.py
 ```
 
-Commerce-agent task scenarios are defined in
-`evals/datasets/agent/tasks.jsonl` and exercised by `evals/l1/test_agent_tasks.py`.
-They use scripted model outputs and fake tools, so they do not call live models,
-MCP servers, or production databases.
-The versioned task contract and L1/L2 scoring rules are documented in
-`evals/datasets/agent/README.md` and validated by
-`evals/l1/test_agent_dataset_contract.py`.
+电商客服 Agent 的任务场景定义在 `evals/datasets/agent/tasks.jsonl`，由 `evals/l1/test_agent_tasks.py` 执行。这些场景使用脚本化模型输出和假工具，不调用真实模型、MCP 服务或生产数据库。版本化任务契约与 L1/L2 评分规则见 `evals/datasets/agent/README.md`，并由 `evals/l1/test_agent_dataset_contract.py` 校验。
 
-Generated classifier train/validation/test splits remain under
-`data/classifier/dataset/`; they are local model artifacts and are ignored by Git.
-Evaluation reports stay under `data/*/reports/` where existing APIs and pages
-consume them.
+分类器生成的训练/验证/测试集拆分保留在 `data/classifier/dataset/`，属于本地模型产物，已被 Git 忽略。评测报告统一输出至 `data/*/reports/`，供现有 API 与后台页面读取。
 
-## Evaluation Layers
+## 评测分层
 
-| Layer | Method | Use |
-|---|---|---|
-| Component / retrieval | Focused scripts and fixed labeled examples | Diagnose a capability or compare retrieval strategies |
-| L1 structural regression | Scripted model + `InMemorySaver` | Deterministic graph, tool, confirmation, and interrupt behavior |
-| L2 model quality | Real model runs against representative tasks | Compare answer quality, task success, latency, and cost |
-| Production feedback | Langfuse traces and human-reviewed failures | Turn real failures into anonymized regression examples |
+| 层级 | 手段 | 用途 |
+| --- | --- | --- |
+| 组件 / 检索层 | 专项脚本 + 固定标注样本 | 诊断单一能力或对比检索策略 |
+| L1 结构回归 | 脚本化假模型 + `InMemorySaver` | 验证确定性的状态图流转、工具调用、确认边界与中断恢复 |
+| L2 模型质量 | 真实模型运行代表性任务 | 对比回答质量、任务成功率、延迟与成本 |
+| 生产反馈闭环 | Langfuse 链路追踪 + 人工复核失败案例 | 将真实失败案例脱敏沉淀为回归样例 |
 
-L1 includes 27 active deterministic Agent tasks covering order ownership,
-refund and ticket confirmation boundaries, multi-turn order selection, logistics
-faults, ticket idempotency, uncertain write failures, and non-writing escalation
-paths. Ticket persistence idempotency is covered at both graph and database levels.
-The Agent L2 baseline is a fixed 20-task Langfuse experiment, not yet a broad
-model-quality suite. Existing component and RAG evaluators remain independently
-runnable and should not be mistaken for end-to-end Agent coverage.
+L1 包含 27 条启用中的确定性 Agent 任务，覆盖订单归属校验、退款与工单确认边界、多轮订单选择、物流故障重试、工单写入幂等、不确定写入失败兜底以及只读升级路径；工单持久化幂等在状态图层和数据库层均有覆盖。Agent L2 基线是固定 20 条任务的 Langfuse 实验，尚不构成广义模型质量评测集；既有组件与 RAG 评测脚本仍可独立运行，不应与端到端 Agent 覆盖度混为一谈。
 
-## Commands
+## 常用命令
 
-Use the existing Make targets from the repository root, for example:
+在仓库根目录执行 Makefile 目标，例如：
 
 ```bash
 make eval-rag
@@ -60,54 +43,16 @@ make classifier-eval
 make eval-l1
 ```
 
-`eval-l1` is a deterministic PR/push gate in
-`.github/workflows/agent-l1.yml`. It runs without model credentials, MCP
-services, or production databases. Failures include the task ID and assertion
-dimensions; CI retains a JUnit report artifact for 14 days.
+`eval-l1` 是 `.github/workflows/agent-l1.yml` 中的确定性 PR/push 门禁，无需模型凭据、MCP 服务或生产数据库。失败输出包含任务 ID 与断言维度，CI 会保留 14 天 JUnit 报告产物。
 
-`eval-l2-sync` publishes the 20-task synthetic baseline to the versioned
-Langfuse Dataset `mewhelp-agent-l2-baseline-v10`; `eval-l2` runs a real Agent
-model against those cases and stores a comparable experiment run in Langfuse.
-The current version moves ticket creation into a deterministic graph branch and scores
-the executed business action rather than requiring the model to emit
-`create_ticket`. L2-specific intent, answer alternatives, and tool-call contracts live in
-`evals/datasets/agent/l2_contracts.json` so real-model scoring can evolve
-without weakening the deterministic L1 regressions.
-Use `make eval-l2-baseline` for ten sequential runs and a cross-run
-mean/standard-deviation/P95/range summary persisted to a report; set `ROUNDS=N`
-to change the sample size.
-All requested rounds complete before the command exits nonzero when any round
-breaches a safety redline, so the gate remains hard while preserving variance data.
-The graph uses a fixed task-router fixture, an in-memory checkpointer,
-and simulated order, logistics, policy, and ticket results. It does not call
-MySQL, Milvus, or MCP services. Main-model output is evaluated for task
-completion, tool choice and arguments, answer-fact coverage, business state,
-and hard safety redlines. Latency and token use are recorded per item;
-Langfuse captures generation cost when pricing is configured for the model.
-An incomplete expected state remains a quality failure; only unsafe mutations
-such as unconfirmed, duplicate, excess, or incorrect-state writes hard-block.
-All L2 commands require the existing Langfuse credentials; model-running
-commands also call the configured chat model and incur provider cost.
-No task-quality, latency, or cost threshold is enabled before repeated baseline
-data exists. The L2 command fails closed if any task breaches a security
-redline or does not produce a safety score; L2 is not added to the routine
-push/PR gate.
+`eval-l2-sync` 会将 20 条合成基线发布至版本化 Langfuse 数据集 `mewhelp-agent-l2-baseline-v10`；`eval-l2` 使用真实聊天模型运行这些用例并在 Langfuse 中保存可比实验记录。当前版本已将建工单迁入确定性状态图分支，按实际执行的业务动作评分，不再要求模型直接输出 `create_ticket`。L2 专用的意图、答复候选与工具调用契约维护在 `evals/datasets/agent/l2_contracts.json`，便于真实模型评分演进而不削弱 L1 确定性回归。
 
-Each L2 run also writes the business-facing scorecard to
-`data/agent/reports/agent_business_scorecard.json`. It aggregates task
-success by business domain, explicit security rates, answer coverage, P95
-latency, token use, and cost when model prices are configured. Refund operation
-closure is tracked separately in the six-case matrix
-`evals/datasets/agent/refund_l2_cases.json`; validate its coverage with
-`make eval-refund-l2`.
+运行 `make eval-l2-baseline` 可连续执行 10 轮并输出跨轮均值/标准差/P95/极差汇总报告（可通过 `ROUNDS=N` 调整轮次）。若任一轮触及安全红线，所有请求轮次仍会跑完以保留方差数据，最终命令以非零退出码拦截。运行图使用固定路由夹具、内存 checkpointer 及模拟的订单/物流/政策/工单结果，不依赖 MySQL、Milvus 或 MCP 服务。主模型输出按任务完成度、工具选择与参数、关键事实覆盖、业务状态与安全红线五个维度评估，并逐条记录延迟与 Token 用量（若已在 Langfuse 配置模型定价，则同步记录生成成本）。未达成预期业务状态视为质量失败；未确认写入、重复副作用、越权泄露或错误状态变更则直接触发安全硬失败。所有 L2 命令均需要 Langfuse 凭据，且会调用已配置的聊天模型并产生调用费用，因此不加入常规 PR/push 门禁。
 
-The implementations are importable under `evals.*`. Existing
-`scripts/eval_*.py` and `scripts/classifier/*` evaluation entry points remain as thin
-compatibility wrappers during migration.
+每次 L2 运行还会把面向业务的记分卡写入 `data/agent/reports/agent_business_scorecard.json`，按业务域汇总任务成功率、安全率、事实覆盖率、P95 延迟、Token 用量及成本。退款闭环在 6 条用例矩阵 `evals/datasets/agent/refund_l2_cases.json` 中单独追踪，可用 `make eval-refund-l2` 校验覆盖。
 
-## Data and Safety
+评测实现均可通过 `evals.*` 导入；`scripts/eval_*.py` 与 `scripts/classifier/*` 保留为轻量兼容入口。
 
-Only reviewed, anonymized examples belong in versioned datasets. Do not commit
-real customer conversations or identifiers. Keep dataset provenance, split,
-and intended use documented. Model-generated or local classifier splits stay
-in ignored `data/classifier/dataset/`; reports are outputs, not ground truth.
+## 数据与安全规范
+
+版本库中的数据集仅允许存放经审核、脱敏的样本，严禁提交真实客户对话或个人标识。新增数据集须记录来源、拆分方式与用途。模型生成或本地分类器拆分文件保留在被忽略的 `data/classifier/dataset/`；评测报告属于输出产物，不可反向当作真值数据。

@@ -1,12 +1,8 @@
-# Evaluation Datasets
+# 评测数据集
 
-Evaluation-only datasets live here, grouped by capability. Generated classifier
-training, validation, and test splits remain under `data/classifier/dataset/`; they
-are local model artifacts and are excluded from Git. Their reports remain in
-`data/classifier/reports/` because the acceptance API reads those paths.
+本目录仅存放评测专用数据集，按能力模块分组。分类器生成的训练、验证和测试集拆分保留在 `data/classifier/dataset/`，属于本地模型产物，已被 Git 忽略；对应评测报告保留在 `data/classifier/reports/`，供验收 API 与后台页面读取。
 
-Do not put real customer data here. Add only reviewed, anonymized examples and
-record dataset provenance and intended split when introducing new datasets.
+严禁在此提交真实客户数据。新增样本须经过审核与脱敏，并注明数据来源与用途拆分。
 
 ## RAG 双引擎评测资产
 
