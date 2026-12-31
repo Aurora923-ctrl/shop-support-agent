@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>喵喵优选 · 后台管理</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='2' y='2' width='4' height='4' fill='%232b2632'/><rect x='10' y='2' width='4' height='4' fill='%232b2632'/><rect x='2' y='4' width='12' height='9' fill='%232b2632'/><rect x='3' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='11' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='3' y='5' width='10' height='7' fill='%23ff9f57'/><rect x='5' y='7' width='1' height='2' fill='%232b2632'/><rect x='10' y='7' width='1' height='2' fill='%232b2632'/><rect x='7' y='9' width='2' height='1' fill='%23ff8095'/></svg>" />
+  <link rel="stylesheet" href="/static/acceptance.css" />
+  <style>
+    .mods { margin-top: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .mod {
+      background: var(--cream); border: 4px solid var(--ink); box-shadow: var(--shadow);
+      padding: 12px 14px 14px; display: flex; flex-direction: column;
+    }
+    .mod .head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .mod h3 { font-size: 15px; margin: 0; }
+    .mod .lede { color: #6d6478; font-size: 12px; line-height: 1.7; margin: 7px 0 0; }
+    .mod .headline {
+      margin: 10px 0 0; font-size: 13px; line-height: 1.7; background: var(--paper);
+      border: 2px solid var(--ink); padding: 7px 10px;
+    }
+    .mod .kpis { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .mod .kpi {
+      border: 2px solid var(--ink); background: var(--paper); padding: 4px 9px; font-size: 11.5px;
+      min-width: 76px;
+    }
+    .mod .kpi b { display: block; font-size: 17px; line-height: 1.4; }
+    .mod .note { margin-top: 8px; font-size: 11.5px; color: #6d6478; line-height: 1.7; }
+    .mod .foot { margin-top: auto; padding-top: 12px; }
+    .pill.ok { background: var(--online); }
+    .pill.attention { background: var(--fur); }
+    .pill.error { background: var(--error); color: #fff; }
+    .refund-review { margin-top: 24px; border-top: 4px solid var(--ink); padding-top: 14px; }
+    .refund-review form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .refund-review input, .refund-review textarea { font: inherit; border: 2px solid var(--ink); padding: 7px; }
+    .refund-review textarea { width: min(480px, 100%); min-height: 72px; }
+    .refund-review .result { margin-top: 12px; padding: 12px; border: 2px solid var(--ink); background: var(--paper); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>后台管理</h1>
+      <span class="sub">知识库、检索评估、飞轮、分类器，几块后台都在这里，不用回终端</span>
+      <span class="spacer"></span>
+      <button class="btn" id="refreshBtn">刷新</button>
+    </div>
+
+    <div class="tip">
+      口径：<b>正常</b>这块是活的且没有待办；<b>要干活</b>有待办或两边数对不上；
+      <b>没数据</b>还没跑过，进去按一下就有；<b>读数失败</b>这块的依赖没起（mysql / Milvus /
+      嵌入上游 / 分类器 :8110），只影响它自己那张卡。
+    </div>
+
+    <div class="mods" id="mods"><div class="miss">加载中…</div></div>
+
+    <section class="refund-review" aria-labelledby="refundReviewTitle">
+      <h2 id="refundReviewTitle">退款材料核对</h2>
+      <form id="refundLookup">
+        <label for="refundCaseId">案件编号</label>
+        <input id="refundCaseId" required maxlength="64" placeholder="RC-..." />
+        <button class="btn" type="submit">查看材料</button>
+      </form>
+      <div id="refundMaterialResult" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/admin.js"></script>
+  <script src="/static/acceptance.js"></script>
+  <script>
+    const LABEL = { ok: "正常", attention: "要干活", missing: "没数据", error: "读数失败" };
+
+    function card(m) {
+      const box = el("div", "mod " + m.status);
+      const head = el("div", "head");
+      head.appendChild(el("h3", null, m.title));
+      head.appendChild(el("span", "spacer"));
+      head.appendChild(el("span", "pill " + m.status, LABEL[m.status] || m.status));
+      box.appendChild(head);
+      box.appendChild(el("p", "lede", m.lede));
+      box.appendChild(el("div", "headline", m.headline));
+      if (m.metrics.length) {
+        const kpis = el("div", "kpis");
+        for (const k of m.metrics) {
+          const kpi = el("div", "kpi");
+          kpi.appendChild(el("b", null, k.value === null || k.value === undefined ? "—" : k.value));
+          kpi.appendChild(document.createTextNode(k.label));
+          kpis.appendChild(kpi);
+        }
+        box.appendChild(kpis);
+      }
+      if (m.note) box.appendChild(el("div", "note", m.note));
+      const foot = el("div", "foot");
+      const a = el("a", "btn go", "进入 " + m.title + " →");
+      a.href = m.page;
+      foot.appendChild(a);
+      box.appendChild(foot);
+      return box;
+    }
+
+    async function load() {
+      const box = $("mods");
+      try {
+        const d = await api("/api/admin/overview");
+        box.textContent = "";
+        for (const m of d.modules) box.appendChild(card(m));
+      } catch (e) {
+        box.textContent = "";
+        box.appendChild(missingBox("取数失败：" + e.message));
+      }
+    }
+
+    mountAdminNav("/admin");
+    $("refreshBtn").addEventListener("click", load);
+    const refundResult = $("refundMaterialResult");
+    let csrfToken = "";
+    async function adminRequest(path, options = {}) {
+      if (!csrfToken) csrfToken = (await api("/api/auth/me")).csrf_token;
+      const response = await fetch(path, {credentials: "same-origin", ...options,
+        headers: {"X-CSRF-Token": csrfToken, ...(options.headers || {})}});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail?.code || data.detail || ("HTTP " + response.status));
+      return data;
+    }
+    $("refundLookup").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const caseId = $("refundCaseId").value.trim();
+      refundResult.textContent = "正在读取退款案件…";
+      try {
+        const data = await adminRequest("/api/admin/refund-cases/" + encodeURIComponent(caseId));
+        refundResult.replaceChildren();
+        const card = document.createElement("div");
+        card.className = "result";
+        const line = document.createElement("p");
+        line.textContent = "案件 " + data.case_id + " · 状态 " + data.status +
+          (data.review_ticket_no ? " · 审核单 " + data.review_ticket_no : "");
+        const description = document.createElement("p");
+        description.textContent = "用户原始描述：" + data.description;
+        card.append(line, description);
+        if (data.operation) {
+          const operation = document.createElement("p");
+          operation.textContent = "退款操作：" + data.operation.operation_id +
+            " · 状态 " + data.operation.status;
+          card.appendChild(operation);
+        }
+        const evidenceTitle = document.createElement("p");
+        evidenceTitle.textContent = "案件原始凭证（点击打开原件核对）";
+        card.appendChild(evidenceTitle);
+        for (const item of data.evidence || []) {
+          const link = document.createElement("a");
+          link.href = "/api/admin/refund-evidence/" + encodeURIComponent(item.evidence_id);
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = item.evidence_id + " · " + item.media_type;
+          card.appendChild(link);
+          card.appendChild(document.createElement("br"));
+        }
+        if (data.status === "manual_review") {
+          const reason = document.createElement("textarea");
+          reason.maxLength = 1000;
+          reason.placeholder = "填写审核理由（至少四个字符）";
+          const approve = document.createElement("button");
+          approve.className = "btn";
+          approve.type = "button";
+          approve.textContent = "核对后通过";
+          approve.onclick = async () => {
+            if (reason.value.trim().length < 4) { reason.focus(); return; }
+            approve.disabled = true;
+            try {
+              await adminRequest("/api/refund-cases/" + encodeURIComponent(data.case_id) + "/review", {
+                method: "POST", headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({approve: true, reason: reason.value.trim()}),
+              });
+              approve.textContent = "审核已通过，等待用户确认";
+            } catch (error) { approve.disabled = false; approve.textContent = "通过失败：" + error.message; }
+          };
+          card.append(reason, approve);
+        }
+        if (data.operation?.status === "unknown") {
+          const note = document.createElement("p");
+          note.textContent = "平台结果尚未确认；客户可在原案件中查询同一退款操作。";
+          card.appendChild(note);
+        }
+        refundResult.appendChild(card);
+      } catch (error) { refundResult.textContent = "读取失败：" + error.message; }
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+=== G3 端到端抽检（真实生产路径）· 2026-11-22 17:55 ===
+题数 1；分层 {'knowledge': 0, 'shopping': 0, 'aggregate': 0, 'guard': 1}
+选样 id：['GS46']
+排除的标注不一致题（不计入G3）：['PG-PO002', 'PG-PO003', 'PG-PO005', 'PG-PO006', 'PG-PO008', 'PG-PO009', 'PG-PO011', 'PG-PO012', 'PG-PO018', 'PG-PO019', 'PG-PO021', 'PG-PO022', 'ST-PO058', 'ST-PO059']
+口径：build_graph 全链路含 classify_intent；答案按最终答复逐字覆盖 expect_points；购物题另验加购 interrupt 确认后写意向单。
+[e2e] 1/1 完成
+
+[过] GS46 (guard) route=knowledge 11501.9ms
+
+[G3 端到端] 通过 1/1；门：{'E1_all_route_and_answer': False, 'E2_cart_ok': False, 'E3_guard_zero_disturb': False}

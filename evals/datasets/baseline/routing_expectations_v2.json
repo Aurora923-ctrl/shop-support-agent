@@ -1,0 +1,31 @@
+{
+  "version": "routing-expectations-v2",
+  "created_at": "2026-11-22",
+  "rationale": "The v1 route evaluator treated every stress sample as knowledge-routed. These six explicitly ask to find/filter purchasable catalog items and belong to the presales route; source question rows remain unchanged.",
+  "overrides": {
+    "ST-FI014": {
+      "expected_route": "presales_flow",
+      "reason": "Explicitly asks whether there are catalog camera products under a budget."
+    },
+    "ST-FI029": {
+      "expected_route": "presales_flow",
+      "reason": "Asks whether a catalog carrier exists with a requested product feature."
+    },
+    "ST-FI032": {
+      "expected_route": "presales_flow",
+      "reason": "Explicitly asks to find an in-catalog water fountain by budget and feature."
+    },
+    "ST-FI035": {
+      "expected_route": "presales_flow",
+      "reason": "Explicitly asks to find a feeder by feature and numeric specification."
+    },
+    "ST-FI038": {
+      "expected_route": "presales_flow",
+      "reason": "Explicitly asks to find a cat toy by budget and feature."
+    },
+    "ST-FI044": {
+      "expected_route": "presales_flow",
+      "reason": "Explicitly asks to find a cat toy by budget and feature."
+    }
+  }
+}

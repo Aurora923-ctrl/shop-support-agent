@@ -1,0 +1,51 @@
+.venv/
+venv/
+.cache/
+__pycache__/
+*.pyc
+.env
+# .env 的各种变体(备份、按环境分的副本)同样含真实密钥,必须一起挡住。
+# 只放行 .env.example —— 它是对外发布的模板,里面只有占位符。
+.env.*
+!.env.example
+.pytest_cache/
+.superpowers/
+data/*.db*
+data/*.sqlite*
+dev-notes/
+log/
+logs/
+*.pid
+data/classifier/*
+!data/classifier/reports
+
+# 运行日志:后台页发起的作业与 dev.sh 启动日志,本地产物不入库
+data/*.log
+data/rag_eval/*.log
+data/refund-evidence/
+
+# 个人工作记忆/日记(私人内容)与临时探针、网页剪藏,不入库
+.workbuddy/
+tmp-*
+
+# IDE 配置目录
+.idea/
+
+# 本地工具与 pytest 临时目录
+.codex/
+.pytest-tmp/
+.pytest-tmp-local/
+
+# 压测/调试临时输出
+locust_*.txt
+order_direct_out*.txt
+
+# 本地产物与辅助脚本（不入库）
+artifacts/
+tools/
+
+# 本地临时产物：PDF 手册草稿、分类器本地数据集副本，以及被拉平的 pytest 临时目录
+tmp/
+output/
+mewhelp-classifier-dataset/
+*pytest-tmp-local/

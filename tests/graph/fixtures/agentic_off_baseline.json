@@ -1,0 +1,90 @@
+{
+ "strong": {
+  "answer": "猫砂盆可抽出集便仓清理[1]。",
+  "evidence_strong": true,
+  "evidence_confidence": 0.7033,
+  "fallback_source": "",
+  "evidence": "[1] 猫砂盆怎么清理: 智能猫砂盆可直接抽出集便仓清理。\n[2] 运费怎么算: 订单满99元包邮。",
+  "citations": [
+   {
+    "n": 1,
+    "id": 1,
+    "section_path": "商品手册/清洁",
+    "question": "猫砂盆怎么清理",
+    "answer": "智能猫砂盆可直接抽出集便仓清理。",
+    "content_type": "faq"
+   },
+   {
+    "n": 2,
+    "id": 2,
+    "section_path": "政策/运费",
+    "question": "运费怎么算",
+    "answer": "订单满99元包邮。",
+    "content_type": "policy"
+   }
+  ],
+  "trace": {
+   "route": "knowledge",
+   "execution_route": "knowledge",
+   "route_reason": "domain=product,read_only",
+   "direct_query_shadow_eligible": false,
+   "direct_query_shadow_reason": "action_not_check_status",
+   "direct_query_shadow": true,
+   "presales_shadow_eligible": false,
+   "presales_shadow": false,
+   "forced_rag": true,
+   "evidence_confidence": 0.7033,
+   "confidence_signals": {
+    "top1_score": 0.9,
+    "valid_count": 2,
+    "margin": 0.1,
+    "key_clause_hit": true
+   },
+   "confidence": "strong"
+  },
+  "low_conf": []
+ },
+ "weak": {
+  "answer": "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+  "evidence_strong": false,
+  "evidence_confidence": 0.07,
+  "fallback_source": "retrieval_low_conf",
+  "evidence": "",
+  "citations": [],
+  "trace": {
+   "route": "fallback",
+   "execution_route": "knowledge",
+   "route_reason": "domain=product,read_only",
+   "direct_query_shadow_eligible": false,
+   "direct_query_shadow_reason": "action_not_check_status",
+   "direct_query_shadow": true,
+   "presales_shadow_eligible": false,
+   "presales_shadow": false,
+   "forced_rag": true,
+   "evidence_confidence": 0.07,
+   "confidence_signals": {
+    "top1_score": 0.1,
+    "valid_count": 0,
+    "margin": 0.1,
+    "key_clause_hit": false
+   },
+   "confidence": "weak"
+  },
+  "low_conf": [
+   {
+    "cid": 100,
+    "raw": "怎么注销账号",
+    "source": "retrieval_low_conf",
+    "reason": "evidence_confidence=0.070 signals={\"top1_score\": 0.1, \"valid_count\": 0, \"margin\": 0.1, \"key_clause_hit\": false}",
+    "retrieved_chunks": [
+     {
+      "question": "无关条目",
+      "answer": "与问题无关的内容。",
+      "rerank_score": 0.1,
+      "section_path": "杂项"
+     }
+    ]
+   }
+  ]
+ }
+}

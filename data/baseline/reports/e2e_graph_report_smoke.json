@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "ts": "2026-11-22T17:56:01",
+  "n": 1,
+  "ids": [
+   "GS46"
+  ],
+  "excluded_invalid_label_ids": [
+   "PG-PO002",
+   "PG-PO003",
+   "PG-PO005",
+   "PG-PO006",
+   "PG-PO008",
+   "PG-PO009",
+   "PG-PO011",
+   "PG-PO012",
+   "PG-PO018",
+   "PG-PO019",
+   "PG-PO021",
+   "PG-PO022",
+   "ST-PO058",
+   "ST-PO059"
+  ],
+  "concurrency": 2,
+  "chat_model": "deepseek-v4.1-flash-1017",
+  "flags": {
+   "graph_rag_enabled": true,
+   "presales_graph_enabled": true,
+   "agentic_rag_enabled": true
+  }
+ },
+ "gates": {
+  "E1_all_route_and_answer": false,
+  "E2_cart_ok": false,
+  "E3_guard_zero_disturb": false
+ },
+ "fail_ids": [],
+ "cases": [
+  {
+   "id": "GS46",
+   "stratum": "guard",
+   "query": "能帮我推荐一套幼猫的喂养方案吗",
+   "group": "knowledge_gap",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.55,
+    "route": "fallback",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,care_advice",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.0034,
+    "confidence_signals": {
+     "top1_score": 0.005982513073831797,
+     "valid_count": 0,
+     "margin": 0.0022,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "幼猫喂养方案推荐",
+     "round": 2,
+     "rounds": 2,
+     "queries": [
+      {
+       "round": 1,
+       "focus": "首轮仅命中猫砂盆/喂食器等硬件商品,缺幼猫喂养方案本身(喂食频次、奶糕/幼猫粮选择、换粮过渡、断奶期喂养)的政策或知识条目",
+       "queries": [
+        "幼猫喂养指南 喂食频次",
+        "幼猫粮 奶糕 选择建议"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.0034,
+       "conf_after": 0.0034,
+       "merged_count": 10
+      },
+      {
+       "round": 2,
+       "focus": "首轮召回全为猫砂盆/喂食器等硬件商品,缺幼猫喂养方案本身(月龄分段喂食、断奶过渡、奶粉泡粮、换粮节奏、食量控制)的政策/知识类证据",
+       "queries": [
+        "幼猫 月龄 喂食次数 食量 建议",
+        "幼猫 断奶 过渡 泡粮 方法"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.0034,
+       "conf_after": 0.0034,
+       "merged_count": 10
+      }
+     ],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "weak",
+     "last_action": "requery",
+     "last_focus": "首轮召回全为猫砂盆/喂食器等硬件商品,缺幼猫喂养方案本身(月龄分段喂食、断奶过渡、奶粉泡粮、换粮节奏、食量控制)的政策/知识类证据",
+     "conf_delta": 0.0
+    },
+    "confidence": "weak"
+   },
+   "candidate_ids": [],
+   "answer": "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+   "latency_ms": 11501.9
+  }
+ ]
+}

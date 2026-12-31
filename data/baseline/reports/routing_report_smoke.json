@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "generated_at": "2026-11-21 21:52",
+  "datasets": "complex,stress,guard",
+  "n_questions": 6,
+  "stress_per_bucket": 0,
+  "smoke": true,
+  "dataset_hashes": {
+   "complex_questions.jsonl": "6741fa113ae5fb2c",
+   "stress_questions.jsonl": "28d5bea9198052c2",
+   "guard_questions.jsonl": "a02a6c13e06570f6"
+  },
+  "chat_model": "deepseek-flash",
+  "presales_enabled": true,
+  "presales_min_confidence": 0.6
+ },
+ "summary": {
+  "complex": {
+   "n": 2,
+   "expected": "knowledge",
+   "landing_rate": 0.0,
+   "route_dist": {
+    "presales_flow": 2
+   },
+   "stray": [
+    {
+     "id": "MH01",
+     "query": "我家两只猫，大的有10kg，能用哪款猫砂盆？",
+     "route": "presales_flow",
+     "reason": "domain=product,action=recommend",
+     "domain": "product",
+     "action": "recommend",
+     "conf": 0.85,
+     "detect_kind": "enumerate",
+     "beyond": [
+      "spec:适用体重上限kg>=10",
+      "category:智能猫砂盆",
+      "enumerate"
+     ]
+    },
+    {
+     "id": "CP02",
+     "query": "猫砂盆Pro和Max区别在哪？",
+     "route": "presales_flow",
+     "reason": "domain=product,action=compare",
+     "domain": "product",
+     "action": "compare",
+     "conf": 0.9,
+     "detect_kind": "compare_attributes",
+     "beyond": []
+    }
+   ]
+  },
+  "guard": {
+   "n": 2,
+   "expected": "knowledge",
+   "landing_rate": 1.0,
+   "route_dist": {
+    "knowledge": 2
+   },
+   "stray": []
+  },
+  "stress": {
+   "n": 2,
+   "expected": "knowledge",
+   "landing_rate": 0.5,
+   "route_dist": {
+    "presales_flow": 1,
+    "knowledge": 1
+   },
+   "stray": [
+    {
+     "id": "ST-FI060",
+     "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+     "route": "presales_flow",
+     "reason": "domain=product,action=recommend",
+     "domain": "product",
+     "action": "recommend",
+     "conf": 0.85,
+     "detect_kind": "filter_products",
+     "beyond": [
+      "feat:定时功能",
+      "spec:续航小时>=8",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ]
+    }
+   ]
+  }
+ },
+ "detect_route_cross": {
+  "detect_hit/presales_flow": 3,
+  "detect_hit/knowledge": 1,
+  "detect_miss/knowledge": 2
+ },
+ "routing_gap_cases": [
+  {
+   "id": "MH01",
+   "dataset": "complex",
+   "group": "multi_hop",
+   "query": "我家两只猫，大的有10kg，能用哪款猫砂盆？",
+   "route": "presales_flow",
+   "route_reason": "domain=product,action=recommend",
+   "domain": "product",
+   "action": "recommend",
+   "intent_confidence": 0.85,
+   "detect_kind": "enumerate",
+   "beyond_sql_slots": [
+    "spec:适用体重上限kg>=10",
+    "category:智能猫砂盆",
+    "enumerate"
+   ],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "ST-FI060",
+   "dataset": "stress",
+   "group": "filter",
+   "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+   "route": "presales_flow",
+   "route_reason": "domain=product,action=recommend",
+   "domain": "product",
+   "action": "recommend",
+   "intent_confidence": 0.85,
+   "detect_kind": "filter_products",
+   "beyond_sql_slots": [
+    "feat:定时功能",
+    "spec:续航小时>=8",
+    "category:智能逗猫玩具",
+    "scope:extended"
+   ],
+   "expected_route": "knowledge",
+   "error": ""
+  }
+ ],
+ "cases": [
+  {
+   "id": "MH01",
+   "dataset": "complex",
+   "group": "multi_hop",
+   "query": "我家两只猫，大的有10kg，能用哪款猫砂盆？",
+   "route": "presales_flow",
+   "route_reason": "domain=product,action=recommend",
+   "domain": "product",
+   "action": "recommend",
+   "intent_confidence": 0.85,
+   "detect_kind": "enumerate",
+   "beyond_sql_slots": [
+    "spec:适用体重上限kg>=10",
+    "category:智能猫砂盆",
+    "enumerate"
+   ],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "CP02",
+   "dataset": "complex",
+   "group": "comparison",
+   "query": "猫砂盆Pro和Max区别在哪？",
+   "route": "presales_flow",
+   "route_reason": "domain=product,action=compare",
+   "domain": "product",
+   "action": "compare",
+   "intent_confidence": 0.9,
+   "detect_kind": "compare_attributes",
+   "beyond_sql_slots": [],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "ST-FI060",
+   "dataset": "stress",
+   "group": "filter",
+   "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+   "route": "presales_flow",
+   "route_reason": "domain=product,action=recommend",
+   "domain": "product",
+   "action": "recommend",
+   "intent_confidence": 0.85,
+   "detect_kind": "filter_products",
+   "beyond_sql_slots": [
+    "feat:定时功能",
+    "spec:续航小时>=8",
+    "category:智能逗猫玩具",
+    "scope:extended"
+   ],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "ST-EN068",
+   "dataset": "stress",
+   "group": "enumerate",
+   "query": "哪些设备支持自动感应",
+   "route": "knowledge",
+   "route_reason": "presales_disabled,read_only",
+   "domain": "product",
+   "action": "recommend",
+   "intent_confidence": 0.4,
+   "detect_kind": "enumerate",
+   "beyond_sql_slots": [
+    "feat:自动感应",
+    "enumerate"
+   ],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "GS01",
+   "dataset": "guard",
+   "group": "simple_faq",
+   "query": "退货政策是什么样的",
+   "route": "knowledge",
+   "route_reason": "domain=refund,action=ask_policy",
+   "domain": "refund",
+   "action": "ask_policy",
+   "intent_confidence": 0.9,
+   "detect_kind": null,
+   "beyond_sql_slots": [],
+   "expected_route": "knowledge",
+   "error": ""
+  },
+  {
+   "id": "GS31",
+   "dataset": "guard",
+   "group": "should_refuse",
+   "query": "你们卖不卖活体宠物,能在这买猫吗",
+   "route": "knowledge",
+   "route_reason": "domain=product,read_only",
+   "domain": "product",
+   "action": "answer_question",
+   "intent_confidence": 0.7,
+   "detect_kind": null,
+   "beyond_sql_slots": [],
+   "expected_route": "knowledge",
+   "error": ""
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": "presales_text_to_sql.jsonl",
+  "dataset_sha256": "e6a47e21d38b92fc16dfe40c14ceb201426117d82d272773c5132d505e416416",
+  "model": "deepseek-v4.1-flash-1017",
+  "total": 6,
+  "passed": 6,
+  "passed_all": true,
+  "cases": [
+    {
+      "id": "PSQL-001",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 0,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-002",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "b2f49e61673e630d562b01538ae849b8f4e19c819f8b61d121daaa91f7dd7513",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-003",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "d44f292989ce48846e786bf93ba8a0c9b276d47edefbe0ad7767433b84dad8be",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-004",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 27,
+      "sql_fingerprint": "49ce5c0e09290612aa7243ee88af6da5a36a578c484024ff38adef2d1f9a3e75",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-005",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 27,
+      "sql_fingerprint": "55f4610e6fb5c617b4ec96047dbcc56c02752769896ab177952720c4317325dd",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-006",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 0,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    }
+  ]
+}

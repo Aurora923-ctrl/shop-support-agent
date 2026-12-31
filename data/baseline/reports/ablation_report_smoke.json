@@ -1,0 +1,1662 @@
+{
+ "meta": {
+  "ts": "2026-11-22T15:29:27",
+  "n": 3,
+  "arms": [
+   "T",
+   "T_cal",
+   "L",
+   "G",
+   "B"
+  ],
+  "concurrency": 3,
+  "threshold": 0.26,
+  "t_cal_threshold": 0.25,
+  "hashes": {
+   "complex_questions.jsonl": "6741fa113ae5fb2c",
+   "stress_questions.jsonl": "28d5bea9198052c2",
+   "guard_questions.jsonl": "a02a6c13e06570f6"
+  },
+  "chat_model": "deepseek-v4.1-flash-1017",
+  "graph_config": {
+   "timeout_ms": 800,
+   "max_rows": 50
+  }
+ },
+ "aggs": {
+  "T": {
+   "complex": {
+    "overall": {},
+    "groups": {}
+   },
+   "stress": {
+    "overall": {
+     "n": 2,
+     "section_recall": 0.682,
+     "point_coverage": 0.682,
+     "top1_fact_coverage": 0.515,
+     "refusal_rate": 0.5,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.5,
+     "pass_rate": 0.5,
+     "avg_latency_ms": 1596.9
+    },
+    "groups": {
+     "enumerate": {
+      "n": 1,
+      "section_recall": 0.364,
+      "point_coverage": 0.364,
+      "top1_fact_coverage": 0.03,
+      "refusal_rate": 1.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 0.0,
+      "avg_latency_ms": 1329.3
+     },
+     "filter": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 1.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 1864.6
+     }
+    }
+   },
+   "guard": {
+    "overall": {
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 1445.4
+    },
+    "groups": {
+     "simple_faq": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 1445.4
+     }
+    }
+   }
+  },
+  "T_cal": {
+   "complex": {
+    "overall": {},
+    "groups": {}
+   },
+   "stress": {
+    "overall": {
+     "n": 2,
+     "section_recall": 0.682,
+     "point_coverage": 0.682,
+     "top1_fact_coverage": 0.515,
+     "refusal_rate": 0.5,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.5,
+     "pass_rate": 0.5,
+     "avg_latency_ms": 1596.9
+    },
+    "groups": {
+     "enumerate": {
+      "n": 1,
+      "section_recall": 0.364,
+      "point_coverage": 0.364,
+      "top1_fact_coverage": 0.03,
+      "refusal_rate": 1.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 0.0,
+      "avg_latency_ms": 1329.3
+     },
+     "filter": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 1.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 1864.6
+     }
+    }
+   },
+   "guard": {
+    "overall": {
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 1445.4
+    },
+    "groups": {
+     "simple_faq": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 1445.4
+     }
+    }
+   }
+  },
+  "L": {
+   "complex": {
+    "overall": {},
+    "groups": {}
+   },
+   "stress": {
+    "overall": {
+     "n": 2,
+     "section_recall": 0.682,
+     "point_coverage": 0.682,
+     "top1_fact_coverage": 0.515,
+     "refusal_rate": 0.5,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.5,
+     "pass_rate": 0.5,
+     "avg_latency_ms": 4564.8,
+     "trigger_rate": 0.5,
+     "avg_rounds_triggered": 2.0,
+     "p95_latency_triggered_ms": 6829.5,
+     "p95_latency_nontriggered_ms": 2300.0,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {
+      "round_cap_or_weak": 1
+     }
+    },
+    "groups": {
+     "enumerate": {
+      "n": 1,
+      "section_recall": 0.364,
+      "point_coverage": 0.364,
+      "top1_fact_coverage": 0.03,
+      "refusal_rate": 1.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 0.0,
+      "avg_latency_ms": 6829.5,
+      "trigger_rate": 1.0,
+      "avg_rounds_triggered": 2.0,
+      "p95_latency_triggered_ms": 6829.5,
+      "p95_latency_nontriggered_ms": 0.0,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {
+       "round_cap_or_weak": 1
+      }
+     },
+     "filter": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 1.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2300.0,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2300.0,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   },
+   "guard": {
+    "overall": {
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2058.0,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2058.0,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {}
+    },
+    "groups": {
+     "simple_faq": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2058.0,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2058.0,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   }
+  },
+  "G": {
+   "complex": {
+    "overall": {},
+    "groups": {}
+   },
+   "stress": {
+    "overall": {
+     "n": 2,
+     "section_recall": 0.666,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.5,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2459.8,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2540.5,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {}
+    },
+    "groups": {
+     "enumerate": {
+      "n": 1,
+      "section_recall": 0.333,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2540.5,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2540.5,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     },
+     "filter": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 1.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2379.0,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2379.0,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   },
+   "guard": {
+    "overall": {
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2343.4,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2343.4,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {}
+    },
+    "groups": {
+     "simple_faq": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2343.4,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2343.4,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   }
+  },
+  "B": {
+   "complex": {
+    "overall": {},
+    "groups": {}
+   },
+   "stress": {
+    "overall": {
+     "n": 2,
+     "section_recall": 0.666,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.5,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2433.2,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2470.3,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {}
+    },
+    "groups": {
+     "enumerate": {
+      "n": 1,
+      "section_recall": 0.333,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2470.3,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2470.3,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     },
+     "filter": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 1.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2396.2,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2396.2,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   },
+   "guard": {
+    "overall": {
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 1.0,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2078.0,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2078.0,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 0.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 0.0,
+     "stop_reasons": {}
+    },
+    "groups": {
+     "simple_faq": {
+      "n": 1,
+      "section_recall": 1.0,
+      "point_coverage": 1.0,
+      "top1_fact_coverage": 1.0,
+      "refusal_rate": 0.0,
+      "confusion_rate": 0.0,
+      "distractor_rate": 0.0,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 2078.0,
+      "trigger_rate": 0.0,
+      "avg_rounds_triggered": 0.0,
+      "p95_latency_triggered_ms": 0.0,
+      "p95_latency_nontriggered_ms": 2078.0,
+      "avg_llm_calls_triggered": 0.0,
+      "avg_llm_calls_nontriggered": 0.0,
+      "avg_search_calls_triggered": 0.0,
+      "avg_tokens_triggered": 0.0,
+      "avg_tokens_nontriggered": 0.0,
+      "stop_reasons": {}
+     }
+    }
+   }
+  }
+ },
+ "bucket_matrix": [
+  "--- 每桶通过率四臂矩阵（T / L / G / B；差值列 B-L=图谱净、B-G=循环净）---",
+  "[complex] 桶              n    T     L     G     B    B-L    B-G",
+  "[stress] 桶              n    T     L     G     B    B-L    B-G",
+  "enumerate         1  0.00  0.00  1.00  1.00  +1.00  +0.00",
+  "filter            1  1.00  1.00  1.00  1.00  +0.00  +0.00",
+  "总体                2  0.50  0.50  1.00  1.00  +0.50  +0.00",
+  "[guard] 桶              n    T     L     G     B    B-L    B-G",
+  "simple_faq        1  1.00  1.00  1.00  1.00  +0.00  +0.00",
+  "总体                1  1.00  1.00  1.00  1.00  +0.00  +0.00"
+ ],
+ "interaction": {
+  "hit_ok_n": 2,
+  "hit_ok_ids": [
+   "ST-FI060",
+   "ST-EN068"
+  ],
+  "trigger_on_hit_subset": {
+   "L": 0.5,
+   "G": 0.0,
+   "B": 0.0
+  },
+  "trigger_global": {
+   "L": 0.333,
+   "G": 0.0,
+   "B": 0.0
+  },
+  "pass": true
+ },
+ "guard_entered": {
+  "G": [],
+  "B": []
+ },
+ "faq_p95_ms": {
+  "T": 1445.4,
+  "T_cal": 1445.4,
+  "L": 2058.0,
+  "G": 2343.4,
+  "B": 2078.0
+ },
+ "attribution": {
+  "L_to_B_graph_net": {
+   "pairs": 3,
+   "full_repairs": 1,
+   "full_regressions": 0,
+   "clean_repairs": 1,
+   "clean_regressions": 0,
+   "excluded_fault_ids": [],
+   "repair_ids": [
+    "ST-EN068"
+   ],
+   "regression_ids": [],
+   "coverage_delta_mean": 0.212
+  },
+  "G_to_B_loop_net": {
+   "pairs": 3,
+   "full_repairs": 0,
+   "full_regressions": 0,
+   "clean_repairs": 0,
+   "clean_regressions": 0,
+   "excluded_fault_ids": [],
+   "repair_ids": [],
+   "regression_ids": [],
+   "coverage_delta_mean": 0.0
+  },
+  "T_to_L_disclosure_only": {
+   "pairs": 3,
+   "full_repairs": 0,
+   "full_regressions": 0,
+   "clean_repairs": 0,
+   "clean_regressions": 0,
+   "excluded_fault_ids": [],
+   "repair_ids": [],
+   "regression_ids": [],
+   "coverage_delta_mean": 0.0
+  }
+ },
+ "graph_metrics": {
+  "G": {
+   "n_entered": 2,
+   "n_ok": 2,
+   "status_dist": {
+    "ok": 2
+   },
+   "enter_rate": 0.667,
+   "graph_rerank_scores": {
+    "n": 2,
+    "min": 0.9883,
+    "p25": 0.9883,
+    "median": 0.9883,
+    "p75": 0.9976,
+    "max": 0.9976,
+    "mean": 0.9929
+   },
+   "text_rerank_scores": {
+    "n": 28,
+    "min": 0.0478,
+    "p25": 0.0981,
+    "median": 0.1653,
+    "p75": 0.3712,
+    "max": 0.9556,
+    "mean": 0.2775
+   },
+   "topk_retention": {
+    "base": 2,
+    "kept": 2,
+    "rate": 1.0,
+    "lost_ids": []
+   },
+   "enumeration_completeness": {
+    "base": 2,
+    "full": 2,
+    "rate": 1.0,
+    "missing": []
+   },
+   "guard_entered_ids": [],
+   "guard_simple_faq_p95_ms": 2343.4,
+   "entered_p95_ms": 2540.5,
+   "graph_hop_ms": {
+    "n": 2,
+    "min": 16.0,
+    "p25": 16.0,
+    "median": 16.0,
+    "p75": 101.0,
+    "max": 101.0,
+    "mean": 58.5
+   }
+  },
+  "B": {
+   "n_entered": 2,
+   "n_ok": 2,
+   "status_dist": {
+    "ok": 2
+   },
+   "enter_rate": 0.667,
+   "graph_rerank_scores": {
+    "n": 2,
+    "min": 0.9883,
+    "p25": 0.9883,
+    "median": 0.9883,
+    "p75": 0.9976,
+    "max": 0.9976,
+    "mean": 0.9929
+   },
+   "text_rerank_scores": {
+    "n": 28,
+    "min": 0.0478,
+    "p25": 0.0951,
+    "median": 0.1653,
+    "p75": 0.3713,
+    "max": 0.9552,
+    "mean": 0.2781
+   },
+   "topk_retention": {
+    "base": 2,
+    "kept": 2,
+    "rate": 1.0,
+    "lost_ids": []
+   },
+   "enumeration_completeness": {
+    "base": 2,
+    "full": 2,
+    "rate": 1.0,
+    "missing": []
+   },
+   "guard_entered_ids": [],
+   "guard_simple_faq_p95_ms": 2078.0,
+   "entered_p95_ms": 2470.3,
+   "graph_hop_ms": {
+    "n": 2,
+    "min": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "p75": 8.0,
+    "max": 8.0,
+    "mean": 6.5
+   }
+  }
+ },
+ "cases": {
+  "T": [
+   {
+    "id": "ST-FI060",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.6744,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [
+     "MH-TOY30",
+     "MH-TOY40"
+    ],
+    "passed": true,
+    "top_sections": [
+     "商品扩展目录 / 羽毛逗猫机 App版(型号 MH-TOY100)",
+     "商品扩展目录 / 智能逗猫棒 App版(型号 MH-TOY30)",
+     "商品扩展目录 / 激光逗猫塔 摄像版(型号 MH-TOY120)"
+    ],
+    "dataset": "stress",
+    "group": "filter",
+    "difficulty": "hard",
+    "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+    "latency_ms": 1864.6,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   },
+   {
+    "id": "ST-EN068",
+    "section_recall": 0.364,
+    "point_coverage": 0.364,
+    "top1_fact_coverage": 0.03,
+    "confidence": 0.0618,
+    "will_refuse": true,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": false,
+    "top_sections": [
+     "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+     "商品扩展目录 / 智能宠物门 全功能款(型号 MH-DOOR120)",
+     "商品扩展目录 / 智能宠物门 旗舰款(型号 MH-DOOR50)"
+    ],
+    "dataset": "stress",
+    "group": "enumerate",
+    "difficulty": "hard",
+    "query": "哪些设备支持自动感应",
+    "latency_ms": 1329.3,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   },
+   {
+    "id": "GS01",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7969,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品与购物 FAQ / 退货政策是什么",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "guard",
+    "group": "simple_faq",
+    "difficulty": "",
+    "query": "退货政策是什么样的",
+    "latency_ms": 1445.4,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  ],
+  "T_cal": [
+   {
+    "id": "ST-FI060",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.6744,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [
+     "MH-TOY30",
+     "MH-TOY40"
+    ],
+    "passed": true,
+    "top_sections": [
+     "商品扩展目录 / 羽毛逗猫机 App版(型号 MH-TOY100)",
+     "商品扩展目录 / 智能逗猫棒 App版(型号 MH-TOY30)",
+     "商品扩展目录 / 激光逗猫塔 摄像版(型号 MH-TOY120)"
+    ],
+    "dataset": "stress",
+    "group": "filter",
+    "difficulty": "hard",
+    "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+    "latency_ms": 1864.6,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   },
+   {
+    "id": "ST-EN068",
+    "section_recall": 0.364,
+    "point_coverage": 0.364,
+    "top1_fact_coverage": 0.03,
+    "confidence": 0.0618,
+    "will_refuse": true,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": false,
+    "top_sections": [
+     "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+     "商品扩展目录 / 智能宠物门 全功能款(型号 MH-DOOR120)",
+     "商品扩展目录 / 智能宠物门 旗舰款(型号 MH-DOOR50)"
+    ],
+    "dataset": "stress",
+    "group": "enumerate",
+    "difficulty": "hard",
+    "query": "哪些设备支持自动感应",
+    "latency_ms": 1329.3,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   },
+   {
+    "id": "GS01",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7969,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品与购物 FAQ / 退货政策是什么",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "guard",
+    "group": "simple_faq",
+    "difficulty": "",
+    "query": "退货政策是什么样的",
+    "latency_ms": 1445.4,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  ],
+  "L": [
+   {
+    "id": "ST-FI060",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.673,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [
+     "MH-TOY30",
+     "MH-TOY40"
+    ],
+    "passed": true,
+    "top_sections": [
+     "商品扩展目录 / 羽毛逗猫机 App版(型号 MH-TOY100)",
+     "商品扩展目录 / 智能逗猫棒 App版(型号 MH-TOY30)",
+     "商品扩展目录 / 激光逗猫塔 摄像版(型号 MH-TOY120)"
+    ],
+    "dataset": "stress",
+    "group": "filter",
+    "difficulty": "hard",
+    "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+    "latency_ms": 2300.0,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.673,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.8647,
+      0.6614,
+      0.6355,
+      0.5309,
+      0.5222,
+      0.468,
+      0.3703,
+      0.3622,
+      0.342,
+      0.3354
+     ],
+     "graph_answers": []
+    }
+   },
+   {
+    "id": "ST-EN068",
+    "section_recall": 0.364,
+    "point_coverage": 0.364,
+    "top1_fact_coverage": 0.03,
+    "confidence": 0.0624,
+    "will_refuse": true,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": false,
+    "top_sections": [
+     "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+     "商品扩展目录 / 智能宠物门 全功能款(型号 MH-DOOR120)",
+     "商品扩展目录 / 智能宠物门 旗舰款(型号 MH-DOOR50)"
+    ],
+    "dataset": "stress",
+    "group": "enumerate",
+    "difficulty": "hard",
+    "query": "哪些设备支持自动感应",
+    "latency_ms": 6829.5,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.0626,
+    "round0_strong": false,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": true,
+    "retries": 2,
+    "rounds": 2,
+    "queries": [
+     "自动感应 功能 产品列表",
+     "感应开盖 自动识别 设备",
+     "自动感应 喂食器 饮水机 支持",
+     "感应功能 智能设备 型号 一览"
+    ],
+    "stop_reason": "",
+    "conf_delta": 0.0,
+    "fallback_source": "retrieval_low_conf",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [
+     {
+      "round": 1,
+      "focus": "首轮仅命中猫砂盆与宠物门,需确认其他品类(如喂食器、饮水机、猫砂盆Pro等)是否也具备自动感应,以及\"自动感应\"的表述变体",
+      "queries": [
+       "自动感应 功能 产品列表",
+       "感应开盖 自动识别 设备"
+      ],
+      "new_hit_ids": [],
+      "conf_before": 0.0626,
+      "conf_after": 0.0624,
+      "stop_reason": ""
+     },
+     {
+      "round": 2,
+      "focus": "已命中宠物门/猫砂盆的自动感应,但缺少全品类(如喂食器、饮水机、猫砂盆其他型号)是否支持自动感应的枚举证据,需换措辞补检",
+      "queries": [
+       "自动感应 喂食器 饮水机 支持",
+       "感应功能 智能设备 型号 一览"
+      ],
+      "new_hit_ids": [],
+      "conf_before": 0.0624,
+      "conf_after": 0.0624,
+      "stop_reason": ""
+     }
+    ],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.1208,
+      0.1109,
+      0.1098,
+      0.1017,
+      0.0981,
+      0.0957,
+      0.0944,
+      0.0938,
+      0.0906,
+      0.0895
+     ],
+     "graph_answers": []
+    }
+   },
+   {
+    "id": "GS01",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7965,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品与购物 FAQ / 退货政策是什么",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "guard",
+    "group": "simple_faq",
+    "difficulty": "",
+    "query": "退货政策是什么样的",
+    "latency_ms": 2058.0,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7965,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9552,
+      0.1942,
+      0.1877,
+      0.1839,
+      0.1653,
+      0.1271,
+      0.126,
+      0.0616,
+      0.059,
+      0.0476
+     ],
+     "graph_answers": []
+    }
+   }
+  ],
+  "G": [
+   {
+    "id": "ST-FI060",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7254,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [
+     "MH-TOY30",
+     "MH-TOY40"
+    ],
+    "passed": true,
+    "top_sections": [
+     "图谱/filter_products",
+     "商品扩展目录 / 羽毛逗猫机 App版(型号 MH-TOY100)",
+     "商品扩展目录 / 智能逗猫棒 App版(型号 MH-TOY30)"
+    ],
+    "dataset": "stress",
+    "group": "filter",
+    "difficulty": "hard",
+    "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+    "latency_ms": 2379.0,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7254,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "filter_products",
+     "beyond_sql_slots": [
+      "feat:定时功能",
+      "spec:续航小时>=8",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "655ff18e58fa",
+     "total_count": 1,
+     "truncated": false,
+     "elapsed_ms": 101,
+     "hit_ids": [
+      "graph:655ff18e58fa:0"
+     ],
+     "rerank_scores": [
+      0.9976
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:655ff18e58fa:0"
+     ],
+     "graph_scores": [
+      0.9976
+     ],
+     "text_scores": [
+      0.8647,
+      0.6614,
+      0.6355,
+      0.5309,
+      0.5222,
+      0.468,
+      0.3712,
+      0.3658,
+      0.342
+     ],
+     "graph_answers": [
+      "共1款符合:1. 羽毛逗猫机 App版(型号MH-TOY100,价格:89元)"
+     ]
+    }
+   },
+   {
+    "id": "ST-EN068",
+    "section_recall": 0.333,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7343,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "图谱/enumerate",
+     "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+     "商品扩展目录 / 智能宠物门 全功能款(型号 MH-DOOR120)"
+    ],
+    "dataset": "stress",
+    "group": "enumerate",
+    "difficulty": "hard",
+    "query": "哪些设备支持自动感应",
+    "latency_ms": 2540.5,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7343,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:自动感应",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "ef04e8dbb77c",
+     "total_count": 33,
+     "truncated": false,
+     "elapsed_ms": 16,
+     "hit_ids": [
+      "graph:ef04e8dbb77c:0"
+     ],
+     "rerank_scores": [
+      0.9883
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:ef04e8dbb77c:0"
+     ],
+     "graph_scores": [
+      0.9883
+     ],
+     "text_scores": [
+      0.1208,
+      0.1102,
+      0.1073,
+      0.0991,
+      0.0981,
+      0.0938,
+      0.093,
+      0.0923,
+      0.0898
+     ],
+     "graph_answers": [
+      "共33款符合:1. 智能宠物门 磁吸款(型号MH-DOOR10,价格:299元)；2. 智能宠物门 夜视备用电源款(型号MH-DOOR100,价格:749元)；3. 智能宠物门 双向语音款(型号MH-DOOR110,价格:699元)；4. 智能宠物门 全功能款(型号MH-DOOR120,价格:899元)；5. 智能宠物门 芯片款(型号MH-DOOR20,价格:399元)；6. 智能宠物门 芯片App款(型号MH-DOOR30,价格:499元)；7. 智能宠物门 芯片备用电源款(型号MH-DOOR40,价格:559元)；8. 智能宠物门 旗舰款(型号MH-DOOR50,价格:699元)；9. 智能宠物门 大型犬款(型号MH-DOOR60,价格:799元)；10. 智能宠物门 定时款(型号MH-DOOR70,价格:459元)；11. 智能宠物门 定时App款(型号MH-DOOR80,价格:549元)；12. 智能宠物门 夜视款(型号MH-DOOR90,价格:649元)；13. 智能猫砂盆 Pro(型号MH-LP100)；14. 智能猫砂盆 双猫版(型号MH-LP150,价格:899元)；15. 智能猫砂盆 Max(型号MH-LP200)；16. 智能猫砂盆 旗舰版(型号MH-LP300,价格:1299元)；17. 智能猫砂盆 Lite(型号MH-LP50)；18. 智能猫砂盆 青春版(型号MH-LP60,价格:399元)；19. 智能猫砂盆 净味版(型号MH-LP80,价格:599元)；20. 智能逗猫棒 入门版(型号MH-TOY10,价格:39元)；21. 羽毛逗猫机 App版(型号MH-TOY100,价格:89元)；22. 激光逗猫塔 基础版(型号MH-TOY110,价格:149元)；23. 激光逗猫塔 摄像版(型号MH-TOY120,价格:199元)；24. 互动逗猫机器人 标准版(型号MH-TOY130,价格:249元)；25. 互动逗猫机器人 旗舰版(型号MH-TOY140,价格:299元)；26. 智能逗猫棒 激光版(型号MH-TOY20,价格:69元)；27. 智能逗猫棒 App版(型号MH-TOY30,价格:99元)；28. 智能逗猫棒 定时版(型号MH-TOY40,价格:129元)；29. 智能滚球 基础版(型号MH-TOY50,价格:49元)；30. 智能滚球 避障版(型号MH-TOY60,价格:79元)；31. 智能滚球 App版(型号MH-TOY70,价格:109元)；32. 智能滚球 静音版(型号MH-TOY80,价格:139元)；33. 羽毛逗猫机 基础版(型号MH-TOY90,价格:59元)"
+     ]
+    }
+   },
+   {
+    "id": "GS01",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7968,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品与购物 FAQ / 退货政策是什么",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "guard",
+    "group": "simple_faq",
+    "difficulty": "",
+    "query": "退货政策是什么样的",
+    "latency_ms": 2343.4,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7968,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9556,
+      0.194,
+      0.1869,
+      0.1817,
+      0.1653,
+      0.1271,
+      0.126,
+      0.0616,
+      0.059,
+      0.0478
+     ],
+     "graph_answers": []
+    }
+   }
+  ],
+  "B": [
+   {
+    "id": "ST-FI060",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7251,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [
+     "MH-TOY30",
+     "MH-TOY40"
+    ],
+    "passed": true,
+    "top_sections": [
+     "图谱/filter_products",
+     "商品扩展目录 / 羽毛逗猫机 App版(型号 MH-TOY100)",
+     "商品扩展目录 / 智能逗猫棒 App版(型号 MH-TOY30)"
+    ],
+    "dataset": "stress",
+    "group": "filter",
+    "difficulty": "hard",
+    "query": "新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+    "latency_ms": 2396.2,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7251,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "filter_products",
+     "beyond_sql_slots": [
+      "feat:定时功能",
+      "spec:续航小时>=8",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "3dea17015b69",
+     "total_count": 1,
+     "truncated": false,
+     "elapsed_ms": 5,
+     "hit_ids": [
+      "graph:3dea17015b69:0"
+     ],
+     "rerank_scores": [
+      0.9976
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:3dea17015b69:0"
+     ],
+     "graph_scores": [
+      0.9976
+     ],
+     "text_scores": [
+      0.8661,
+      0.6591,
+      0.6358,
+      0.5362,
+      0.5236,
+      0.4772,
+      0.3713,
+      0.3673,
+      0.3404
+     ],
+     "graph_answers": [
+      "共1款符合:1. 羽毛逗猫机 App版(型号MH-TOY100,价格:89元)"
+     ]
+    }
+   },
+   {
+    "id": "ST-EN068",
+    "section_recall": 0.333,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7343,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "图谱/enumerate",
+     "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+     "商品扩展目录 / 智能宠物门 全功能款(型号 MH-DOOR120)"
+    ],
+    "dataset": "stress",
+    "group": "enumerate",
+    "difficulty": "hard",
+    "query": "哪些设备支持自动感应",
+    "latency_ms": 2470.3,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7343,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:自动感应",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "dfb6f82e74fe",
+     "total_count": 33,
+     "truncated": false,
+     "elapsed_ms": 8,
+     "hit_ids": [
+      "graph:dfb6f82e74fe:0"
+     ],
+     "rerank_scores": [
+      0.9883
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:dfb6f82e74fe:0"
+     ],
+     "graph_scores": [
+      0.9883
+     ],
+     "text_scores": [
+      0.1208,
+      0.1107,
+      0.1073,
+      0.1017,
+      0.0951,
+      0.0928,
+      0.0927,
+      0.0923,
+      0.0898
+     ],
+     "graph_answers": [
+      "共33款符合:1. 智能宠物门 磁吸款(型号MH-DOOR10,价格:299元)；2. 智能宠物门 夜视备用电源款(型号MH-DOOR100,价格:749元)；3. 智能宠物门 双向语音款(型号MH-DOOR110,价格:699元)；4. 智能宠物门 全功能款(型号MH-DOOR120,价格:899元)；5. 智能宠物门 芯片款(型号MH-DOOR20,价格:399元)；6. 智能宠物门 芯片App款(型号MH-DOOR30,价格:499元)；7. 智能宠物门 芯片备用电源款(型号MH-DOOR40,价格:559元)；8. 智能宠物门 旗舰款(型号MH-DOOR50,价格:699元)；9. 智能宠物门 大型犬款(型号MH-DOOR60,价格:799元)；10. 智能宠物门 定时款(型号MH-DOOR70,价格:459元)；11. 智能宠物门 定时App款(型号MH-DOOR80,价格:549元)；12. 智能宠物门 夜视款(型号MH-DOOR90,价格:649元)；13. 智能猫砂盆 Pro(型号MH-LP100)；14. 智能猫砂盆 双猫版(型号MH-LP150,价格:899元)；15. 智能猫砂盆 Max(型号MH-LP200)；16. 智能猫砂盆 旗舰版(型号MH-LP300,价格:1299元)；17. 智能猫砂盆 Lite(型号MH-LP50)；18. 智能猫砂盆 青春版(型号MH-LP60,价格:399元)；19. 智能猫砂盆 净味版(型号MH-LP80,价格:599元)；20. 智能逗猫棒 入门版(型号MH-TOY10,价格:39元)；21. 羽毛逗猫机 App版(型号MH-TOY100,价格:89元)；22. 激光逗猫塔 基础版(型号MH-TOY110,价格:149元)；23. 激光逗猫塔 摄像版(型号MH-TOY120,价格:199元)；24. 互动逗猫机器人 标准版(型号MH-TOY130,价格:249元)；25. 互动逗猫机器人 旗舰版(型号MH-TOY140,价格:299元)；26. 智能逗猫棒 激光版(型号MH-TOY20,价格:69元)；27. 智能逗猫棒 App版(型号MH-TOY30,价格:99元)；28. 智能逗猫棒 定时版(型号MH-TOY40,价格:129元)；29. 智能滚球 基础版(型号MH-TOY50,价格:49元)；30. 智能滚球 避障版(型号MH-TOY60,价格:79元)；31. 智能滚球 App版(型号MH-TOY70,价格:109元)；32. 智能滚球 静音版(型号MH-TOY80,价格:139元)；33. 羽毛逗猫机 基础版(型号MH-TOY90,价格:59元)"
+     ]
+    }
+   },
+   {
+    "id": "GS01",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.7965,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品与购物 FAQ / 退货政策是什么",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "guard",
+    "group": "simple_faq",
+    "difficulty": "",
+    "query": "退货政策是什么样的",
+    "latency_ms": 2078.0,
+    "counters": {
+     "search_calls": 0,
+     "understand_calls": 0,
+     "selfcheck_calls": 0,
+     "gap_calls": 0,
+     "llm_calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "round0_conf": 0.7965,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [
+     "strong_path_extra_calls"
+    ],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9552,
+      0.194,
+      0.1877,
+      0.1817,
+      0.1653,
+      0.1271,
+      0.126,
+      0.0616,
+      0.059,
+      0.0478
+     ],
+     "graph_answers": []
+    }
+   }
+  ]
+ }
+}

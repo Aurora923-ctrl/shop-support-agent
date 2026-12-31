@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01 22:07",
+    "dataset": "presales_query_questions.jsonl",
+    "dataset_sha256": "15dc9897ebe258fe08001cfdaba3aa9c5b4429b9be0f126f3a3782bcf6af22a1",
+    "n_questions": 18,
+    "caliber": "规则自然语言解析 + 模型结构化实体契约 + MySQL SELECT 执行"
+  },
+  "summary": {
+    "passed": 18,
+    "total": 18,
+    "passed_all": true
+  },
+  "cases": [
+    {
+      "id": "PQ-001",
+      "query": "帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 0
+    },
+    {
+      "id": "PQ-002",
+      "query": "推荐不带可拆洗功能的猫窝",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 5
+    },
+    {
+      "id": "PQ-003",
+      "query": "不要定制的猫窝",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 5
+    },
+    {
+      "id": "PQ-004",
+      "query": "定制项圈里不支持七天无理由退货的有哪些",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 3
+    },
+    {
+      "id": "PQ-005",
+      "query": "支持七天无理由退货的猫窝",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 3
+    },
+    {
+      "id": "PQ-006",
+      "query": "保修至少一年的猫砂盆，按保修从长到短排",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 5
+    },
+    {
+      "id": "PQ-007",
+      "query": "P1001和P1002里价格最低的那个",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 2
+    },
+    {
+      "id": "PQ-008",
+      "query": "自动饮水机里有夜视功能的吗",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 0
+    },
+    {
+      "id": "PQ-009",
+      "query": "猫砂盆支持自动感应但不要可拆洗，预算900元以内",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 5
+    },
+    {
+      "id": "PQ-010",
+      "query": "续航至少480分钟的逗猫玩具",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 0
+    },
+    {
+      "id": "PQ-011",
+      "query": "断电续航至少8小时的逗猫玩具",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 0
+    },
+    {
+      "id": "PQ-012",
+      "query": "支持量子净化的猫砂盆",
+      "status": "unsupported",
+      "expected_status": "unsupported",
+      "unresolved": [
+        "量子净化"
+      ],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": null
+    },
+    {
+      "id": "PQ-013",
+      "query": "找续航久一点的逗猫玩具",
+      "status": "unsupported",
+      "expected_status": "unsupported",
+      "unresolved": [
+        "续航时长"
+      ],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": null
+    },
+    {
+      "id": "PQ-014",
+      "query": "要夜视但是不要夜视的摄像头",
+      "status": "failed",
+      "expected_status": "failed",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": null
+    },
+    {
+      "id": "PQ-015",
+      "query": "300元以内的猫砂盆平均多少钱",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 0
+    },
+    {
+      "id": "PQ-016",
+      "query": "支持定时功能的自动喂食器一共有几款",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 8
+    },
+    {
+      "id": "PQ-017",
+      "query": "预算改成200元",
+      "status": "ready",
+      "expected_status": "ready",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": 5
+    },
+    {
+      "id": "PQ-018",
+      "query": "猫砂盆预算100元以内但质保至少999个月",
+      "status": "failed",
+      "expected_status": "failed",
+      "unresolved": [],
+      "status_ok": true,
+      "structure_ok": true,
+      "sql_ok": true,
+      "candidate_count": null
+    }
+  ]
+}

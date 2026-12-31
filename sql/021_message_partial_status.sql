@@ -1,0 +1,3 @@
+ALTER TABLE messages
+  ADD COLUMN is_partial BOOLEAN NOT NULL DEFAULT FALSE
+  COMMENT '助手答复是否因流式异常中断';

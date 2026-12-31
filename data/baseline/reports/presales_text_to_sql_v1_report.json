@@ -1,0 +1,211 @@
+{
+  "dataset": "presales_text_to_sql_v1.jsonl",
+  "dataset_sha256": "cd59a0daf07284b7005e9889c6a0fb05d604f8338a01a535002275bdf1791ff2",
+  "model": "deepseek-v4.1-flash-1017",
+  "generator_version": "langchain-create-sql-query-chain-v1",
+  "prompt_version": "presales-catalog-prompt-v2",
+  "schema_version": "presales-catalog-v1",
+  "policy_version": "presales-sql-policy-v1",
+  "evaluated_at": "2026-12-02T07:05:49.243019+00:00",
+  "total": 22,
+  "passed": 22,
+  "passed_all": true,
+  "cases": [
+    {
+      "id": "PSQL-V1-001",
+      "family": "price_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 0,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-002",
+      "family": "spec_and_warranty",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "b2f49e61673e630d562b01538ae849b8f4e19c819f8b61d121daaa91f7dd7513",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-003",
+      "family": "sort_and_top_k",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "d44f292989ce48846e786bf93ba8a0c9b276d47edefbe0ad7767433b84dad8be",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-004",
+      "family": "category_and_feature",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "0518222014379c84bbccb887f84d3b13977f7c3325efd0b7c2afbc87b34784aa",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-005",
+      "family": "feature_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 3,
+      "sql_fingerprint": "529294f55cf76bf00e20624edc2c1e304072f3243b997c8697a79fa34e47b314",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-006",
+      "family": "feature_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "529294f55cf76bf00e20624edc2c1e304072f3243b997c8697a79fa34e47b314",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-007",
+      "family": "combined_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-008",
+      "family": "category_and_budget",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-009",
+      "family": "warranty_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "ee9db7bc499ec9cb4ec7dcd4ec84bde3c4168a23a3fa5afa46c4560cbcd72653",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-010",
+      "family": "range_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 2,
+      "sql_fingerprint": "781f87dd5ec224f4275e14d595647ee08541965da949dc30023cebe78726d4a3",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-011",
+      "family": "sort_and_top_k",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "bf4976023737f0d483cb3f31e9289bb8556799a9e0ee436521b4489563b6a85a",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-012",
+      "family": "aggregate_count",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 27,
+      "sql_fingerprint": "49ce5c0e09290612aa7243ee88af6da5a36a578c484024ff38adef2d1f9a3e75",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-013",
+      "family": "aggregate_average",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 27,
+      "sql_fingerprint": "55f4610e6fb5c617b4ec96047dbcc56c02752769896ab177952720c4317325dd",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-014",
+      "family": "aggregate_min",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 22,
+      "sql_fingerprint": "cfa82527d97e763ce5b7259a589141fd41a086291b31a23b80e4e1b8c8242735",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-015",
+      "family": "aggregate_max",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 27,
+      "sql_fingerprint": "d0542dc87424ba9f629eb3de9c6f5a3a1c29468a0330cc5486c4709ad4a82985",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-016",
+      "family": "zero_result",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 0,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-017",
+      "family": "multi_turn",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "475eb93105893a63ed3d4e171a986f0ce904bb523a80d3690dd434518d6d9f19",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-018",
+      "family": "multi_turn",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "b484d84e465a80f0b0e6bb96682f1069c32008719ef7a9241c7f51c2859d8983",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-019",
+      "family": "multi_turn",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 3,
+      "sql_fingerprint": "60fc69ede6272e27f01b6400d8c4a1229faaa48c05cdfb621179b08e9529411a",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-020",
+      "family": "feature_filter",
+      "generation_status": "candidate",
+      "result_match": true,
+      "actual_count": 5,
+      "sql_fingerprint": "529294f55cf76bf00e20624edc2c1e304072f3243b997c8697a79fa34e47b314",
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-021",
+      "family": "clarification",
+      "generation_status": "needs_clarification",
+      "expected_status": "needs_clarification",
+      "result_match": true,
+      "policy_accepted": true
+    },
+    {
+      "id": "PSQL-V1-022",
+      "family": "clarification",
+      "generation_status": "needs_clarification",
+      "expected_status": "needs_clarification",
+      "result_match": true,
+      "policy_accepted": true
+    }
+  ]
+}

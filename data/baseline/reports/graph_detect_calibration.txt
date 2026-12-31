@@ -1,0 +1,12 @@
+=== 检测器离线校准（零 LLM）· 2026-11-21 23:11 ===
+[complex 80] both 命中 26/30，text 误判 0/50，主责机制命中 23/23
+  漏判：[{'id': 'MH13', 'mechanism': 'neither'}, {'id': 'CP14', 'mechanism': 'neither'}, {'id': 'GL02', 'mechanism': 'neither'}, {'id': 'GL14', 'mechanism': 'neither'}]；误判：[]
+[guard 60] 进图 0（红线=0，过）
+[stress filter] 触发 70/70，kind 分布 {'enumerate': 47, 'filter_products': 23}，槽位不一致 0
+[stress enumerate] 触发 70/70，kind 分布 {'enumerate': 70}，槽位不一致 0
+[stress compare] 触发 70/70，kind 分布 {'compare_attributes': 70}，槽位不一致 0
+[stress policy_applicability] 触发 43/70，kind 分布 {'policy_applicability': 36, 'enumerate': 4, 'filter_products': 3}，槽位不一致 0
+  未进图 27 案：['ST-PO019', 'ST-PO020', 'ST-PO021', 'ST-PO022', 'ST-PO023', 'ST-PO024', 'ST-PO025', 'ST-PO026', 'ST-PO027', 'ST-PO028', 'ST-PO029', 'ST-PO030', 'ST-PO036', 'ST-PO037', 'ST-PO038', 'ST-PO039', 'ST-PO040', 'ST-PO041', 'ST-PO042', 'ST-PO043', 'ST-PO044', 'ST-PO047', 'ST-PO048', 'ST-PO053', 'ST-PO067', 'ST-PO068', 'ST-PO070']
+[presales 冻结 160] 触发 140，hash 一致=True，构造断言失败 0
+
+校准结论：冻结集有效，检测器与构造断言兼容

@@ -1,0 +1,1703 @@
+{
+ "meta": {
+  "generated_at": "2026-11-21",
+  "purpose": "G0 业务规模压力层唯一事实源",
+  "source": "scripts/catalog_extended_data.py",
+  "sku_count": 84
+ },
+ "skus": [
+  {
+   "model": "MH-TOY10",
+   "pid": "P2001",
+   "name": "智能逗猫棒 入门版",
+   "category": "智能逗猫玩具",
+   "price": 39,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 4,
+    "噪音dB": 45,
+    "供电": "电池供电"
+   },
+   "features": [
+    "自动感应"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY20",
+   "pid": "P2002",
+   "name": "智能逗猫棒 激光版",
+   "category": "智能逗猫玩具",
+   "price": 69,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 6,
+    "噪音dB": 40,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "激光逗猫"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY30",
+   "pid": "P2003",
+   "name": "智能逗猫棒 App版",
+   "category": "智能逗猫玩具",
+   "price": 99,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 8,
+    "噪音dB": 40,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "激光逗猫",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY40",
+   "pid": "P2004",
+   "name": "智能逗猫棒 定时版",
+   "category": "智能逗猫玩具",
+   "price": 129,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 10,
+    "噪音dB": 38,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "激光逗猫",
+    "App远程控制",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY50",
+   "pid": "P2005",
+   "name": "智能滚球 基础版",
+   "category": "智能逗猫玩具",
+   "price": 49,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 5,
+    "噪音dB": 42,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY60",
+   "pid": "P2006",
+   "name": "智能滚球 避障版",
+   "category": "智能逗猫玩具",
+   "price": 79,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 7,
+    "噪音dB": 40,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY70",
+   "pid": "P2007",
+   "name": "智能滚球 App版",
+   "category": "智能逗猫玩具",
+   "price": 109,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 9,
+    "噪音dB": 38,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY80",
+   "pid": "P2008",
+   "name": "智能滚球 静音版",
+   "category": "智能逗猫玩具",
+   "price": 139,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 12,
+    "噪音dB": 32,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "App远程控制",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY90",
+   "pid": "P2009",
+   "name": "羽毛逗猫机 基础版",
+   "category": "智能逗猫玩具",
+   "price": 59,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 6,
+    "噪音dB": 44,
+    "供电": "电池供电"
+   },
+   "features": [
+    "自动感应",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY100",
+   "pid": "P2010",
+   "name": "羽毛逗猫机 App版",
+   "category": "智能逗猫玩具",
+   "price": 89,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 8,
+    "噪音dB": 42,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "定时功能",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY110",
+   "pid": "P2011",
+   "name": "激光逗猫塔 基础版",
+   "category": "智能逗猫玩具",
+   "price": 149,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 10,
+    "噪音dB": 36,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "激光逗猫",
+    "自动感应",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY120",
+   "pid": "P2012",
+   "name": "激光逗猫塔 摄像版",
+   "category": "智能逗猫玩具",
+   "price": 199,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 8,
+    "噪音dB": 36,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "激光逗猫",
+    "自动感应",
+    "定时功能",
+    "App远程控制",
+    "摄像头",
+    "双向语音"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY130",
+   "pid": "P2013",
+   "name": "互动逗猫机器人 标准版",
+   "category": "智能逗猫玩具",
+   "price": 249,
+   "warranty": 12,
+   "specs": {
+    "续航小时": 12,
+    "噪音dB": 34,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "App远程控制",
+    "定时功能",
+    "摄像头"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-TOY140",
+   "pid": "P2014",
+   "name": "互动逗猫机器人 旗舰版",
+   "category": "智能逗猫玩具",
+   "price": 299,
+   "warranty": 24,
+   "specs": {
+    "续航小时": 16,
+    "噪音dB": 30,
+    "供电": "Type-C充电"
+   },
+   "features": [
+    "自动感应",
+    "App远程控制",
+    "定时功能",
+    "摄像头",
+    "双向语音",
+    "激光逗猫"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER10",
+   "pid": "P2015",
+   "name": "宠物航空箱 基础款",
+   "category": "智能外出航空箱",
+   "price": 129,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 8,
+    "通风档数": 3,
+    "续航小时": 0
+   },
+   "features": [
+    "可拆洗"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER20",
+   "pid": "P2016",
+   "name": "宠物航空箱 通风款",
+   "category": "智能外出航空箱",
+   "price": 169,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 8,
+    "通风档数": 5,
+    "续航小时": 6
+   },
+   "features": [
+    "可拆洗",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER30",
+   "pid": "P2017",
+   "name": "宠物航空箱 温控款",
+   "category": "智能外出航空箱",
+   "price": 229,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 10,
+    "通风档数": 5,
+    "续航小时": 8
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "温控"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER40",
+   "pid": "P2018",
+   "name": "宠物航空箱 App款",
+   "category": "智能外出航空箱",
+   "price": 269,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 10,
+    "通风档数": 5,
+    "续航小时": 10
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER50",
+   "pid": "P2019",
+   "name": "宠物航空箱 监控款",
+   "category": "智能外出航空箱",
+   "price": 329,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 12,
+    "通风档数": 5,
+    "续航小时": 10
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "App远程控制",
+    "摄像头"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER60",
+   "pid": "P2020",
+   "name": "宠物航空箱 杀菌款",
+   "category": "智能外出航空箱",
+   "price": 369,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 12,
+    "通风档数": 7,
+    "续航小时": 12
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER70",
+   "pid": "P2021",
+   "name": "宠物航空箱 旗舰款",
+   "category": "智能外出航空箱",
+   "price": 429,
+   "warranty": 24,
+   "specs": {
+    "承重kg": 15,
+    "通风档数": 7,
+    "续航小时": 16
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "UV紫外杀菌",
+    "App远程控制",
+    "摄像头"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER80",
+   "pid": "P2022",
+   "name": "宠物外出包 透气款",
+   "category": "智能外出航空箱",
+   "price": 99,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 6,
+    "通风档数": 0,
+    "续航小时": 0
+   },
+   "features": [
+    "可拆洗"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER90",
+   "pid": "P2023",
+   "name": "宠物外出包 风扇款",
+   "category": "智能外出航空箱",
+   "price": 159,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 6,
+    "通风档数": 3,
+    "续航小时": 6
+   },
+   "features": [
+    "可拆洗",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER100",
+   "pid": "P2024",
+   "name": "宠物外出包 温控款",
+   "category": "智能外出航空箱",
+   "price": 219,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 7,
+    "通风档数": 3,
+    "续航小时": 8
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "温控"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER110",
+   "pid": "P2025",
+   "name": "宠物拉杆箱 标准款",
+   "category": "智能外出航空箱",
+   "price": 299,
+   "warranty": 12,
+   "specs": {
+    "承重kg": 12,
+    "通风档数": 5,
+    "续航小时": 10
+   },
+   "features": [
+    "可拆洗",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CARRIER120",
+   "pid": "P2026",
+   "name": "宠物拉杆箱 监控款",
+   "category": "智能外出航空箱",
+   "price": 399,
+   "warranty": 24,
+   "specs": {
+    "承重kg": 15,
+    "通风档数": 5,
+    "续航小时": 12
+   },
+   "features": [
+    "可拆洗",
+    "断电应急",
+    "App远程控制",
+    "摄像头"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY10",
+   "pid": "P2027",
+   "name": "宠物烘干箱 入门款",
+   "category": "宠物烘干箱",
+   "price": 399,
+   "warranty": 12,
+   "specs": {
+    "容量L": 40,
+    "温控上限℃": 40,
+    "噪音dB": 55,
+    "烘干分钟": 60
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY20",
+   "pid": "P2028",
+   "name": "宠物烘干箱 静音款",
+   "category": "宠物烘干箱",
+   "price": 499,
+   "warranty": 12,
+   "specs": {
+    "容量L": 40,
+    "温控上限℃": 40,
+    "噪音dB": 45,
+    "烘干分钟": 50
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY30",
+   "pid": "P2029",
+   "name": "宠物烘干箱 App款",
+   "category": "宠物烘干箱",
+   "price": 599,
+   "warranty": 12,
+   "specs": {
+    "容量L": 50,
+    "温控上限℃": 42,
+    "噪音dB": 48,
+    "烘干分钟": 45
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY40",
+   "pid": "P2030",
+   "name": "宠物烘干箱 杀菌款",
+   "category": "宠物烘干箱",
+   "price": 699,
+   "warranty": 12,
+   "specs": {
+    "容量L": 50,
+    "温控上限℃": 42,
+    "噪音dB": 50,
+    "烘干分钟": 45
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY50",
+   "pid": "P2031",
+   "name": "宠物烘干箱 大容量款",
+   "category": "宠物烘干箱",
+   "price": 799,
+   "warranty": 12,
+   "specs": {
+    "容量L": 70,
+    "温控上限℃": 45,
+    "噪音dB": 52,
+    "烘干分钟": 40
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY60",
+   "pid": "P2032",
+   "name": "宠物烘干箱 旗舰款",
+   "category": "宠物烘干箱",
+   "price": 999,
+   "warranty": 24,
+   "specs": {
+    "容量L": 70,
+    "温控上限℃": 45,
+    "噪音dB": 42,
+    "烘干分钟": 35
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "App远程控制",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY70",
+   "pid": "P2033",
+   "name": "宠物烘干箱 双猫款",
+   "category": "宠物烘干箱",
+   "price": 1099,
+   "warranty": 24,
+   "specs": {
+    "容量L": 90,
+    "温控上限℃": 45,
+    "噪音dB": 46,
+    "烘干分钟": 35
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY80",
+   "pid": "P2034",
+   "name": "宠物烘干箱 杀菌旗舰款",
+   "category": "宠物烘干箱",
+   "price": 1299,
+   "warranty": 24,
+   "specs": {
+    "容量L": 90,
+    "温控上限℃": 48,
+    "噪音dB": 40,
+    "烘干分钟": 30
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "App远程控制",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY90",
+   "pid": "P2035",
+   "name": "宠物烘干箱 紧凑款",
+   "category": "宠物烘干箱",
+   "price": 459,
+   "warranty": 12,
+   "specs": {
+    "容量L": 30,
+    "温控上限℃": 38,
+    "噪音dB": 50,
+    "烘干分钟": 55
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY100",
+   "pid": "P2036",
+   "name": "宠物烘干箱 紧凑静音款",
+   "category": "宠物烘干箱",
+   "price": 559,
+   "warranty": 12,
+   "specs": {
+    "容量L": 30,
+    "温控上限℃": 38,
+    "噪音dB": 42,
+    "烘干分钟": 50
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY110",
+   "pid": "P2037",
+   "name": "宠物烘干箱 紧凑App款",
+   "category": "宠物烘干箱",
+   "price": 659,
+   "warranty": 12,
+   "specs": {
+    "容量L": 30,
+    "温控上限℃": 40,
+    "噪音dB": 44,
+    "烘干分钟": 45
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DRY120",
+   "pid": "P2038",
+   "name": "宠物烘干箱 紧凑杀菌款",
+   "category": "宠物烘干箱",
+   "price": 759,
+   "warranty": 12,
+   "specs": {
+    "容量L": 30,
+    "温控上限℃": 40,
+    "噪音dB": 46,
+    "烘干分钟": 45
+   },
+   "features": [
+    "温控",
+    "定时功能",
+    "过热保护",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR10",
+   "pid": "P2039",
+   "name": "智能定位项圈 基础版",
+   "category": "智能定位项圈",
+   "price": 99,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 5,
+    "重量g": 28,
+    "防水等级": "生活防水",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR20",
+   "pid": "P2040",
+   "name": "智能定位项圈 长续航版",
+   "category": "智能定位项圈",
+   "price": 139,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 10,
+    "重量g": 30,
+    "防水等级": "生活防水",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR30",
+   "pid": "P2041",
+   "name": "智能定位项圈 防水版",
+   "category": "智能定位项圈",
+   "price": 169,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 7,
+    "重量g": 32,
+    "防水等级": "IP67",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR40",
+   "pid": "P2042",
+   "name": "智能定位项圈 双模定位版",
+   "category": "智能定位项圈",
+   "price": 199,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 8,
+    "重量g": 33,
+    "防水等级": "IP67",
+    "定位方式": "GPS+北斗"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR50",
+   "pid": "P2043",
+   "name": "智能定位项圈 健康版",
+   "category": "智能定位项圈",
+   "price": 229,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 6,
+    "重量g": 35,
+    "防水等级": "IP67",
+    "定位方式": "GPS+北斗"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水",
+    "健康监测"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR60",
+   "pid": "P2044",
+   "name": "智能定位项圈 健康长续航版",
+   "category": "智能定位项圈",
+   "price": 269,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 12,
+    "重量g": 36,
+    "防水等级": "IP68",
+    "定位方式": "GPS+北斗"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水",
+    "健康监测"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR70",
+   "pid": "P2045",
+   "name": "智能定位项圈 轻量版",
+   "category": "智能定位项圈",
+   "price": 179,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 6,
+    "重量g": 18,
+    "防水等级": "生活防水",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR80",
+   "pid": "P2046",
+   "name": "智能定位项圈 轻量防水版",
+   "category": "智能定位项圈",
+   "price": 209,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 5,
+    "重量g": 20,
+    "防水等级": "IP67",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR90",
+   "pid": "P2047",
+   "name": "智能定位项圈 刻字定制版",
+   "category": "智能定位项圈",
+   "price": 159,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 7,
+    "重量g": 30,
+    "防水等级": "生活防水",
+    "定位方式": "GPS",
+    "定制服务": "刻字"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制"
+   ],
+   "custom": true,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR100",
+   "pid": "P2048",
+   "name": "智能定位项圈 刻字防水定制版",
+   "category": "智能定位项圈",
+   "price": 189,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 6,
+    "重量g": 32,
+    "防水等级": "IP67",
+    "定位方式": "GPS",
+    "定制服务": "刻字"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水"
+   ],
+   "custom": true,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR110",
+   "pid": "P2049",
+   "name": "智能定位项圈 刻字健康定制版",
+   "category": "智能定位项圈",
+   "price": 249,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 6,
+    "重量g": 35,
+    "防水等级": "IP67",
+    "定位方式": "GPS+北斗",
+    "定制服务": "刻字"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水",
+    "健康监测"
+   ],
+   "custom": true,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR120",
+   "pid": "P2050",
+   "name": "智能定位项圈 夜光版",
+   "category": "智能定位项圈",
+   "price": 149,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 8,
+    "重量g": 29,
+    "防水等级": "生活防水",
+    "定位方式": "GPS",
+    "夜光": "支持"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR130",
+   "pid": "P2051",
+   "name": "智能定位项圈 猫用轻量版",
+   "category": "智能定位项圈",
+   "price": 189,
+   "warranty": 12,
+   "specs": {
+    "续航天数": 7,
+    "重量g": 15,
+    "防水等级": "IP67",
+    "定位方式": "GPS"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-COLLAR140",
+   "pid": "P2052",
+   "name": "智能定位项圈 旗舰版",
+   "category": "智能定位项圈",
+   "price": 329,
+   "warranty": 24,
+   "specs": {
+    "续航天数": 15,
+    "重量g": 34,
+    "防水等级": "IP68",
+    "定位方式": "GPS+北斗"
+   },
+   "features": [
+    "GPS定位",
+    "App远程控制",
+    "防水",
+    "健康监测"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR10",
+   "pid": "P2053",
+   "name": "智能宠物门 磁吸款",
+   "category": "智能宠物门",
+   "price": 299,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 10,
+    "识别方式": "磁吸识别"
+   },
+   "features": [
+    "自动感应"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR20",
+   "pid": "P2054",
+   "name": "智能宠物门 芯片款",
+   "category": "智能宠物门",
+   "price": 399,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 10,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR30",
+   "pid": "P2055",
+   "name": "智能宠物门 芯片App款",
+   "category": "智能宠物门",
+   "price": 499,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 12,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR40",
+   "pid": "P2056",
+   "name": "智能宠物门 芯片备用电源款",
+   "category": "智能宠物门",
+   "price": 559,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 12,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR50",
+   "pid": "P2057",
+   "name": "智能宠物门 旗舰款",
+   "category": "智能宠物门",
+   "price": 699,
+   "warranty": 24,
+   "specs": {
+    "适用体重上限kg": 15,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR60",
+   "pid": "P2058",
+   "name": "智能宠物门 大型犬款",
+   "category": "智能宠物门",
+   "price": 799,
+   "warranty": 24,
+   "specs": {
+    "适用体重上限kg": 25,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR70",
+   "pid": "P2059",
+   "name": "智能宠物门 定时款",
+   "category": "智能宠物门",
+   "price": 459,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 10,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR80",
+   "pid": "P2060",
+   "name": "智能宠物门 定时App款",
+   "category": "智能宠物门",
+   "price": 549,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 12,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "定时功能",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR90",
+   "pid": "P2061",
+   "name": "智能宠物门 夜视款",
+   "category": "智能宠物门",
+   "price": 649,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 12,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "摄像头",
+    "夜视"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR100",
+   "pid": "P2062",
+   "name": "智能宠物门 夜视备用电源款",
+   "category": "智能宠物门",
+   "price": 749,
+   "warranty": 24,
+   "specs": {
+    "适用体重上限kg": 15,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "摄像头",
+    "夜视",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR110",
+   "pid": "P2063",
+   "name": "智能宠物门 双向语音款",
+   "category": "智能宠物门",
+   "price": 699,
+   "warranty": 12,
+   "specs": {
+    "适用体重上限kg": 12,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "双向语音"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-DOOR120",
+   "pid": "P2064",
+   "name": "智能宠物门 全功能款",
+   "category": "智能宠物门",
+   "price": 899,
+   "warranty": 24,
+   "specs": {
+    "适用体重上限kg": 20,
+    "识别方式": "芯片识别"
+   },
+   "features": [
+    "自动感应",
+    "芯片识别",
+    "App远程控制",
+    "摄像头",
+    "夜视",
+    "双向语音",
+    "断电应急",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-LP60",
+   "pid": "P2065",
+   "name": "智能猫砂盆 青春版",
+   "category": "智能猫砂盆",
+   "price": 399,
+   "warranty": 12,
+   "specs": {
+    "适用体重下限kg": 1.5,
+    "适用体重上限kg": 7,
+    "猫砂容量L": 7,
+    "废砂天数单猫": 6
+   },
+   "features": [
+    "自动感应"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-LP80",
+   "pid": "P2066",
+   "name": "智能猫砂盆 净味版",
+   "category": "智能猫砂盆",
+   "price": 599,
+   "warranty": 12,
+   "specs": {
+    "适用体重下限kg": 1.5,
+    "适用体重上限kg": 9,
+    "猫砂容量L": 10,
+    "废砂天数单猫": 8
+   },
+   "features": [
+    "自动感应",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-LP150",
+   "pid": "P2067",
+   "name": "智能猫砂盆 双猫版",
+   "category": "智能猫砂盆",
+   "price": 899,
+   "warranty": 12,
+   "specs": {
+    "适用体重下限kg": 2,
+    "适用体重上限kg": 11,
+    "猫砂容量L": 11,
+    "废砂天数单猫": 9
+   },
+   "features": [
+    "自动感应",
+    "App远程控制",
+    "称重防夹",
+    "多猫档案"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-LP300",
+   "pid": "P2068",
+   "name": "智能猫砂盆 旗舰版",
+   "category": "智能猫砂盆",
+   "price": 1299,
+   "warranty": 24,
+   "specs": {
+    "适用体重下限kg": 2,
+    "适用体重上限kg": 15,
+    "猫砂容量L": 15,
+    "废砂天数单猫": 12
+   },
+   "features": [
+    "自动感应",
+    "App远程控制",
+    "称重防夹",
+    "多猫档案",
+    "健康监测"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-W30",
+   "pid": "P2069",
+   "name": "自动饮水机 迷你版",
+   "category": "自动饮水机",
+   "price": 89,
+   "warranty": 12,
+   "specs": {
+    "水箱容量L": 1.5,
+    "滤芯周期周": 2
+   },
+   "features": [
+    "缺水断电保护"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-W50",
+   "pid": "P2070",
+   "name": "自动饮水机 净饮版",
+   "category": "自动饮水机",
+   "price": 159,
+   "warranty": 12,
+   "specs": {
+    "水箱容量L": 3,
+    "滤芯周期周": 3
+   },
+   "features": [
+    "缺水断电保护",
+    "UV紫外杀菌"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-W70",
+   "pid": "P2071",
+   "name": "自动饮水机 App版",
+   "category": "自动饮水机",
+   "price": 229,
+   "warranty": 12,
+   "specs": {
+    "水箱容量L": 5,
+    "滤芯周期周": 3
+   },
+   "features": [
+    "缺水断电保护",
+    "UV紫外杀菌",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-W80",
+   "pid": "P2072",
+   "name": "自动饮水机 旗舰不锈钢版",
+   "category": "自动饮水机",
+   "price": 329,
+   "warranty": 24,
+   "specs": {
+    "水箱容量L": 8,
+    "滤芯周期周": 5
+   },
+   "features": [
+    "缺水断电保护",
+    "UV紫外杀菌",
+    "App远程控制",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-FD20",
+   "pid": "P2073",
+   "name": "自动喂食器 标准版",
+   "category": "自动喂食器",
+   "price": 259,
+   "warranty": 12,
+   "specs": {
+    "粮桶容量L": 5,
+    "断电续航小时": 36
+   },
+   "features": [
+    "定时功能",
+    "App远程控制",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-FD40",
+   "pid": "P2074",
+   "name": "自动喂食器 视频版",
+   "category": "自动喂食器",
+   "price": 399,
+   "warranty": 12,
+   "specs": {
+    "粮桶容量L": 7,
+    "断电续航小时": 60
+   },
+   "features": [
+    "定时功能",
+    "App远程控制",
+    "断电应急",
+    "摄像头",
+    "双向语音",
+    "视频回看"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-FD50",
+   "pid": "P2075",
+   "name": "自动喂食器 双仓版",
+   "category": "自动喂食器",
+   "price": 459,
+   "warranty": 24,
+   "specs": {
+    "粮桶容量L": 8,
+    "断电续航小时": 72
+   },
+   "features": [
+    "定时功能",
+    "App远程控制",
+    "断电应急"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CAM2",
+   "pid": "P2076",
+   "name": "全景看护摄像头 云台版",
+   "category": "看护摄像头",
+   "price": 199,
+   "warranty": 12,
+   "specs": {
+    "分辨率": "2K",
+    "水平旋转度": 355,
+    "存储上限G": 256
+   },
+   "features": [
+    "摄像头",
+    "夜视",
+    "双向语音",
+    "移动侦测",
+    "App远程控制"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CAM3",
+   "pid": "P2077",
+   "name": "全景看护摄像头 4K旗舰版",
+   "category": "看护摄像头",
+   "price": 299,
+   "warranty": 24,
+   "specs": {
+    "分辨率": "4K",
+    "水平旋转度": 360,
+    "存储上限G": 512
+   },
+   "features": [
+    "摄像头",
+    "夜视",
+    "双向语音",
+    "移动侦测",
+    "App远程控制",
+    "激光逗猫"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-HP15",
+   "pid": "P2078",
+   "name": "恒温加热垫 加大版",
+   "category": "加热垫",
+   "price": 99,
+   "warranty": 12,
+   "specs": {
+    "尺寸": "50cm × 35cm",
+    "温控上限℃": 38
+   },
+   "features": [
+    "过热保护",
+    "防水"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-HP25",
+   "pid": "P2079",
+   "name": "智能加热垫 定时版",
+   "category": "加热垫",
+   "price": 149,
+   "warranty": 12,
+   "specs": {
+    "尺寸": "55cm × 40cm",
+    "温控上限℃": 45
+   },
+   "features": [
+    "过热保护",
+    "防水",
+    "温控",
+    "定时功能"
+   ],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CT20",
+   "pid": "P2080",
+   "name": "紧凑型猫爬架",
+   "category": "猫爬架",
+   "price": 199,
+   "warranty": 12,
+   "specs": {
+    "高度m": 1.2,
+    "单层承重kg": 8
+   },
+   "features": [],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-CT40",
+   "pid": "P2081",
+   "name": "豪华猫爬架",
+   "category": "猫爬架",
+   "price": 399,
+   "warranty": 24,
+   "specs": {
+    "高度m": 1.8,
+    "单层承重kg": 12
+   },
+   "features": [],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-NEST10",
+   "pid": "P2082",
+   "name": "夏季凉感猫窝",
+   "category": "猫窝",
+   "price": 79,
+   "warranty": 12,
+   "specs": {
+    "直径cm": 45,
+    "适用体重上限kg": 6,
+    "外套可机洗": "支持"
+   },
+   "features": [],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-NEST30",
+   "pid": "P2083",
+   "name": "四季保暖猫窝 加大版",
+   "category": "猫窝",
+   "price": 129,
+   "warranty": 12,
+   "specs": {
+    "直径cm": 60,
+    "适用体重上限kg": 10,
+    "外套可机洗": "不支持"
+   },
+   "features": [],
+   "custom": false,
+   "extended": true
+  },
+  {
+   "model": "MH-NEST40",
+   "pid": "P2084",
+   "name": "定制刺绣猫窝",
+   "category": "猫窝",
+   "price": 169,
+   "warranty": 12,
+   "specs": {
+    "直径cm": 50,
+    "适用体重上限kg": 8,
+    "外套可机洗": "不支持",
+    "定制服务": "刺绣"
+   },
+   "features": [],
+   "custom": true,
+   "extended": true
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "ran_at": "2026-11-19T11:07:11",
+  "checked": 161,
+  "mismatch": 0,
+  "passed": true,
+  "onnx_path": "data\\classifier\\onnx\\model.onnx",
+  "onnx_bytes": 409354806,
+  "opset": 17
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17T11:13:36.670208+00:00",
+  "judge_model": "deepseek-flash",
+  "judge_base_url": "https://api.deepseek.com/v1",
+  "temperature": 0,
+  "threshold": 0.9,
+  "sample_counts": {
+    "total": 99,
+    "good": 80,
+    "bad": 19
+  },
+  "agreement_rate": 1.0,
+  "cohen_kappa": 1.0,
+  "good_pass_rate": 1.0,
+  "bad_detection_rate": 1.0,
+  "passed": true,
+  "mismatches": [],
+  "measurement_note": "隔离环境自建校准集，不代表线上；未通过则需修改提示词后重跑。"
+}

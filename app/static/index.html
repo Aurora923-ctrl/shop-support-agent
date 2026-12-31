@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>喵喵优选 · 智能客服</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='2' y='2' width='4' height='4' fill='%232b2632'/><rect x='10' y='2' width='4' height='4' fill='%232b2632'/><rect x='2' y='4' width='12' height='9' fill='%232b2632'/><rect x='3' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='11' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='3' y='5' width='10' height='7' fill='%23ff9f57'/><rect x='5' y='7' width='1' height='2' fill='%232b2632'/><rect x='10' y='7' width='1' height='2' fill='%232b2632'/><rect x='7' y='9' width='2' height='1' fill='%23ff8095'/></svg>" />
+  <style>
+    :root {
+      --ink: #2b2632;
+      --fur: #ff9f57;
+      --coral: #ff7a59;
+      --cream: #fff6e6;
+      --paper: #fffaf0;
+      --muted: #9b8f86;
+      --error: #d6455a;
+      --online: #5fcf6a;
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 3px 3px 0 var(--ink);
+      --shadow-lg: 8px 8px 0 var(--ink);
+    }
+    * { box-sizing: border-box; }
+    img, svg { image-rendering: pixelated; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas,
+        "PingFang SC", "Microsoft YaHei", monospace;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f7d9a8;
+      background-image:
+        linear-gradient(rgba(43,38,50,0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(43,38,50,0.05) 2px, transparent 2px);
+      background-size: 24px 24px;
+    }
+    .app {
+      width: 100%;
+      max-width: 980px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: row;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    @media (min-width: 780px) {
+      .app {
+        height: min(90dvh, 860px);
+        border: 4px solid var(--ink);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    /* ---------- 会话侧栏(多会话切换,验收长对话记忆用) ---------- */
+    #sidebar {
+      flex: none;
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      border-right: 4px solid var(--ink);
+      background: var(--paper);
+    }
+    @media (max-width: 779px) { #sidebar { display: none; } }
+    .sb-head {
+      padding: 14px 12px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--fur);
+      font-weight: 700; font-size: 13px; letter-spacing: 1px;
+    }
+    #conv-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    #conv-list::-webkit-scrollbar { width: 10px; }
+    #conv-list::-webkit-scrollbar-thumb { background: var(--fur); border: 2px solid var(--paper); }
+    .conv-item {
+      text-align: left;
+      border: 3px solid var(--ink);
+      background: var(--cream);
+      padding: 8px 9px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .06s steps(1), box-shadow .06s steps(1), background .06s;
+    }
+    .conv-item:hover { background: #ffedd6; }
+    .conv-item:active { transform: translate(2px, 2px); box-shadow: none; }
+    .conv-item.active { background: var(--fur); transform: translate(2px, 2px); box-shadow: none; }
+    .conv-item .ci-top { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .conv-item .ci-sum {
+      font-size: 9px; font-weight: 700; color: #fff; background: var(--coral);
+      border: 1px solid var(--ink); padding: 0 4px; letter-spacing: .5px;
+    }
+    .conv-item .ci-preview {
+      font-size: 11px; color: var(--muted); margin-top: 3px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sb-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 18px 6px; }
+
+    /* ---------- header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--fur);
+    }
+    .avatar {
+      flex: none;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+    }
+    .avatar.lg { width: 46px; height: 46px; padding: 4px; }
+    .avatar.sm { width: 34px; height: 34px; padding: 3px; box-shadow: 2px 2px 0 var(--ink); }
+    .avatar svg { width: 100%; height: 100%; display: block; }
+    .head-meta { display: flex; flex-direction: column; line-height: 1.35; }
+    .head-meta .name { font-weight: 700; font-size: 15px; letter-spacing: .5px; }
+    .head-meta .status { font-size: 11px; color: #6b5b48; display: flex; align-items: center; gap: 6px; }
+    .dot-online { width: 8px; height: 8px; background: var(--online); border: 2px solid var(--ink); }
+    header .spacer { flex: 1; }
+    #logout {
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    #new-chat {
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform .06s steps(1), box-shadow .06s steps(1);
+    }
+    #new-chat:hover { background: #fff; }
+    #new-chat:active { transform: translate(3px, 3px); box-shadow: none; }
+
+    /* ---------- messages ---------- */
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 18px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #messages::-webkit-scrollbar { width: 12px; }
+    #messages::-webkit-scrollbar-track { background: transparent; }
+    #messages::-webkit-scrollbar-thumb { background: var(--fur); border: 3px solid var(--cream); }
+
+    .row { display: flex; align-items: flex-end; gap: 10px; animation: pop .12s steps(2); }
+    .row.user { justify-content: flex-end; }
+    .row.bot { justify-content: flex-start; }
+    @keyframes pop { from { transform: translateY(6px); } to { transform: translateY(0); } }
+
+    .bubble {
+      max-width: 74%;
+      padding: 11px 14px;
+      border: 3px solid var(--ink);
+      line-height: 1.65;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: var(--shadow-sm);
+    }
+    .row.bot .bubble { background: var(--paper); color: var(--ink); }
+    .row.user .bubble { background: var(--coral); color: #fff; }
+    .bubble.error { background: #ffe3e6; color: var(--error); }
+    .partial-note {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed currentColor;
+      color: var(--error);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tool-badges { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+    .tool-badges:empty { display: none; }
+    .tool-badge {
+      align-self: flex-start;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(0,0,0,.05);
+      border: 1px dashed var(--muted);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .subagent-progress {
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(0,0,0,.035);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 8px;
+      padding: 5px 9px;
+    }
+    .subagent-progress summary { cursor: pointer; font-weight: 600; user-select: none; }
+    .subagent-list { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+    .subagent-item { font-size: 12px; }
+    /* markdown 渲染(仅 bot 气泡文本区) */
+    .bubble-text { white-space: normal; }
+    .bubble-text > *:first-child { margin-top: 0; }
+    .bubble-text > *:last-child { margin-bottom: 0; }
+    .bubble-text p { margin: 0 0 8px; }
+    .bubble-text h1, .bubble-text h2, .bubble-text h3,
+    .bubble-text h4, .bubble-text h5, .bubble-text h6 {
+      margin: 10px 0 6px; font-size: 15px; font-weight: 700;
+    }
+    .bubble-text ul, .bubble-text ol { margin: 6px 0; padding-left: 20px; }
+    .bubble-text li { margin: 2px 0; }
+    .bubble-text code {
+      background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+    }
+    .bubble-text pre {
+      background: rgba(0,0,0,.06); padding: 8px 10px; border-radius: 6px;
+      overflow-x: auto; margin: 8px 0;
+    }
+    .bubble-text pre code { background: none; padding: 0; }
+    .bubble-text table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+    .bubble-text th, .bubble-text td {
+      border: 1px solid var(--muted); padding: 4px 8px; text-align: left;
+    }
+    .bubble-text th { background: rgba(0,0,0,.05); font-weight: 700; }
+    .bubble-text hr { border: none; border-top: 2px dashed var(--muted); margin: 10px 0; }
+    .bubble-text a { color: var(--coral); text-decoration: underline; }
+    .bubble-text strong { font-weight: 700; }
+    .bubble-text blockquote {
+      margin: 6px 0; padding: 2px 10px; border-left: 3px solid var(--muted); color: var(--muted);
+    }
+
+    /* ---------- 可点引用角标 + 来源浮层 ---------- */
+    .cite {
+      cursor: pointer;
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 11px;
+      vertical-align: super;
+      line-height: 0;
+      padding: 0 1px;
+      border-bottom: 2px solid var(--coral);
+      user-select: none;
+    }
+    .cite:hover { background: var(--coral); color: #fff; }
+    .cite-pop {
+      position: fixed;
+      z-index: 50;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+    .cite-pop-path {
+      font-weight: 700; font-size: 12px; color: var(--coral);
+      border-bottom: 2px dashed var(--muted); padding-bottom: 5px; margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .cite-pop-q { font-weight: 700; margin-bottom: 4px; }
+    .cite-pop-a { color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+    .cite-pop-meta { margin-top: 7px; font-size: 11px; color: var(--muted); }
+
+    /* ---------- 每段回答满意度反馈(👍/👎) ---------- */
+    .feedback { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .fb-btn {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      width: 32px; height: 28px;
+      display: grid; place-items: center;
+      font-size: 14px; line-height: 1; padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .06s steps(1), box-shadow .06s steps(1), background .06s;
+    }
+    .fb-btn:hover:not(:disabled) { background: #ffedd6; }
+    .fb-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+    .fb-btn.active { background: var(--coral); color: #fff; transform: translate(2px, 2px); box-shadow: none; }
+    .fb-btn.dim { opacity: .4; }
+    .fb-btn:disabled { cursor: default; }
+    .fb-btn svg { width: 18px; height: 18px; display: block; image-rendering: auto; }
+    .fb-done { font-size: 11px; color: var(--muted); letter-spacing: .3px; }
+
+    /* typing indicator (blocky) */
+    .typing { display: inline-flex; gap: 5px; padding: 3px 1px; }
+    .typing span {
+      width: 8px; height: 8px; background: var(--coral);
+      animation: blink 1s steps(2) infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: .25; } }
+
+    /* ---------- empty state ---------- */
+    .empty {
+      margin: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 20px 12px;
+      animation: pop .16s steps(3);
+    }
+    .empty .mascot {
+      width: 96px; height: 96px; padding: 10px;
+      border: 4px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .empty .mascot svg { width: 100%; height: 100%; display: block; }
+    .empty h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: 1px; }
+    .empty p { margin: 0; color: var(--muted); font-size: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; max-width: 440px; }
+    .chip {
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform .06s steps(1), box-shadow .06s steps(1), background .06s;
+    }
+    .chip:hover { background: #ffedd6; }
+    .chip:active { transform: translate(3px, 3px); box-shadow: none; }
+
+    /* ---------- actions 帧 - 转人工/建工单两独立按钮 ---------- */
+    .action-bar { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .action-btn {
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform .06s steps(1), box-shadow .06s steps(1), background .06s;
+    }
+    .action-btn:hover:not(:disabled) { background: #ffedd6; }
+    .action-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+    .action-btn:disabled { background: #e8dcc8; color: var(--muted); cursor: not-allowed; }
+
+    /* ---------- 建工单表单弹窗 ---------- */
+    .modal-mask {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(43, 38, 50, .45);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-mask.open { display: flex; }
+    .ticket-modal {
+      width: 100%; max-width: 420px;
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+    .ticket-modal h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+    .ticket-modal .sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+    .ticket-field { margin-bottom: 14px; }
+    .ticket-field label { display: block; font-size: 12.5px; margin-bottom: 6px; color: var(--ink); }
+    .ticket-field label .req { color: var(--error); }
+    .ticket-field select,
+    .ticket-field textarea {
+      width: 100%; font-family: inherit; font-size: 13px; color: var(--ink);
+      border: 3px solid var(--ink); background: var(--cream);
+      padding: 9px 10px; box-shadow: var(--shadow-sm);
+    }
+    .ticket-field textarea { resize: vertical; min-height: 88px; }
+    .ticket-field select:focus,
+    .ticket-field textarea:focus { outline: none; background: #fff; }
+    .ticket-err { color: var(--error); font-size: 12px; min-height: 16px; margin: -6px 0 10px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions button {
+      border: 3px solid var(--ink); font-family: inherit; font-size: 13px;
+      padding: 9px 16px; cursor: pointer; box-shadow: var(--shadow-sm);
+    }
+    .modal-actions .cancel { background: var(--paper); color: var(--ink); }
+    .modal-actions .cancel:hover { background: #ffedd6; }
+    .modal-actions .submit { background: var(--coral); color: #fff; }
+    .modal-actions .submit:hover:not(:disabled) { background: #ff6a45; }
+    .modal-actions button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+    .modal-actions .submit:disabled { background: #e8dcc8; color: var(--muted); cursor: not-allowed; }
+    /* 订单选择器卡片(interrupt 缺订单号时聊天流里点选) */
+    .order-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .order-card {
+      text-align: left; border: 3px solid var(--ink); background: var(--cream);
+      padding: 9px 11px; cursor: pointer; box-shadow: var(--shadow-sm);
+      font-family: inherit; color: var(--ink);
+    }
+    .order-card:hover:not(:disabled) { background: #ffedd6; }
+    .order-card:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+    .order-card:disabled { cursor: not-allowed; opacity: .55; }
+    .order-card.picked { background: #ffe0b3; opacity: 1; }
+    .order-card .oc-top { font-size: 13px; font-weight: 700; }
+    .order-card .oc-mid { font-size: 12.5px; margin-top: 2px; }
+    .order-card .oc-bot { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* ---------- 工单预览确认卡(interrupt confirm_ticket) ---------- */
+    .ticket-confirm {
+      border: 3px solid var(--ink); background: var(--cream);
+      padding: 10px 12px; margin-top: 10px; box-shadow: var(--shadow-sm);
+    }
+    .ticket-confirm .tc-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .ticket-confirm .tc-row { font-size: 12.5px; margin-top: 3px; display: flex; gap: 6px; }
+    .ticket-confirm .tc-label { color: var(--muted); flex: none; }
+    .ticket-confirm .tc-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .ticket-confirm .tc-cancel { background: var(--paper); }
+    .ticket-confirm.decided { opacity: .75; }
+    .refund-evidence-list { margin: 10px 0; }
+    .refund-evidence-item {
+      border: 2px solid var(--ink); background: var(--cream);
+      padding: 8px 10px; margin: 8px 0; box-shadow: var(--shadow-sm);
+    }
+    .refund-evidence-item p { margin: 4px 0; font-size: 13px; }
+
+    /* ---------- composer ---------- */
+    footer { padding: 14px 16px 16px; border-top: 4px solid var(--ink); background: var(--cream); }
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      padding: 8px 8px 8px 14px;
+      box-shadow: var(--shadow);
+    }
+    #input {
+      flex: 1;
+      resize: none;
+      border: none;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 14.5px;
+      font-family: inherit;
+      line-height: 1.5;
+      max-height: 128px;
+      color: var(--ink);
+    }
+    #input:focus { outline: none; }
+    #input::placeholder { color: var(--muted); }
+    #send {
+      flex: none;
+      width: 44px; height: 44px;
+      border: 3px solid var(--ink);
+      background: var(--coral);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform .06s steps(1), box-shadow .06s steps(1);
+    }
+    #send:hover:not(:disabled) { background: #ff8b6d; }
+    #send:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+    #send:disabled { background: #d8cbc0; cursor: not-allowed; box-shadow: none; }
+    #send svg { width: 22px; height: 22px; display: block; }
+    .foot-note { text-align: center; color: var(--muted); font-size: 11px; margin: 10px 0 0; letter-spacing: .3px; }
+    body.auth-pending .app { visibility: hidden; }
+    .auth-screen {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; background: var(--cream);
+    }
+    .auth-screen.open { display: flex; }
+    .auth-box {
+      width: 100%; max-width: 380px; padding: 24px;
+      border: 4px solid var(--ink); background: var(--paper); box-shadow: var(--shadow-lg);
+    }
+    .auth-box h1 { margin: 0 0 18px; font-size: 20px; }
+    .auth-box label { display: block; margin: 12px 0 5px; font-size: 13px; }
+    .auth-box input {
+      box-sizing: border-box; width: 100%; padding: 10px;
+      border: 3px solid var(--ink); background: var(--cream); font: inherit;
+    }
+    .auth-box button {
+      width: 100%; margin-top: 16px; padding: 10px;
+      border: 3px solid var(--ink); background: var(--coral); color: white;
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    #login-error { min-height: 18px; margin: 10px 0 0; color: var(--error); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar">
+      <div class="sb-head">会话记录</div>
+      <div id="conv-list"></div>
+    </aside>
+    <div class="main">
+    <header>
+      <div class="avatar lg" data-cat></div>
+      <div class="head-meta">
+        <span class="name">小喵 · 智能客服</span>
+        <span class="status"><span class="dot-online"></span>ONLINE · 喵喵优选</span>
+      </div>
+      <div class="spacer"></div>
+      <button id="my-cart" type="button" title="查看当前意向单（购物车草稿，未支付）">意向单</button>
+      <button id="my-refunds" type="button">退款案件</button>
+      <button id="new-chat" type="button">＋ 新对话</button>
+      <button id="logout" type="button">退出</button>
+    </header>
+
+    <div id="messages"></div>
+
+    <footer>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="输入消息,和小喵聊聊吧~(回车发送 / Shift+回车换行)"></textarea>
+        <button id="send" type="button" aria-label="发送">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor">
+            <rect x="2" y="7" width="8" height="2"/><rect x="8" y="5" width="2" height="2"/>
+            <rect x="8" y="9" width="2" height="2"/><rect x="10" y="3" width="2" height="2"/>
+            <rect x="10" y="11" width="2" height="2"/><rect x="12" y="1" width="2" height="2"/>
+            <rect x="12" y="13" width="2" height="2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="foot-note">小喵是 AI 助手,涉及具体订单会为你转接人工核实</p>
+    </footer>
+    </div><!-- /.main -->
+  </div>
+
+  <!-- 建工单表单弹窗(点「建工单」弹出,选类别+填描述再提交) -->
+  <div class="modal-mask" id="ticketMask">
+    <div class="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <h3 id="ticketTitle">创建工单</h3>
+      <p class="sub">小喵会把问题登记成工单跟进处理</p>
+      <div class="ticket-field">
+        <label for="ticketType">反馈类别 <span class="req">*</span></label>
+        <select id="ticketType">
+          <option value="" disabled selected>请选择反馈类别…</option>
+          <option value="售后">售后</option>
+          <option value="投诉">投诉</option>
+          <option value="咨询">咨询</option>
+        </select>
+      </div>
+      <div class="ticket-field">
+        <label for="ticketDesc">反馈描述 <span class="req">*</span></label>
+        <textarea id="ticketDesc" placeholder="请描述您遇到的问题…"></textarea>
+      </div>
+      <div class="ticket-err" id="ticketErr"></div>
+      <div class="modal-actions">
+        <button type="button" class="cancel" id="ticketCancel">取消</button>
+        <button type="button" class="submit" id="ticketSubmit">提交工单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 意向单查看弹窗(只读快照;结算仍由用户自行前往现有系统完成) -->
+  <div class="modal-mask" id="cartMask">
+    <div class="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <h3 id="cartTitle">🛒 我的意向单</h3>
+      <p class="sub">购物车草稿 · 未支付，需自行前往结算完成下单</p>
+      <div id="cartBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="cancel" id="cartClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-screen open" id="auth-screen">
+    <form class="auth-box" id="login-form">
+      <h1>登录喵喵优选客服</h1>
+      <label for="login-username">用户名</label>
+      <input id="login-username" name="username" autocomplete="username" required />
+      <label for="login-password">密码</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+      <p id="login-error" role="alert"></p>
+      <button type="submit" id="login-submit">登录</button>
+    </form>
+  </div>
+
+  <script>
+    const CONV_KEY = "mewhelp_conversation_id";     // 当前会话 id,由后端 done 帧回传
+    let csrfToken = "";
+    let handoffPollTimer = null;
+    let handoffAfterId = 0;
+    let currentHandoff = null;
+    const SUGGESTIONS = ["退换货政策是怎样的?", "怎么查我的物流进度?", "猫粮怎么选?", "会员有什么权益?"];
+    const CAT_SVG =
+      '<svg viewBox="0 0 16 16" shape-rendering="crispEdges">' +
+      '<rect x="2" y="2" width="4" height="4" fill="#2b2632"/>' +
+      '<rect x="10" y="2" width="4" height="4" fill="#2b2632"/>' +
+      '<rect x="2" y="4" width="12" height="9" fill="#2b2632"/>' +
+      '<rect x="3" y="3" width="2" height="3" fill="#ff9f57"/>' +
+      '<rect x="11" y="3" width="2" height="3" fill="#ff9f57"/>' +
+      '<rect x="3" y="5" width="10" height="7" fill="#ff9f57"/>' +
+      '<rect x="5" y="7" width="1" height="2" fill="#2b2632"/>' +
+      '<rect x="10" y="7" width="1" height="2" fill="#2b2632"/>' +
+      '<rect x="7" y="9" width="2" height="1" fill="#ff8095"/>' +
+      '<rect x="4" y="10" width="1" height="1" fill="#ffd7a8"/>' +
+      '<rect x="11" y="10" width="1" height="1" fill="#ffd7a8"/>' +
+      "</svg>";
+    // 点赞/点踩大拇指(矢量填充,fill=currentColor:平时 ink、点亮时随按钮变白)
+    const THUMB_UP_SVG =
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
+    const THUMB_DOWN_SVG =
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>';
+    const messagesEl = document.getElementById("messages");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("send");
+    const newChatBtn = document.getElementById("new-chat");
+    const authScreen = document.getElementById("auth-screen");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const loginSubmit = document.getElementById("login-submit");
+
+    for (const el of document.querySelectorAll("[data-cat]")) el.innerHTML = CAT_SVG;
+
+    function showLogin() {
+      csrfToken = "";
+      document.body.classList.remove("auth-pending");
+      authScreen.classList.add("open");
+      loginForm.elements.username.focus();
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      const method = (options.method || "GET").toUpperCase();
+      if (!["GET", "HEAD", "OPTIONS"].includes(method) && csrfToken) {
+        headers.set("X-CSRF-Token", csrfToken);
+      }
+      const response = await fetch(url, { ...options, headers, credentials: "same-origin" });
+      if (response.status === 401) showLogin();
+      return response;
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginError.textContent = "";
+      loginSubmit.disabled = true;
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            username: loginForm.elements.username.value,
+            password: loginForm.elements.password.value,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error("用户名或密码错误");
+        csrfToken = data.csrf_token;
+        clearConversationId();
+        messagesEl.innerHTML = "";
+        convListEl.innerHTML = "";
+        authScreen.classList.remove("open");
+        document.body.classList.remove("auth-pending");
+        renderEmptyState();
+        await loadConversations();
+        inputEl.focus();
+      } catch (error) {
+        loginError.textContent = error.message || "登录失败，请稍后重试";
+      } finally {
+        loginSubmit.disabled = false;
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      try {
+        await apiFetch("/api/auth/logout", { method: "POST" });
+      } finally {
+        clearConversationId();
+        showLogin();
+      }
+    });
+
+    let currentControlVersion = 0;
+    function getConversationId() {
+      const v = localStorage.getItem(CONV_KEY);
+      return v ? Number(v) : null;
+    }
+    function setConversationId(id) {
+      if (id != null) localStorage.setItem(CONV_KEY, String(id));
+    }
+    function stopHandoffPolling() {
+      if (handoffPollTimer) clearInterval(handoffPollTimer);
+      handoffPollTimer = null;
+      handoffAfterId = 0;
+      currentHandoff = null;
+    }
+    function renderCustomerMessage(message) {
+      if (!message || !message.content) return;
+      const bubble = addRow(message.sender_type === "agent" ? "bot" : "user");
+      if (message.sender_type === "agent") {
+        const label = document.createElement("div");
+        label.className = "bubble-text";
+        label.textContent = "人工客服";
+        label.style.fontWeight = "700";
+        bubble.appendChild(label);
+        const text = document.createElement("div");
+        text.className = "bubble-text";
+        text.textContent = message.content;
+        bubble.appendChild(text);
+      } else {
+        bubble.textContent = message.content;
+      }
+    }
+    function renderHandoffControls() {
+      const existing = messagesEl.querySelector(".handoff-controls");
+      if (!currentHandoff || !["queued", "human"].includes(currentHandoff.control_mode)) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing && existing.dataset.mode === currentHandoff.control_mode) return;
+      if (existing) existing.remove();
+      const bubble = addRow("bot");
+      bubble.classList.add("handoff-controls");
+      bubble.dataset.mode = currentHandoff.control_mode;
+      const status = document.createElement("div");
+      status.className = "bubble-text";
+      status.textContent = currentHandoff.control_mode === "queued"
+        ? "已进入人工排队，客服接入后会在当前会话回复您。"
+        : "人工客服已接入，您可以继续发送消息。";
+      bubble.appendChild(status);
+      if (currentHandoff.status === "queued") {
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.className = "action-btn";
+        cancel.textContent = "取消排队";
+        cancel.addEventListener("click", async () => {
+          cancel.disabled = true;
+          const response = await apiFetch(
+            `/api/conversations/${getConversationId()}/handoffs/${currentHandoff.id}/cancel`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ expected_version: currentHandoff.version }),
+            },
+          );
+          if (response.ok) {
+            currentHandoff = (await response.json());
+            stopHandoffPolling();
+            await switchConversation(getConversationId());
+          } else {
+            cancel.disabled = false;
+          }
+        });
+        bubble.appendChild(cancel);
+      }
+    }
+    async function pollHandoffMessages() {
+      const cid = getConversationId();
+      if (!cid) return;
+      try {
+        const response = await apiFetch(
+          `/api/conversations/${cid}/messages?after_id=${handoffAfterId}`,
+        );
+        if (!response.ok) return;
+        const data = await response.json();
+        currentHandoff = data.handoff;
+        for (const message of data.items || []) {
+          handoffAfterId = Math.max(handoffAfterId, message.id || 0);
+          if (message.sender_type === "agent") renderCustomerMessage(message);
+        }
+        if (currentHandoff && currentHandoff.control_mode === "human") {
+          renderHandoffControls();
+        }
+        if (currentHandoff && ["closed", "cancelled"].includes(currentHandoff.control_mode)) {
+          stopHandoffPolling();
+        }
+      } catch (error) { /* polling is best effort; the next tick retries */ }
+    }
+    function startHandoffPolling(handoff) {
+      stopHandoffPolling();
+      currentHandoff = handoff;
+      renderHandoffControls();
+      pollHandoffMessages();
+      handoffPollTimer = setInterval(pollHandoffMessages, 2000);
+    }
+    function clearConversationId() {
+      localStorage.removeItem(CONV_KEY);
+    }
+
+    function renderEmptyState() {
+      messagesEl.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "empty";
+      wrap.innerHTML =
+        '<div class="mascot">' + CAT_SVG + "</div>" +
+        "<h1>你好,我是小喵</h1>" +
+        "<p>喵喵优选的智能客服,商品、订单、售后都能问我~</p>" +
+        '<div class="chips"></div>';
+      const chips = wrap.querySelector(".chips");
+      for (const s of SUGGESTIONS) {
+        const c = document.createElement("button");
+        c.className = "chip";
+        c.type = "button";
+        c.textContent = s;
+        c.addEventListener("click", () => { if (!sendBtn.disabled) send(s); });
+        chips.appendChild(c);
+      }
+      messagesEl.appendChild(wrap);
+    }
+
+    function clearEmptyState() {
+      const e = messagesEl.querySelector(".empty");
+      if (e) e.remove();
+    }
+
+    function addRow(role) {
+      clearEmptyState();
+      const row = document.createElement("div");
+      row.className = "row " + role;
+      if (role === "bot") {
+        const av = document.createElement("div");
+        av.className = "avatar sm";
+        av.innerHTML = CAT_SVG;
+        row.appendChild(av);
+      }
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return bubble;
+    }
+
+    function addPartialNotice(bubble, saved = true) {
+      const note = document.createElement("div");
+      note.className = "partial-note";
+      note.textContent = saved
+        ? "回答中断，以上内容不完整。"
+        : "回答中断；历史记录可能未能保存这段内容。";
+      bubble.appendChild(note);
+    }
+
+    function showTyping(bubble) {
+      bubble.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
+    }
+
+    function setBusy(busy) {
+      sendBtn.disabled = busy;
+      inputEl.disabled = busy;
+      if (!busy) inputEl.focus();
+    }
+
+    // ---------- 轻量 markdown 渲染(零依赖,先转义再解析,防注入) ----------
+    function escapeHtml(s) {
+      return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    }
+    function renderInline(s) {
+      s = s.replace(/`([^`]+)`/g, (m, c) => "<code>" + c + "</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+      // 仅允许 http(s) 链接,挡 javascript: 等
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      return s;
+    }
+    function renderMarkdown(md) {
+      const lines = escapeHtml(md).split("\n");
+      const out = [];
+      const isTableSep = (l) => l && l.includes("-") && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(l);
+      const splitRow = (l) => l.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim());
+      const isSpecial = (l, next) =>
+        /^```/.test(l) || /^(#{1,6})\s/.test(l) || /^\s*[-*+]\s+/.test(l) ||
+        /^\s*\d+\.\s+/.test(l) || /^\s*(---|\*\*\*|___)\s*$/.test(l) || /^\s*>\s?/.test(l) ||
+        (l.includes("|") && isTableSep(next));
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        let m;
+        if (/^```/.test(line)) {                                   // 代码块
+          const buf = []; i++;
+          while (i < lines.length && !/^```\s*$/.test(lines[i])) { buf.push(lines[i]); i++; }
+          i++;
+          out.push("<pre><code>" + buf.join("\n") + "</code></pre>"); continue;
+        }
+        if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {               // 标题
+          const n = m[1].length; out.push(`<h${n}>` + renderInline(m[2]) + `</h${n}>`); i++; continue;
+        }
+        if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { out.push("<hr>"); i++; continue; }  // 分隔线
+        if (line.includes("|") && isTableSep(lines[i + 1])) {      // 表格
+          const headers = splitRow(line); i += 2; const rows = [];
+          while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+            rows.push(splitRow(lines[i])); i++;
+          }
+          let t = "<table><thead><tr>" + headers.map((c) => "<th>" + renderInline(c) + "</th>").join("") + "</tr></thead><tbody>";
+          for (const r of rows) t += "<tr>" + r.map((c) => "<td>" + renderInline(c) + "</td>").join("") + "</tr>";
+          out.push(t + "</tbody></table>"); continue;
+        }
+        if (/^\s*[-*+]\s+/.test(line)) {                           // 无序列表
+          const items = [];
+          while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+            items.push("<li>" + renderInline(lines[i].replace(/^\s*[-*+]\s+/, "")) + "</li>"); i++;
+          }
+          out.push("<ul>" + items.join("") + "</ul>"); continue;
+        }
+        if (/^\s*\d+\.\s+/.test(line)) {                           // 有序列表
+          const items = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            items.push("<li>" + renderInline(lines[i].replace(/^\s*\d+\.\s+/, "")) + "</li>"); i++;
+          }
+          out.push("<ol>" + items.join("") + "</ol>"); continue;
+        }
+        if (/^\s*>\s?/.test(line)) {                               // 引用
+          const buf = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+          out.push("<blockquote>" + buf.map(renderInline).join("<br>") + "</blockquote>"); continue;
+        }
+        if (line.trim() === "") { i++; continue; }                 // 空行
+        const para = [];                                           // 段落
+        while (i < lines.length && lines[i].trim() !== "" && !isSpecial(lines[i], lines[i + 1])) {
+          para.push(lines[i]); i++;
+        }
+        out.push("<p>" + para.map(renderInline).join("<br>") + "</p>");
+      }
+      return out.join("");
+    }
+
+    // ---------- 引用角标 [n] → 可点,弹来源浮层(section_path + 原文) ----------
+    let citePop = null;
+    function ensureCitePop() {
+      if (citePop) return citePop;
+      citePop = document.createElement("div");
+      citePop.className = "cite-pop";
+      citePop.hidden = true;
+      document.body.appendChild(citePop);
+      document.addEventListener("click", (e) => {
+        if (citePop.hidden) return;
+        if (!citePop.contains(e.target) && !e.target.classList.contains("cite")) hideCitePop();
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideCitePop(); });
+      window.addEventListener("resize", hideCitePop);
+      return citePop;
+    }
+    function hideCitePop() { if (citePop) citePop.hidden = true; }
+    function showCitePop(sup, c) {
+      const pop = ensureCitePop();
+      pop.innerHTML =
+        '<div class="cite-pop-path">' + escapeHtml(c.section_path || "来源") + "</div>" +
+        (c.question ? '<div class="cite-pop-q">' + escapeHtml(c.question) + "</div>" : "") +
+        '<div class="cite-pop-a">' + escapeHtml(c.answer || "") + "</div>" +
+        '<div class="cite-pop-meta">来源编号 [' + c.n + "]" +
+        (c.content_type ? " · " + escapeHtml(c.content_type) : "") + "</div>";
+      pop.hidden = false;
+      // 定位:角标下方,超出视口右/下边则回收
+      const r = sup.getBoundingClientRect();
+      const pw = Math.min(320, window.innerWidth - 24);
+      pop.style.width = pw + "px";
+      let left = Math.min(r.left, window.innerWidth - pw - 12);
+      let top = r.bottom + 6;
+      if (top + pop.offsetHeight > window.innerHeight - 12) top = Math.max(12, r.top - pop.offsetHeight - 6);
+      pop.style.left = Math.max(12, left) + "px";
+      pop.style.top = top + "px";
+    }
+    function decorateCitations(container, citations) {
+      const byN = new Map(citations.map((c) => [String(c.n), c]));
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const targets = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement.classList.contains("cite")) continue;
+        if (/\[\d+\]/.test(node.nodeValue)) targets.push(node);
+      }
+      for (const textNode of targets) {
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        const re = /\[(\d+)\]/g;
+        let m;
+        while ((m = re.exec(textNode.nodeValue))) {
+          const c = byN.get(m[1]);
+          if (!c) continue;  // 非有效编号,保留原文
+          if (m.index > last) frag.appendChild(document.createTextNode(textNode.nodeValue.slice(last, m.index)));
+          const sup = document.createElement("sup");
+          sup.className = "cite";
+          sup.textContent = "[" + m[1] + "]";
+          sup.title = c.section_path || "查看来源";
+          sup.addEventListener("click", (e) => { e.stopPropagation(); showCitePop(sup, c); });
+          frag.appendChild(sup);
+          last = m.index + m[0].length;
+        }
+        if (last > 0) {
+          if (last < textNode.nodeValue.length) frag.appendChild(document.createTextNode(textNode.nodeValue.slice(last)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        }
+      }
+    }
+
+    // ---------- 每段回答满意度反馈(👍/👎,点一次点亮 + 已反馈,一次性)----------
+    function addFeedbackBar(bubble) {
+      if (bubble.querySelector(".feedback")) return;   // 防重复挂
+      const bar = document.createElement("div");
+      bar.className = "feedback";
+      const up = document.createElement("button");
+      up.type = "button"; up.className = "fb-btn"; up.innerHTML = THUMB_UP_SVG;
+      up.setAttribute("aria-label", "这条回答有帮助");
+      const down = document.createElement("button");
+      down.type = "button"; down.className = "fb-btn"; down.innerHTML = THUMB_DOWN_SVG;
+      down.setAttribute("aria-label", "这条回答没帮助");
+      const done = document.createElement("span");
+      done.className = "fb-done"; done.hidden = true; done.textContent = "已反馈,谢谢~";
+      bar.append(up, down, done);
+      // 向上找这条回答之前最近的用户气泡,把该轮用户原话带给后端(👎 落池要用)
+      function userQuestionBefore() {
+        let row = bubble.closest(".row");
+        while (row && (row = row.previousElementSibling)) {
+          if (row.classList && row.classList.contains("user")) {
+            const b = row.querySelector(".bubble");
+            return (b ? b.textContent : row.textContent).trim();
+          }
+        }
+        return "";
+      }
+      function give(chosen, other) {
+        if (bar.dataset.given) return;   // 一次性,点过不再变
+        bar.dataset.given = "1";
+        chosen.classList.add("active");  // 点亮选中的
+        other.classList.add("dim");      // 另一个淡出
+        up.disabled = true; down.disabled = true;
+        done.hidden = false;             // 显示"已反馈"
+        // 反馈接后端——👎 落低置信度问题池进飞轮,👍 后端只记日志;失败静默,UI 行为不变
+        apiFetch("/api/feedback", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ conversation_id: getConversationId(),
+                                 rating: chosen === down ? "down" : "up",
+                                 question: userQuestionBefore() }),
+        }).catch(() => {});
+      }
+      up.addEventListener("click", () => give(up, down));
+      down.addEventListener("click", () => give(down, up));
+      bubble.appendChild(bar);
+    }
+
+    // ---------- actions 帧 - 转人工/建工单两按钮交互 ----------
+    function renderActions(bubble, items) {
+      const bar = document.createElement("div");
+      bar.className = "action-bar";
+      for (const a of items) {
+        if (a.type === "select_order") {
+          // 报了不属于自己的订单号被拒,把他名下的单列出来点选。拒绝之后得给条出路,
+          // 否则用户既查不到,也不知道自己的单号是多少
+          renderOrderCards(bubble, a.orders || [], pickThenAsk);
+          continue;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-btn";
+        if (a.type === "transfer_human") {
+          btn.textContent = "打开人工客服";
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            const cid = getConversationId();
+            if (!cid) {
+              btn.disabled = false;
+              return;
+            }
+            try {
+              const response = await apiFetch("/api/conversations/" + cid + "/handoffs", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  reason_code: a.reason_code || "user_request",
+                  audit_id: a.audit_id || undefined
+                }),
+              });
+              const data = await response.json();
+              if (!response.ok) throw new Error(data.detail?.code || "handoff_failed");
+              startHandoffPolling(data);
+              loadConversations();
+            } catch (error) {
+              btn.disabled = false;
+              const sys = addRow("bot");
+              sys.textContent = "人工入口暂时不可用，请稍后重试。";
+            }
+          });
+        } else if (a.type === "create_ticket") {
+          btn.textContent = "建工单";
+          // 点「建工单」不再直接建单,而是弹出工单表单让用户选类别+填描述再提交
+          btn.addEventListener("click", () => openTicketModal(btn, a.draft || {}));
+        } else if (a.type === "add_to_cart") {
+          btn.textContent = "加入购物车";
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            const pids = Array.isArray(a.product_ids) ? a.product_ids.filter(Boolean) : [];
+            const msg = pids.length
+              ? "帮我把 " + pids.join("、") + " 加入购物车"
+              : "帮我把刚才推荐的加入购物车";
+            await send(msg);
+          });
+        } else if (a.type === "quality_refund_form") {
+          btn.textContent = "申请这件商品退款";
+          btn.addEventListener("click", () => {
+            btn.disabled = true;
+            renderQualityRefund(addRow("bot"), a.draft || {});
+          });
+        } else {
+          continue;
+        }
+        bar.appendChild(btn);
+      }
+      if (bar.children.length) bubble.appendChild(bar);   // 只有订单卡时不留一条空按钮栏
+    }
+
+    // ---------- 建工单表单弹窗控制 ----------
+    const ticketMask = document.getElementById("ticketMask");
+    const ticketType = document.getElementById("ticketType");
+    const ticketDesc = document.getElementById("ticketDesc");
+    const ticketErr = document.getElementById("ticketErr");
+    const ticketSubmit = document.getElementById("ticketSubmit");
+    const ticketCancel = document.getElementById("ticketCancel");
+    let ticketTriggerBtn = null;  // 记住是哪个「建工单」按钮触发的,成功后置灰它
+
+    function openTicketModal(triggerBtn, draft = {}) {
+      ticketTriggerBtn = triggerBtn;
+      const knownTypes = [...ticketType.options].map((option) => option.value);
+      ticketType.value = draft.ticket_type && knownTypes.includes(draft.ticket_type) ? draft.ticket_type : "";
+      ticketDesc.value = draft.description || "";
+      ticketErr.textContent = "";
+      ticketSubmit.disabled = false;
+      ticketSubmit.textContent = "提交工单";
+      ticketMask.classList.add("open");
+      (ticketType.value ? ticketDesc : ticketType).focus();
+    }
+    function closeTicketModal() {
+      ticketMask.classList.remove("open");
+      ticketTriggerBtn = null;
+    }
+
+    ticketCancel.addEventListener("click", closeTicketModal);
+    // 点遮罩空白处 / Esc 关闭(取消不建单,建工单按钮保持可用可重开)
+    ticketMask.addEventListener("click", (e) => { if (e.target === ticketMask) closeTicketModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ticketMask.classList.contains("open")) closeTicketModal();
+    });
+
+    // ---------- 意向单查看(GET /api/cart/active,只读快照,每次打开实时取数) ----------
+    const cartMask = document.getElementById("cartMask");
+    const cartBody = document.getElementById("cartBody");
+    function closeCartModal() { cartMask.classList.remove("open"); }
+    document.getElementById("my-cart").addEventListener("click", async () => {
+      cartMask.classList.add("open");
+      cartBody.innerHTML = '<p class="sub">加载中…</p>';
+      try {
+        const r = await apiFetch("/api/cart/active");
+        if (!r.ok) throw new Error("cart_load_failed");
+        const cart = (await r.json()).cart;
+        if (!cart || !(cart.items || []).length) {
+          cartBody.innerHTML = '<p class="sub">暂无意向单。先让我为您推荐商品，确认加购后会在这里显示。</p>';
+          return;
+        }
+        const rows = cart.items.map((it) =>
+          '<div class="tc-row"><span class="tc-label">' +
+          escapeHtml(it.product_id + " " + (it.product_name || "")) +
+          '</span><span>' + escapeHtml("¥" + Number(it.unit_price).toFixed(2) + " ×" + it.quantity) +
+          "</span></div>").join("");
+        cartBody.innerHTML =
+          '<div class="ticket-confirm"><div class="tc-title">意向单 ' + escapeHtml(cart.cart_no) + "</div>" +
+          rows +
+          '<div class="tc-row"><span class="tc-label">合计</span><span>¥' +
+          Number(cart.total_amount || 0).toFixed(2) + "</span></div></div>";
+      } catch (e) {
+        cartBody.innerHTML = '<p class="sub">意向单加载失败，请稍后重试。</p>';
+      }
+    });
+    document.getElementById("cartClose").addEventListener("click", closeCartModal);
+    cartMask.addEventListener("click", (e) => { if (e.target === cartMask) closeCartModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && cartMask.classList.contains("open")) closeCartModal();
+    });
+
+    ticketSubmit.addEventListener("click", async () => {
+      const type = ticketType.value;
+      const desc = ticketDesc.value.trim();
+      if (!type) { ticketErr.textContent = "请选择反馈类别"; return; }
+      if (!desc) { ticketErr.textContent = "请填写反馈描述"; ticketDesc.focus(); return; }
+      ticketErr.textContent = "";
+      ticketSubmit.disabled = true;
+      ticketSubmit.textContent = "提交中…";
+      const trigger = ticketTriggerBtn;
+      if (trigger) trigger.disabled = true;
+      closeTicketModal();
+      // 表单只负责整理用户意图，真正写入必须进入状态图并经过工单预览确认。
+      await send(desc + "，请帮我创建" + type + "工单");
+    });
+
+    // ---------- 订单选择器卡片(interrupt 缺订单号 → 聊天流点选 → resume 续跑)----------
+    // onPick 决定点完卡片干什么:缺参中断时是 resume 把图续跑下去;订单归属校验拒绝之后
+    // 没有待续跑的图,点了就当用户重新问一句(见 pickThenAsk)。卡片长相只此一份。
+    function renderOrderCards(bubble, orders, onPick, message) {
+      const intro = document.createElement("div");
+      intro.className = "bubble-text";
+      intro.textContent = message || (orders.length ? "请选择您要处理的订单:" : "没有查到可选订单,请直接提供订单号。");
+      bubble.appendChild(intro);
+      const wrap = document.createElement("div");
+      wrap.className = "order-cards";
+      for (const o of orders) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "order-card";
+        card.innerHTML =
+          '<div class="oc-top">订单 ' + escapeHtml(o.order_id) + '</div>' +
+          '<div class="oc-mid">' + escapeHtml(o.product || "") + '</div>' +
+          '<div class="oc-bot">' + escapeHtml(o.status || "") + ' · ¥' + escapeHtml(String(o.amount ?? "")) + '</div>';
+        card.addEventListener("click", async () => {
+          wrap.querySelectorAll(".order-card").forEach((c) => (c.disabled = true));
+          card.classList.add("picked");
+          await (onPick || pickThenResume)(o);
+        });
+        wrap.appendChild(card);
+      }
+      bubble.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // 点完续跑图(有 interrupt 挂着)
+    async function pickThenResume(o) {
+      addRow("user").textContent = "选择订单 " + o.order_id;
+      const nb = addRow("bot");
+      setBusy(true);
+      try {
+        await streamInto(nb, () => apiFetch("/api/actions/resume", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ conversation_id: getConversationId(), control_version: currentControlVersion, order_id: o.order_id }),
+        }));
+      } catch (e) {
+        nb.className = "bubble error";
+        nb.textContent = "续跑失败,请稍后重试";
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function renderRefundItems(bubble, items, message) {
+      const intro = document.createElement("p");
+      intro.textContent = message || "请选择一项商品，按该明细的全部数量申请质量问题仅退款：";
+      bubble.appendChild(intro);
+      for (const item of items) {
+        const btn = document.createElement("button");
+        btn.className = "order-card";
+        btn.textContent = item.product_name + " × " + item.quantity + " · 明细金额 ¥" + item.line_amount;
+        btn.onclick = async () => {
+          bubble.querySelectorAll("button").forEach(b => b.disabled = true);
+          const next = addRow("bot");
+          setBusy(true);
+          try {
+            await streamInto(next, () => apiFetch("/api/actions/resume", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ conversation_id: getConversationId(), control_version: currentControlVersion, order_item_id: item.order_item_id }),
+            }));
+          } catch (e) { next.textContent = "商品选择未完成，请重新发起退款。"; }
+          finally { setBusy(false); }
+        };
+        bubble.appendChild(btn);
+      }
+    }
+
+    function renderRefundDescription(bubble, item, prefill) {
+      bubble.replaceChildren();
+      const card = document.createElement("div");
+      card.className = "ticket-confirm";
+      const title = document.createElement("p");
+      title.textContent = "请描述 " + (item.product_name || "所选商品") + " 的质量问题：";
+      const hint = document.createElement("p");
+      hint.textContent = "描述会作为退款案件的问题说明，供服务端核验并记录。";
+      const desc = document.createElement("textarea");
+      desc.maxLength = 1000;
+      desc.value = prefill || "";
+      desc.placeholder = "例如：咖啡机通电后无法启动，已尝试更换插座";
+      desc.setAttribute("aria-label", "质量问题描述");
+      const error = document.createElement("p");
+      error.setAttribute("role", "alert");
+      const submit = document.createElement("button");
+      submit.type = "button";
+      submit.className = "action-btn";
+      submit.textContent = "继续到申请入口";
+      submit.onclick = async () => {
+        const value = desc.value.trim();
+        if (value.length < 4) {
+          error.textContent = "请至少填写四个字符的质量问题描述。";
+          desc.focus();
+          return;
+        }
+        submit.disabled = true;
+        addRow("user").textContent = value;
+        const next = addRow("bot");
+        setBusy(true);
+        try {
+          await streamInto(next, () => apiFetch("/api/actions/resume", {
+            method: "POST", headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+              conversation_id: getConversationId(),
+              control_version: currentControlVersion,
+              refund_description: value,
+            }),
+          }));
+        } catch (e) {
+          next.className = "bubble error";
+          next.textContent = "问题描述未提交，请重新发起退款。";
+          submit.disabled = false;
+        } finally {
+          setBusy(false);
+        }
+      };
+      card.append(title, hint, desc, error, submit);
+      bubble.appendChild(card);
+      desc.focus();
+    }
+
+    async function refundRequest(path, body, method = "POST") {
+      const resp = await apiFetch("/api/refund-cases" + path, {
+        method, ...(body ? {headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {}),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.detail?.code || "暂时无法确认处理结果");
+      return data;
+    }
+
+    function renderQualityRefund(bubble, draft, existing) {
+      bubble.replaceChildren();
+      const card = document.createElement("div");
+      card.className = "ticket-confirm";
+      const note = document.createElement("p");
+      note.textContent = "商品级质量问题仅退款（模拟），按该商品明细全部数量处理。上传凭证不代表质量问题已被认定。";
+      const summary = document.createElement("p");
+      summary.textContent = "订单 " + draft.order_id + " / " + (draft.product_name || "商品") +
+        " × " + draft.quantity + (draft.line_amount ? " · 明细金额 ¥" + draft.line_amount : "");
+      const content = document.createElement("div");
+      const status = document.createElement("p");
+      status.setAttribute("role", "status");
+      const descriptionInput = document.createElement("textarea");
+      descriptionInput.maxLength = 1000;
+      descriptionInput.value = draft.description || "";
+      descriptionInput.setAttribute("aria-label", "退款问题描述");
+      const descriptionField = document.createElement("div");
+      descriptionField.className = "ticket-field";
+      const descriptionLabel = document.createElement("label");
+      descriptionLabel.textContent = "问题描述（可编辑）";
+      descriptionField.append(descriptionLabel, descriptionInput);
+      const draftError = document.createElement("p");
+      draftError.setAttribute("role", "alert");
+      card.append(note, summary, descriptionField, draftError, status, content);
+      bubble.appendChild(card);
+      let current = existing;
+      const action = (label, callback) => {
+        const btn = document.createElement("button");
+        btn.className = "action-btn"; btn.type = "button"; btn.textContent = label;
+        btn.onclick = async () => {
+          content.querySelectorAll("button").forEach(b => b.disabled = true);
+          try { await callback(); }
+          catch (e) {
+            status.textContent = "处理结果暂未确认：" + e.message + "。请刷新案件状态，勿重复提交。";
+          } finally {
+            content.querySelectorAll("button").forEach(b => b.disabled = false);
+          }
+        };
+        content.appendChild(btn);
+      };
+      const show = data => {
+        current = data;
+        content.replaceChildren();
+        const labels = {
+          awaiting_evidence: "请补充图片或视频凭证", awaiting_confirmation: "请确认退款信息",
+          manual_review: "退款申请审核中", refunded: "模拟退款已完成",
+          refund_pending: "平台结果未知，请查询原请求", refund_submitting: "请求已登记，请查询原请求",
+          refund_failed: "模拟平台明确返回失败", rejected: "审核未通过", cancelled: "已取消",
+          awaiting_information: "请联系人工补充信息",
+        };
+        status.textContent = "案件 " + data.case_id + "：" + (labels[data.status] || data.status) +
+          (data.review_ticket_no ? "，退款审核单 " + data.review_ticket_no : "");
+        if (data.status === "manual_review" || data.user_message) {
+          const reviewNote = document.createElement("p");
+          reviewNote.textContent = data.user_message ||
+            "退款申请正在由平台审核，审核结果会更新在本案件中。";
+          content.appendChild(reviewNote);
+        }
+        const desc = document.createElement("p");
+        desc.textContent = "问题描述：" + data.description;
+        content.appendChild(desc);
+        const renderEvidence = evidence => {
+          if (!evidence?.length) return;
+          const section = document.createElement("div");
+          section.className = "refund-evidence-list";
+          const title = document.createElement("p");
+          title.textContent = "已保存凭证";
+          section.appendChild(title);
+          evidence.forEach((item, index) => {
+            const entry = document.createElement("div");
+            entry.className = "refund-evidence-item";
+            const label = document.createElement("p");
+            const isImage = item.media_type?.startsWith("image/");
+            label.textContent = `凭证 ${index + 1}：${isImage ? "图片" : "视频"}`;
+            entry.appendChild(label);
+            section.appendChild(entry);
+          });
+          content.appendChild(section);
+        };
+        renderEvidence(data.evidence);
+        if (data.status === "awaiting_evidence") {
+          const notice = document.createElement("p");
+          notice.textContent = "请上传原始图片或视频凭证供审核人员核对；上传本身不代表质量问题已被认定。";
+          content.appendChild(notice);
+          const files = document.createElement("input");
+          files.type = "file"; files.multiple = true; files.accept = "image/jpeg,image/png,image/webp,video/mp4,video/quicktime";
+          files.setAttribute("aria-label", "质量问题凭证，最多五个");
+          content.appendChild(files);
+          action("上传凭证", async () => {
+            if (!files.files.length || files.files.length + (data.evidence || []).length > 5) {
+              throw new Error("请选择文件；每个退款案件最多保存五个凭证");
+            }
+            const uploaded = [];
+            let uploadError = null;
+            for (const file of files.files) {
+              const form = new FormData();
+              form.append("conversation_id", data.conversation_id);
+              form.append("case_id", data.case_id);
+              form.append("authorization", data.authorization);
+              form.append("file", file);
+              const resp = await apiFetch("/api/actions/refund-evidence", {method: "POST", body: form});
+              const result = await resp.json();
+              if (!resp.ok) {
+                uploadError = new Error(result.detail?.code || "凭证上传未完成");
+                break;
+              }
+              uploaded.push({
+                evidence_id: result.evidence_ref, media_type: result.media_type,
+              });
+            }
+            if (uploaded.length) {
+              show({...data, evidence: [...(data.evidence || []), ...uploaded]});
+            }
+            if (uploadError) throw uploadError;
+          });
+          action("继续核验", async () => show(await refundRequest("/" + data.case_id + "/preview")));
+        } else if (data.status === "awaiting_confirmation") {
+          if (!data.authorization) {
+            action("获取最新确认信息", async () => show(await refundRequest("/" + data.case_id + "/preview")));
+          } else {
+            const amount = document.createElement("p");
+            amount.textContent = "本次仅退款金额 ¥" + data.approved_amount + "，数量 " + data.quantity +
+              "；决策 " + data.decision_id + "。请核对后确认。";
+            content.appendChild(amount);
+            for (const confirmed of [true, false]) {
+              action(confirmed ? "确认模拟退款" : "取消退款", async () => {
+                show(await refundRequest("/" + data.case_id + "/confirm", {
+                  authorization: data.authorization, payload_hash: data.payload_hash,
+                  decision_id: data.decision_id, confirmed,
+                }));
+              });
+            }
+            action("事实有变化，重新核验", async () => show(await refundRequest("/" + data.case_id + "/preview")));
+          }
+        }
+        if (["refund_pending", "refund_submitting"].includes(data.status)) {
+          action("查询原退款请求", async () => show(await refundRequest("/" + data.case_id + "/reconcile")));
+        }
+        if (data.status === "manual_review") {
+          action("联系人工客服", async () => {
+            const response = await apiFetch(
+              "/api/conversations/" + data.conversation_id + "/handoffs",
+              {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({reason_code: "refund_case_support"}),
+              },
+            );
+            const handoff = await response.json();
+            if (!response.ok) throw new Error(handoff.detail?.code || "handoff_failed");
+            startHandoffPolling(handoff);
+            loadConversations();
+          });
+        }
+        action("刷新案件状态", async () => show(await refundRequest("/" + data.case_id, null, "GET")));
+      };
+      if (current) { show(current); return; }
+      if ((draft.item_options || []).length > 1) {
+        const selectItem = document.createElement("select");
+        selectItem.setAttribute("aria-label", "申请退款的商品");
+        for (const item of draft.item_options) {
+          const option = document.createElement("option");
+          option.value = String(item.order_item_id);
+          option.textContent = item.product_name + " × " + item.quantity + " · ¥" + item.line_amount;
+          option.selected = item.order_item_id === draft.order_item_id;
+          selectItem.appendChild(option);
+        }
+        selectItem.addEventListener("change", () => {
+          const selected = draft.item_options.find(item => String(item.order_item_id) === selectItem.value);
+          if (!selected) return;
+          draft.order_item_id = selected.order_item_id;
+          draft.product_name = selected.product_name;
+          draft.quantity = selected.quantity;
+          draft.line_amount = selected.line_amount;
+          descriptionInput.value = "";
+          summary.textContent = "订单 " + draft.order_id + " / " + selected.product_name +
+            " × " + selected.quantity + " · 明细金额 ¥" + selected.line_amount;
+        });
+        content.appendChild(selectItem);
+      }
+      if ((draft.order_options || []).length > 1) {
+        const selectOrder = document.createElement("select");
+        selectOrder.setAttribute("aria-label", "申请退款的订单");
+        for (const order of draft.order_options) {
+          const option = document.createElement("option");
+          option.value = order.order_id;
+          option.textContent = "订单 " + order.order_id + " / " + order.product + " · " + order.status;
+          option.selected = order.order_id === draft.order_id;
+          selectOrder.appendChild(option);
+        }
+        selectOrder.addEventListener("change", async () => {
+          status.textContent = "正在重新核对订单，请从新订单明细中确认商品。";
+          try {
+            await send("我要申请质量问题退款，请重新选择订单 " + selectOrder.value);
+            card.classList.add("decided");
+            card.querySelectorAll("button, select, textarea").forEach(control => {
+              control.disabled = true;
+            });
+          } catch (e) {
+            status.textContent = "订单未更换，请重试。";
+          }
+        });
+        content.appendChild(selectOrder);
+      }
+      action("核验并创建申请", async () => {
+        const description = descriptionInput.value.trim();
+        if (description.length < 4 || description.length > 1000) {
+          draftError.textContent = "请填写 4 至 1000 个字符的问题描述。";
+          descriptionInput.focus();
+          return;
+        }
+        draftError.textContent = "";
+        show(await refundRequest("", {
+          conversation_id: draft.conversation_id, order_id: draft.order_id,
+          order_item_id: draft.order_item_id,
+          reason_code: draft.reason_code || "quality_issue",
+          description,
+        }));
+      });
+    }
+
+    document.getElementById("my-refunds").onclick = async () => {
+      const bubble = addRow("bot");
+      try {
+        const cases = await refundRequest("", null, "GET");
+        bubble.textContent = cases.length ? "请选择要查询的退款案件：" : "暂无退款案件";
+        for (const data of cases) {
+          const btn = document.createElement("button");
+          btn.className = "order-card";
+          btn.textContent = data.order_id + " / 商品明细 " + data.order_item_id + " / " + data.status;
+          btn.onclick = async () => {
+            try {
+              const latest = await refundRequest("/" + data.case_id, null, "GET");
+              renderQualityRefund(addRow("bot"), latest, latest);
+            } catch (e) { bubble.appendChild(document.createTextNode(e.message)); }
+          };
+          bubble.appendChild(btn);
+        }
+      } catch (e) { bubble.textContent = "暂时无法查询退款案件，请稍后刷新。"; }
+    };
+
+    // 归属校验拒绝之后给的出路。这轮已经答完了,没有图等着续跑,所以走正常发消息那条路
+    async function pickThenAsk(o) {
+      await send("查一下订单 " + o.order_id);
+    }
+
+    // ---------- 工单预览确认卡(interrupt confirm_ticket → 确认提交/取消 → resume 续跑)----------
+    function renderTicketConfirm(bubble, preview) {
+      const intro = document.createElement("div");
+      intro.className = "bubble-text";
+      intro.textContent = "请确认工单信息:";
+      bubble.appendChild(intro);
+      const card = document.createElement("div");
+      card.className = "ticket-confirm";
+      card.innerHTML =
+        '<div class="tc-title">📋 工单预览</div>' +
+        '<div class="tc-row"><span class="tc-label">工单类型</span><span>' + escapeHtml(preview.ticket_type || "咨询") + "</span></div>" +
+        '<div class="tc-row"><span class="tc-label">问题描述</span><span>' + escapeHtml(preview.description || "") + "</span></div>";
+      const btns = document.createElement("div");
+      btns.className = "tc-btns";
+      const mk = (text, confirmed, extraClass) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-btn" + (extraClass ? " " + extraClass : "");
+        btn.textContent = text;
+        btn.addEventListener("click", async () => {
+          btns.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          card.classList.add("decided");
+          addRow("user").textContent = confirmed ? "确认提交工单" : "取消建单";
+          const nb = addRow("bot");
+          setBusy(true);
+          try {
+            await streamInto(nb, () => apiFetch("/api/actions/resume", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ conversation_id: getConversationId(), control_version: currentControlVersion, confirmed }),
+            }));
+          } catch (e) {
+            nb.className = "bubble error";
+            nb.textContent = "续跑失败,请稍后重试";
+          } finally {
+            setBusy(false);
+          }
+        });
+        return btn;
+      };
+      btns.appendChild(mk("确认提交", true));
+      btns.appendChild(mk("取消", false, "tc-cancel"));
+      card.appendChild(btns);
+      bubble.appendChild(card);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // ---------- 加购确认卡(interrupt confirm_cart → 确认写意向单/取消 → resume 续跑)----------
+    function renderCartConfirm(bubble, preview) {
+      const intro = document.createElement("div");
+      intro.className = "bubble-text";
+      intro.textContent = preview.notice || "请确认加购意向（仅生成草稿，不支付）:";
+      bubble.appendChild(intro);
+      const card = document.createElement("div");
+      card.className = "ticket-confirm";
+      const rows = (preview.items || []).map((it) =>
+        '<div class="tc-row"><span class="tc-label">' +
+        escapeHtml(it.product_id + " " + (it.product_name || "") + "（" + (it.spec || "") + "）") +
+        '</span><span>' + escapeHtml("¥" + Number(it.unit_price).toFixed(2) + " ×" + it.quantity) +
+        "</span></div>").join("");
+      card.innerHTML =
+        '<div class="tc-title">🛒 加购确认</div>' + rows +
+        '<div class="tc-row"><span class="tc-label">合计</span><span>¥' +
+        Number(preview.total_amount || 0).toFixed(2) + "</span></div>";
+      const btns = document.createElement("div");
+      btns.className = "tc-btns";
+      const mk = (text, confirmed, extraClass) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-btn" + (extraClass ? " " + extraClass : "");
+        btn.textContent = text;
+        btn.addEventListener("click", async () => {
+          btns.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          card.classList.add("decided");
+          addRow("user").textContent = confirmed ? "确认加购" : "取消加购";
+          const nb = addRow("bot");
+          setBusy(true);
+          try {
+            await streamInto(nb, () => apiFetch("/api/actions/resume", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ conversation_id: getConversationId(), control_version: currentControlVersion, confirmed }),
+            }));
+          } catch (e) {
+            nb.className = "bubble error";
+            nb.textContent = "续跑失败,请稍后重试";
+          } finally {
+            setBusy(false);
+          }
+        });
+        return btn;
+      };
+      btns.appendChild(mk("确认加购", true));
+      btns.appendChild(mk("取消", false, "tc-cancel"));
+      card.appendChild(btns);
+      bubble.appendChild(card);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // 中断卡按 kind 分发渲染:SSE 实时中断与历史回载的 pending_interrupt 恢复共用,
+    // 保证刷新/切换会话后挂起的确认卡仍可见可点(否则新消息会被 409 拦住却无卡可处理)。
+    function renderInterruptCard(bubble, data) {
+      if (data.kind === "confirm_ticket") renderTicketConfirm(bubble, data.preview || {});
+      else if (data.kind === "confirm_cart") renderCartConfirm(bubble, data.preview || {});
+      else if (data.kind === "select_refund_item") renderRefundItems(bubble, data.items || [], data.message);
+      else if (data.kind === "describe_refund_issue") {
+        renderRefundDescription(bubble, data.item || {}, data.prefill);
+      }
+      else if (data.kind === "select_refund_case") {
+        const intro = document.createElement("p");
+        intro.textContent = data.message || "请选择要查询的退款案件：";
+        bubble.appendChild(intro);
+        for (const item of data.cases || []) {
+          const button = document.createElement("button");
+          button.className = "order-card";
+          button.textContent = (item.product_name || "商品") + " · " + item.case_id;
+          button.onclick = () => resumeSelection(bubble, {refund_case_id: item.case_id});
+          bubble.appendChild(button);
+        }
+      }
+      else renderOrderCards(bubble, data.orders || [], null, data.message);
+      if (["select_order", "select_refund_item", "describe_refund_issue", "select_refund_case"].includes(data.kind)) {
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.className = "action-btn";
+        cancel.textContent = "取消本次操作";
+        cancel.onclick = () => resumeSelection(bubble, {cancel: true});
+        bubble.appendChild(cancel);
+      }
+    }
+
+    async function resumeSelection(bubble, choice) {
+      if (sendBtn.disabled) return;
+      const buttons = [...bubble.querySelectorAll("button")];
+      buttons.forEach(button => button.disabled = true);
+      const next = addRow("bot");
+      setBusy(true);
+      try {
+        await streamInto(next, () => apiFetch("/api/actions/resume", {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({conversation_id: getConversationId(), control_version: currentControlVersion, ...choice}),
+        }));
+      } catch (error) {
+        next.textContent = "操作未完成，请重试或刷新会话。";
+        buttons.forEach(button => button.disabled = false);
+      } finally { setBusy(false); }
+    }
+
+    // 读一条 SSE 流,按帧分发到 on.{delta,tool,citations,actions,interrupt};done 存 conversation_id;event: error 抛错
+    async function readSSEStream(resp, on) {
+      if (!resp.ok || !resp.body) {
+        // 409 等业务拒绝:带上后端 detail 供上层展示具体原因(如挂起确认卡未处理)
+        let detail = null;
+        try { detail = (await resp.json()).detail; } catch (e) { /* 非 JSON 忽略 */ }
+        const err = new Error("bad response");
+        err.status = resp.status;
+        err.detail = detail;
+        throw err;
+      }
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split("\n\n");
+        buffer = frames.pop() ?? "";
+        for (const frame of frames) {
+          if (frame.startsWith("event: error")) {
+            const line = frame.split("\n").find((l) => l.startsWith("data: "));
+            const data = line ? JSON.parse(line.slice(6)) : {};
+            if (on.error && on.error(data)) {
+              await reader.cancel();
+              return;
+            }
+            throw new Error("stream error");
+          }
+          const line = frame.split("\n").find((l) => l.startsWith("data: "));
+          if (!line) continue;
+          const payload = line.slice(6);
+          if (payload === "[DONE]") return;
+          const data = JSON.parse(payload);
+          if (data.event === "tool") on.tool && on.tool(data.name);
+          else if (data.event === "subagent_status") on.subagentStatus && on.subagentStatus(data);
+          else if (data.event === "citations") on.citations && on.citations(data.items || []);
+          else if (data.event === "interrupt") {
+            if (data.conversation_id) setConversationId(data.conversation_id);  // 中断无 done 帧,靠这里记会话号供续跑
+            if (typeof data.control_version === "number") currentControlVersion = data.control_version;
+            on.interrupt && on.interrupt(data);
+          }
+          else if (data.event === "actions") on.actions && on.actions(data.items || []);
+          else if (data.event === "handoff_message") {
+            on.handoff && on.handoff(data);
+          }
+          else if (data.event === "done") {
+            setConversationId(data.conversation_id);
+            if (typeof data.control_version === "number") currentControlVersion = data.control_version;
+          }
+          else if (data.delta !== undefined) on.delta && on.delta(data.delta);
+        }
+      }
+    }
+
+    // 把一次 SSE 流(/api/chat 首轮 或 /api/actions/resume 续跑)渲染进 bubble;
+    // 遇 interrupt 按 kind 分发:select_order 渲染订单卡点选,confirm_ticket 渲染工单预览卡
+    // (确认提交/取消),两者都在用户操作后开新气泡续跑。
+    async function streamInto(bubble, doFetch) {
+      showTyping(bubble);
+      let structured = false, textStarted = false, interrupted = false;
+      let partialFailure = false, raw = "";
+      let badgesEl = null, textEl = null, progressEl = null, progressSummaryEl = null, progressListEl = null;
+      let citations = [], actions = [];
+      const subagentTasks = new Map();
+      function ensureSubagentProgress() {
+        ensureStructure();
+        if (progressEl) return;
+        progressEl = document.createElement("details");
+        progressEl.className = "subagent-progress";
+        progressEl.open = true;
+        progressSummaryEl = document.createElement("summary");
+        progressSummaryEl.textContent = "正在并行核查...";
+        progressListEl = document.createElement("div");
+        progressListEl.className = "subagent-list";
+        progressEl.appendChild(progressSummaryEl);
+        progressEl.appendChild(progressListEl);
+        bubble.insertBefore(progressEl, textEl);
+      }
+      function renderSubagentProgress() {
+        if (!progressEl) return;
+        const iconMap = {
+          started: "⏳", ok: "✓", partial: "◐",
+          timeout: "⚠", error: "⚠", insufficient_evidence: "⚠",
+        };
+        let doneCount = 0;
+        progressListEl.innerHTML = "";
+        for (const item of subagentTasks.values()) {
+          if (item.status !== "started") doneCount += 1;
+          const row = document.createElement("div");
+          row.className = "subagent-item";
+          const icon = iconMap[item.status] || "•";
+          const ms = item.elapsed_ms ? ` (${(item.elapsed_ms / 1000).toFixed(1)}s)` : "";
+          const suffix = item.status === "timeout" ? " - 超时已降级"
+            : item.status === "error" ? " - 暂不可用" : "";
+          row.textContent = `${icon} ${item.label || item.domain}${ms}${suffix}`;
+          progressListEl.appendChild(row);
+        }
+        const total = subagentTasks.size;
+        progressSummaryEl.textContent = doneCount < total
+          ? `正在并行核查 (${doneCount}/${total})...`
+          : `已完成 ${total} 项并行核查`;
+      }
+      function ensureStructure() {
+        if (structured) return;
+        bubble.innerHTML = "";
+        badgesEl = document.createElement("div");
+        badgesEl.className = "tool-badges";
+        textEl = document.createElement("div");
+        textEl.className = "bubble-text";
+        bubble.appendChild(badgesEl);
+        bubble.appendChild(textEl);
+        showTyping(textEl);
+        structured = true;
+      }
+      const resp = await doFetch();
+      await readSSEStream(resp, {
+        delta: (delta) => {
+          ensureStructure();
+          if (!textStarted) {
+            textEl.innerHTML = "";
+            textStarted = true;
+            if (progressEl) progressEl.open = false;
+          }
+          raw += delta;
+          textEl.innerHTML = renderMarkdown(raw);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        },
+        subagentStatus: (data) => {
+          ensureSubagentProgress();
+          const key = data.task_id || data.domain || String(subagentTasks.size + 1);
+          subagentTasks.set(key, data);
+          renderSubagentProgress();
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        },
+        tool: (toolName) => {
+          ensureStructure();
+          const b = document.createElement("div");
+          b.className = "tool-badge";
+          b.textContent = "🔧 调用了 " + toolName;
+          badgesEl.appendChild(b);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        },
+        citations: (items) => { citations = items; },
+        actions: (items) => { actions = items; },
+        interrupt: (data) => {
+          interrupted = true;
+          if (!structured) { bubble.innerHTML = ""; structured = true; }
+          renderInterruptCard(bubble, data);
+        },
+        error: (data) => {
+          if (!data.partial) return false;
+          if (data.conversation_id) setConversationId(data.conversation_id);
+          partialFailure = true;
+          if (textStarted) addPartialNotice(bubble, data.saved !== false);
+          return true;
+        },
+        handoff: (data) => {
+          ensureStructure();
+          textEl.textContent = "消息已收到，当前由人工客服处理。";
+          textStarted = true;
+        },
+      });
+      if (interrupted || partialFailure) return;
+      if (!textStarted) { ensureStructure(); textEl.innerHTML = ""; textEl.textContent = "(无回复)"; }
+      if (textStarted && citations.length) decorateCitations(textEl, citations);
+      if (actions.length) renderActions(bubble, actions);
+      if (textStarted) addFeedbackBar(bubble);
+    }
+
+    async function send(preset) {
+      const message = (preset ?? inputEl.value).trim();
+      if (!message) return;
+      inputEl.value = "";
+      autoGrow();
+      addRow("user").textContent = message;
+      setBusy(true);
+      const bubble = addRow("bot");
+      try {
+        await streamInto(bubble, () => apiFetch("/api/chat", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message,
+            conversation_id: getConversationId(),
+            client_message_id: crypto.randomUUID(),
+          }),
+        }));
+      } catch (err) {
+        bubble.className = "bubble error";
+        if (err.status === 409 && err.detail && err.detail.code === "pending_confirmation") {
+          // 有挂起确认卡:后端 fail-closed 拒收新消息,提示用户先处理卡片
+          bubble.textContent = err.detail.message || "您有一张待处理的确认卡片,请先确认或取消后再继续提问。";
+        } else {
+          bubble.textContent = "回复失败,请稍后重试";
+        }
+      } finally {
+        setBusy(false);
+        loadConversations();   // 每轮后刷新侧栏(新会话入列/摘要标记更新)
+      }
+    }
+
+    // ---------- 会话侧栏(列表 / 切换 / 历史回载) ----------
+    const convListEl = document.getElementById("conv-list");
+
+    async function loadConversations() {
+      try {
+        const r = await apiFetch("/api/conversations");
+        if (!r.ok) return;
+        renderConvList((await r.json()).items || []);
+      } catch (e) { /* 侧栏失败不影响聊天 */ }
+    }
+
+    function renderConvList(items) {
+      convListEl.innerHTML = "";
+      if (!items.length) {
+        const d = document.createElement("div");
+        d.className = "sb-empty";
+        d.textContent = "还没有会话,发条消息开始吧~";
+        convListEl.appendChild(d);
+        return;
+      }
+      const current = getConversationId();
+      for (const it of items) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "conv-item" + (it.id === current ? " active" : "");
+        b.innerHTML =
+          '<div class="ci-top">#' + it.id +
+          (it.has_summary ? ' <span class="ci-sum">已摘要</span>' : "") + "</div>" +
+          '<div class="ci-preview"></div>';
+        b.querySelector(".ci-preview").textContent = it.preview || "";
+        b.addEventListener("click", () => { if (!sendBtn.disabled) switchConversation(it.id); });
+        convListEl.appendChild(b);
+      }
+    }
+
+    // 历史回载时补挂按钮:suggested_actions 不落库,但这两句话术是固定文案,
+    // 且转人工/建工单按钮不依赖当轮上下文;点击后分别调用接管或建单入口,
+    // 按文案精确匹配重建即可。话术改了这里要跟着改(单一来源在后端 prompts.py)。
+    const REPLAY_ACTIONS = [
+      { text: "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+        actions: [{ type: "transfer_human" }] },
+      { text: "非常抱歉给您带来了不好的体验,我理解您的心情。您可以选择转接人工客服,或让我为您登记一张工单跟进处理。",
+        actions: [{ type: "transfer_human" }, { type: "create_ticket", draft: {} }] },
+    ];
+
+    async function switchConversation(cid) {
+      // 已是当前会话且聊天区有内容才跳过;页面刚刷新时聊天区是空的,点当前会话也要回载
+      if (cid === getConversationId() && messagesEl.querySelector(".row")) return;
+      setConversationId(cid);
+      stopHandoffPolling();
+      messagesEl.innerHTML = "";
+      try {
+        const r = await apiFetch("/api/conversations/" + cid + "/messages");
+        if (r.ok) {
+          const data = await r.json();
+          for (const m of (data.items || [])) {
+            if (!m.content) continue;
+            if (m.role === "user") renderCustomerMessage(m);
+            else if (m.sender_type === "agent") renderCustomerMessage(m);
+            else {
+              const bubble = addRow("bot");
+              const textEl = document.createElement("div");
+              textEl.className = "bubble-text";
+              textEl.innerHTML = renderMarkdown(m.content);
+              bubble.appendChild(textEl);
+              if (m.is_partial) addPartialNotice(bubble);
+              const hit = REPLAY_ACTIONS.find((ra) => m.content.trim() === ra.text);
+              if (hit) renderActions(bubble, hit.actions);
+              if (!m.is_partial) addFeedbackBar(bubble);
+            }
+          }
+          if (typeof data.control_version === "number") {
+            currentControlVersion = data.control_version;
+          }
+          if (data.handoff) {
+            currentHandoff = data.handoff;
+            handoffAfterId = Math.max(
+              0, ...(data.items || []).map((item) => item.id || 0),
+            );
+            if (["queued", "human"].includes(data.handoff.control_mode)) {
+              startHandoffPolling(data.handoff);
+            }
+          }
+          if (data.pending_interrupt) {
+            // 恢复挂起确认卡(加购/工单/退款选单),续跑仍走 /api/actions/resume
+            renderInterruptCard(addRow("bot"), data.pending_interrupt);
+          }
+        }
+      } catch (e) { /* 历史加载失败仍可继续聊 */ }
+      if (!messagesEl.children.length) renderEmptyState();
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      loadConversations();   // 刷新 active 高亮
+      inputEl.focus();
+    }
+
+    function autoGrow() {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 128) + "px";
+    }
+
+    sendBtn.addEventListener("click", () => send());
+    inputEl.addEventListener("input", autoGrow);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send();
+      }
+    });
+    newChatBtn.addEventListener("click", () => {
+      clearConversationId();          // 开新会话:丢弃当前 conversation_id(旧会话仍在侧栏可切回)
+      renderEmptyState();
+      loadConversations();            // 清 active 高亮
+      inputEl.focus();
+    });
+
+    async function initializeAuth() {
+      document.body.classList.add("auth-pending");
+      try {
+        const response = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (!response.ok) throw new Error("unauthenticated");
+        const principal = await response.json();
+        csrfToken = principal.csrf_token;
+        authScreen.classList.remove("open");
+        document.body.classList.remove("auth-pending");
+        renderEmptyState();
+        await loadConversations();
+        const current = getConversationId();
+        if (current && !Array.from(convListEl.querySelectorAll(".conv-item"))
+          .some((item) => item.classList.contains("active"))) clearConversationId();
+        inputEl.focus();
+      } catch (error) {
+        showLogin();
+      }
+    }
+    initializeAuth();
+  </script>
+</body>
+</html>

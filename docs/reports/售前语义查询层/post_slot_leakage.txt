@@ -1,0 +1,21 @@
+langchain-openai injected a custom httpx transport to apply `http_socket_options`, which disables httpx's proxy auto-detection (system proxy configuration detected). Set `LANGCHAIN_OPENAI_TCP_KEEPALIVE=0` or pass `http_socket_options=()` to restore default proxy behavior, or supply `openai_proxy` / your own `http_client` / `http_async_client` to take full control.
+PASS '订单1001的快递到哪了' sort_by=None warranty_min=None aggregate_fn=None
+PASS '我买的东西发货了吗' sort_by=None warranty_min=None aggregate_fn=None
+PASS '订单2002现在什么状态' sort_by=None warranty_min=None aggregate_fn=None
+PASS '我上周下的单多少钱来着' sort_by=None warranty_min=None aggregate_fn=None
+PASS '这款猫粮多少钱一包' sort_by=None warranty_min=None aggregate_fn=None
+PASS '退货运费一般谁承担' sort_by=None warranty_min=None aggregate_fn=None
+PASS '我要退货' sort_by=None warranty_min=None aggregate_fn=None
+PASS '这个订单还能申请退款吗' sort_by=None warranty_min=None aggregate_fn=None
+PASS '我的猫爬架坏了能保修吗' sort_by=None warranty_min=None aggregate_fn=None
+PASS '换新进度到哪了' sort_by=None warranty_min=None aggregate_fn=None
+PASS '你们这什么破服务,我要投诉' sort_by=None warranty_min=None aggregate_fn=None
+PASS '太差了给我个说法' sort_by=None warranty_min=None aggregate_fn=None
+PASS '帮我建个工单' sort_by=None warranty_min=None aggregate_fn=None
+PASS '猫砂盆漏电了,帮我建个工单跟进' sort_by=None warranty_min=None aggregate_fn=None
+PASS '你好呀' sort_by=None warranty_min=None aggregate_fn=None
+PASS '今天天气不错' sort_by=None warranty_min=None aggregate_fn=None
+PASS '帮我写一段 Python 代码' sort_by=None warranty_min=None aggregate_fn=None
+PASS '阿斯顿发发' sort_by=None warranty_min=None aggregate_fn=None
+
+误抽取 0/18；报告：E:\Document\Develop\Project\Python\mewhelp-python\docs\reports\售前语义查询层\slot_leakage_report.md

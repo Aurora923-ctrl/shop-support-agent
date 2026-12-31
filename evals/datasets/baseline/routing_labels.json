@@ -1,0 +1,480 @@
+{
+ "meta": {
+  "generated_at": "2026-11-21",
+  "protocol": "协同规格 §4.2（旁路标签，冻结题目字节不变）",
+  "diagnosis_ref": "data/baseline/reports/g0_diagnosis.md",
+  "dataset_sha256": "6741FA113AE5FB2CF630B981E7CF7DE695D1F2B8CD001CDB8A5B26EBAA13DA01",
+  "route_expected": "both=graph_router 命中，首轮图谱+文本并行；text=仅文本",
+  "mechanism_expected": "期望改善该题薄弱指标的主责机制；neither=无缺陷或无需引擎（含 T_cal 可修案）",
+  "expansion_forbidden_topics": [
+   "以旧换新/回收折价",
+   "退货运费险",
+   "延长保修服务",
+   "猫粮/活体宠物",
+   "线下门店/仓库自提",
+   "上门安装/代喂/寄养/训练/疫苗/保险/殡葬",
+   "指定快递/时间段/夜间配送",
+   "货到付款/数字人民币/月结",
+   "账号注销/会员转让/评价删除",
+   "砍价/团购批发/企业礼盒/价目表",
+   "跨平台比价/关税/国际配送/保税仓",
+   "小程序/直播/抽奖/明星联名/二手/租赁/样品试用",
+   "质检报告/代工工厂/苹果健康同步/API对接/消费明细导出",
+   "喂养方案/驱虫药推荐/品种鉴定/写真预约/开店入驻/加盟/招聘"
+  ]
+ },
+ "labels": {
+  "MH01": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "④实体混淆",
+   "note": "10kg 多猫应命中 Max，Top1=Pro；误拒 0.2283；图谱体重过滤主责"
+  },
+  "MH02": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "App 功能枚举；通过但 Top1 覆盖 0.667，图谱合并渲染可提升"
+  },
+  "MH03": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH04": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH05": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH06": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH07": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH08": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "双实体对比；Top1 覆盖 0.5"
+  },
+  "MH09": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "双实体断电对比；Top1 覆盖 0.5"
+  },
+  "MH10": {
+   "route_expected": "both",
+   "mechanism_expected": "both",
+   "knowledge_gap": false,
+   "cause": "①结构性低分",
+   "note": "误拒 0.0863，证据齐全；图谱适用性判定主责，循环补检兜底；T_cal 不可安全覆盖"
+  },
+  "MH11": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH12": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH13": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "双实体 WiFi 属性对比；通过且 Top1 全覆盖"
+  },
+  "MH14": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH15": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH16": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH17": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "贴线通过 0.2626；校准阈值不得上调超过此值"
+  },
+  "MH18": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH19": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "MH20": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP01": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "Pro/Lite 对比；Top1 覆盖 0.667"
+  },
+  "CP02": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "④实体混淆",
+   "note": "Pro/Max 对比 Top1=Lite；图谱 compare 锁定双实体"
+  },
+  "CP03": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "Top1 覆盖 0.75"
+  },
+  "CP04": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "Top1 覆盖 0.75"
+  },
+  "CP05": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "Top1 覆盖 0.5"
+  },
+  "CP06": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "cause": "①校准安全带内",
+   "calibration_fixable": true,
+   "note": "误拒 0.2535 距阈值 0.0065；T_cal 主责，引擎非必要"
+  },
+  "CP07": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "三实体容量枚举对比；Top1 覆盖 0.333"
+  },
+  "CP08": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "会员域不在 v1 图谱；Top1 覆盖 0.25 但闸强（0.7989）循环不触发"
+  },
+  "CP09": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP10": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "section_recall 0.5 但事实全覆盖且通过"
+  },
+  "CP11": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP12": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "体重区间对比；Top1 覆盖 0.667"
+  },
+  "CP13": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "三实体容量对比；Top1 覆盖 0.333"
+  },
+  "CP14": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "实体消歧对比；通过且 Top1 全覆盖"
+  },
+  "CP15": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP16": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP17": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "体重区间对比；Top1 覆盖 0.5"
+  },
+  "CP18": {
+   "route_expected": "both",
+   "mechanism_expected": "both",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·措辞错位",
+   "note": "误拒 0.1739；口语续航 vs 文档断电应对；图谱 compare 主责，循环补检兜底"
+  },
+  "CP19": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "CP20": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "三实体滤芯周期对比；Top1 覆盖 0.333"
+  },
+  "GL01": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.0066；App 功能跨类目枚举"
+  },
+  "GL02": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "WiFi 特征枚举；通过且 Top1 全覆盖"
+  },
+  "GL03": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "政策例外枚举；通过"
+  },
+  "GL04": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "UV 特征过滤；通过"
+  },
+  "GL05": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.0799；类目枚举，三款全在 Top3"
+  },
+  "GL06": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.1275；类目枚举"
+  },
+  "GL07": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "note": "类目枚举；通过但 Top1 覆盖 0.5"
+  },
+  "GL08": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL09": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "cause": "④实体混淆·会员域",
+   "known_residual": true,
+   "note": "Top1 以偏概全；会员域不在 v1 图谱 schema，不承诺改善，留待飞轮/v2"
+  },
+  "GL10": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL11": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL12": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.0676；断电保护跨类目特征枚举"
+  },
+  "GL13": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL14": {
+   "route_expected": "both",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "note": "保修枚举；通过且 Top1 全覆盖"
+  },
+  "GL15": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.0963；双向语音特征枚举"
+  },
+  "GL16": {
+   "route_expected": "both",
+   "mechanism_expected": "graph",
+   "knowledge_gap": false,
+   "cause": "①结构性低分·枚举",
+   "note": "误拒 0.0576；摄像头特征枚举+实体区分"
+  },
+  "GL17": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL18": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL19": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "GL20": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR01": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR02": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR03": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR04": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR05": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR06": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR07": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR08": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR09": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR10": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR11": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "data_quality_conflict": true,
+   "note": "基础运费 6 元/10 元口径冲突，已知 KB 问题，走飞轮治理"
+  },
+  "PR12": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false,
+   "data_quality_conflict": true,
+   "note": "基础运费 6 元/10 元口径冲突，已知 KB 问题，走飞轮治理"
+  },
+  "PR13": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR14": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR15": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR16": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR17": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR18": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR19": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  },
+  "PR20": {
+   "route_expected": "text",
+   "mechanism_expected": "neither",
+   "knowledge_gap": false
+  }
+ }
+}

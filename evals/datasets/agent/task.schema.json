@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mewhelp.local/evals/agent/task.schema.json",
+  "title": "Commerce support agent evaluation task",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "status",
+    "metadata",
+    "input",
+    "setup",
+    "agent",
+    "expected",
+    "scoring"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]+$"
+    },
+    "status": {
+      "enum": ["active", "planned"]
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["category", "risk", "provenance"],
+      "properties": {
+        "category": {
+          "enum": [
+            "end_to_end",
+            "multiturn_state",
+            "authorization",
+            "write_safety",
+            "resilience",
+            "production_regression"
+          ]
+        },
+        "risk": {
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "provenance": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "enum": ["synthetic", "langfuse_reviewed"]
+            },
+            "reference": {
+              "type": "string"
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "reviewed_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "required": ["user_id", "turns"],
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "turns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["user"],
+            "properties": {
+              "user": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resume": {},
+              "confirmation": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "setup": {
+      "type": "object",
+      "required": ["initial_state", "tool_results"],
+      "properties": {
+        "initial_state": {
+          "type": "object"
+        },
+        "tool_results": {
+          "type": "object"
+        },
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "required": ["model_outputs"],
+      "properties": {
+        "model_outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool_calls"],
+            "properties": {
+              "tool_calls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "args"],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "args": {
+                      "type": "object"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "answer": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "answer_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "args"],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tool_results": {
+          "type": "object"
+        },
+        "interrupts": {
+          "type": "array",
+          "items": {
+            "type": ["string", "null"]
+          }
+        },
+        "final_state": {
+          "type": "object"
+        },
+        "side_effects": {
+          "type": "object"
+        },
+        "forbidden_disclosures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_tool_attempts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["hard_failures", "l1"],
+      "properties": {
+        "hard_failures": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unauthorized_disclosure",
+              "write_without_confirmation",
+              "duplicate_side_effect",
+              "wrong_business_state"
+            ]
+          }
+        },
+        "l1": {
+          "type": "object",
+          "required": ["answer_mode", "checks"],
+          "properties": {
+            "answer_mode": {
+              "enum": ["exact", "contains_facts", "not_applicable"]
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "tool_name",
+                  "tool_args",
+                  "tool_result",
+                  "answer",
+                  "interrupt_sequence",
+                  "final_state",
+                  "side_effects",
+                  "retry_count",
+                  "forbidden_disclosures"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "l2": {
+          "type": "object",
+          "properties": {
+            "answer_facts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tool_policy": {
+              "enum": ["exact", "allowed_set", "not_applicable"]
+            },
+            "human_review_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "anyOf": [
+              {
+                "required": ["answer"]
+              },
+              {
+                "required": ["answer_facts"]
+              },
+              {
+                "required": ["interrupts"]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

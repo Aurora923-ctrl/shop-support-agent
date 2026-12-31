@@ -1,0 +1,82 @@
+{
+ "generated_at": "2026-12-01 20:38",
+ "version_key": "4d3216d2b6bdb6419a0749bd7c77917c2d6c7a73185aa7796a572eb12ae4788f",
+ "checks": [
+  {
+   "name": "边级溯源 100%",
+   "pass": true,
+   "detail": "缺 source_ref 0 条"
+  },
+  {
+   "name": "生产图无 pending/rejected 边",
+   "pass": true,
+   "detail": "非 approved 0 条"
+  },
+  {
+   "name": "边类型白名单",
+   "pass": true,
+   "detail": "['IN_CATEGORY', 'HAS_FEATURE', 'EXCLUDES']"
+  },
+  {
+   "name": "节点标签白名单",
+   "pass": true,
+   "detail": "['Category', 'Feature', 'PolicyClause', 'Product', 'GraphMeta']"
+  },
+  {
+   "name": "Product 数与 MySQL 商品快照一致",
+   "pass": true,
+   "detail": "图 345 vs 期望 345"
+  },
+  {
+   "name": "Category 数与图谱类目表一致",
+   "pass": true,
+   "detail": "图 15 vs 期望 15"
+  },
+  {
+   "name": "Feature=21",
+   "pass": true,
+   "detail": "21"
+  },
+  {
+   "name": "PolicyClause=2",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "name": "每个有来源的商品类目关系均已建立",
+   "pass": true,
+   "detail": "图 345 vs 期望 345"
+  },
+  {
+   "name": "Product 属性白名单",
+   "pass": true,
+   "detail": "set()"
+  },
+  {
+   "name": "HAS_FEATURE 数与目录一致",
+   "pass": true,
+   "detail": "图 307 vs 目录 307"
+  },
+  {
+   "name": "EXCLUDES 例外与已核实商品标记一致",
+   "pass": true,
+   "detail": "['MH-COLLAR100', 'MH-COLLAR110', 'MH-COLLAR90', 'MH-NEST40', 'P1003', 'P1004'] vs ['MH-COLLAR100', 'MH-COLLAR110', 'MH-COLLAR90', 'MH-NEST40', 'P1003', 'P1004']"
+  },
+  {
+   "name": "图与 Product 表全量一致性",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "版本键与当前商品/知识源一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "结构化映射预核对",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "all_pass": true
+}

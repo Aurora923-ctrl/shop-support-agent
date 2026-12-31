@@ -1,0 +1,297 @@
+{
+  "ran_at": "2026-11-19T11:07:28",
+  "test_size": 161,
+  "threshold": 0.3,
+  "red_lines": {
+    "严": 0.9,
+    "中": 0.8
+  },
+  "micro": {
+    "p": 0.9891,
+    "r": 1.0,
+    "f1": 0.9945
+  },
+  "macro": {
+    "p": 0.9896,
+    "r": 1.0,
+    "f1": 0.9946
+  },
+  "classes": [
+    {
+      "name": "退换货",
+      "severity": "严",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 14,
+      "red_line": 0.9,
+      "passed": true,
+      "tn": 147,
+      "fp": 0,
+      "fn": 0,
+      "tp": 14
+    },
+    {
+      "name": "物流",
+      "severity": "严",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 12,
+      "red_line": 0.9,
+      "passed": true,
+      "tn": 149,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12
+    },
+    {
+      "name": "尺码",
+      "severity": "严",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "red_line": 0.9,
+      "passed": true,
+      "tn": 151,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "name": "发票",
+      "severity": "严",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": 0.9,
+      "passed": true,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "质量问题",
+      "severity": "严",
+      "p": 0.9,
+      "r": 1.0,
+      "f1": 0.9474,
+      "support": 9,
+      "red_line": 0.9,
+      "passed": true,
+      "tn": 151,
+      "fp": 1,
+      "fn": 0,
+      "tp": 9
+    },
+    {
+      "name": "运费",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "优惠活动",
+      "severity": "中",
+      "p": 0.9231,
+      "r": 1.0,
+      "f1": 0.96,
+      "support": 12,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 148,
+      "fp": 1,
+      "fn": 0,
+      "tp": 12
+    },
+    {
+      "name": "价保",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 9,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 152,
+      "fp": 0,
+      "fn": 0,
+      "tp": 9
+    },
+    {
+      "name": "支付",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 151,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "name": "订单修改",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "库存补货",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "商品信息",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 151,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "name": "保修维修",
+      "severity": "中",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "red_line": 0.8,
+      "passed": true,
+      "tn": 151,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "name": "账号",
+      "severity": "宽",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": null,
+      "passed": null,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "会员积分",
+      "severity": "宽",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 11,
+      "red_line": null,
+      "passed": null,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 11
+    },
+    {
+      "name": "评价",
+      "severity": "宽",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 9,
+      "red_line": null,
+      "passed": null,
+      "tn": 152,
+      "fp": 0,
+      "fn": 0,
+      "tp": 9
+    },
+    {
+      "name": "其他",
+      "severity": "宽",
+      "p": 1.0,
+      "r": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "red_line": null,
+      "passed": null,
+      "tn": 151,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    }
+  ],
+  "errors": [
+    {
+      "text": "会原专享价是不是必须达到某个等级才能看到？",
+      "gold": [
+        "会员积分"
+      ],
+      "pred": [
+        "优惠活动",
+        "会员积分"
+      ],
+      "missed": [],
+      "extra": [
+        "优惠活动"
+      ],
+      "kind": "多打",
+      "matrix_entries": 1
+    },
+    {
+      "text": "猫砂盆显示揽收后一直没动，是不是丢件了？",
+      "gold": [
+        "物流"
+      ],
+      "pred": [
+        "物流",
+        "质量问题"
+      ],
+      "missed": [],
+      "extra": [
+        "质量问题"
+      ],
+      "kind": "多打",
+      "matrix_entries": 1
+    }
+  ],
+  "total_cells": 2737,
+  "total_fp": 2,
+  "total_fn": 0,
+  "red_line_passed": true
+}

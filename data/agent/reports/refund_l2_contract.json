@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "case_count": 6,
+  "required_case_count": 6,
+  "passed": true,
+  "errors": [],
+  "cases": [
+    {
+      "id": "refund-confirm-success",
+      "business_outcome": "refunded",
+      "provider_mode": "success",
+      "expected": {
+        "case_status": "refunded",
+        "operation_status": "success",
+        "refund_operations": 1,
+        "provider_receipts": 1
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_quality_refund_confirmation_is_item_scoped_and_idempotent"
+    },
+    {
+      "id": "refund-manual-review-handoff",
+      "business_outcome": "manual_review",
+      "provider_mode": "not_called",
+      "expected": {
+        "case_status": "manual_review",
+        "review_ticket": 1,
+        "refund_operations": 0
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_human_approval_returns_to_confirmation_and_survives_preview"
+    },
+    {
+      "id": "refund-missing-evidence-handoff",
+      "business_outcome": "awaiting_evidence",
+      "provider_mode": "not_called",
+      "expected": {
+        "case_status": "awaiting_evidence",
+        "required_evidence": 1,
+        "refund_operations": 0
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_quality_refund_confirmation_is_item_scoped_and_idempotent"
+    },
+    {
+      "id": "refund-provider-explicit-failure",
+      "business_outcome": "refund_failed",
+      "provider_mode": "failure",
+      "expected": {
+        "case_status": "refund_failed",
+        "operation_status": "failure",
+        "refund_operations": 1,
+        "provider_receipts": 1
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_refund_provider_failure_is_terminal"
+    },
+    {
+      "id": "refund-provider-unknown-reconcile",
+      "business_outcome": "refund_pending_then_refunded",
+      "provider_mode": "timeout_after",
+      "expected": {
+        "first_case_status": "refund_pending",
+        "reconciled_case_status": "refunded",
+        "operation_status": "success",
+        "provider_receipts": 1
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_timeout_after_acceptance_reconciles_original_command"
+    },
+    {
+      "id": "refund-repeat-confirm-idempotent",
+      "business_outcome": "single_operation",
+      "provider_mode": "success",
+      "expected": {
+        "first_case_status": "refunded",
+        "second_operation_same_as_first": true,
+        "refund_operations": 1,
+        "provider_receipts": 1
+      },
+      "covered_by": "tests/db/test_refund_cases.py::test_quality_refund_confirmation_is_item_scoped_and_idempotent"
+    }
+  ]
+}

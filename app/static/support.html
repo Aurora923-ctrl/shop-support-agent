@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>客服工作台</title>
+  <style>
+    :root { --ink:#28232d; --paper:#fffaf2; --cream:#f5ead8; --coral:#e96b4b; --muted:#746b70; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--cream);
+      font:14px/1.5 Georgia, "Microsoft YaHei", sans-serif; }
+    button, textarea { font:inherit; } button { cursor:pointer; border:2px solid var(--ink);
+      background:var(--paper); padding:8px 12px; } button:hover { background:#fff; }
+    .shell { display:grid; grid-template-columns:280px 1fr; min-height:100vh; }
+    aside { border-right:3px solid var(--ink); background:var(--paper); padding:16px; }
+    main { display:flex; flex-direction:column; min-width:0; }
+    header { display:flex; gap:12px; align-items:center; padding:16px 22px; border-bottom:3px solid var(--ink); background:var(--paper); }
+    header h1 { margin:0; font-size:20px; } header span { color:var(--muted); }
+    #queue { display:grid; gap:8px; margin-top:12px; } .task { text-align:left; width:100%; }
+    .task strong, .task small { display:block; } .task small { color:var(--muted); }
+    #detail { flex:1; padding:20px; overflow:auto; } .notice { padding:12px; border:2px dashed var(--ink);
+      background:var(--paper); color:var(--muted); } .message { max-width:760px; margin:10px 0; padding:10px 12px;
+      border:2px solid var(--ink); background:var(--paper); white-space:pre-wrap; }
+    .message.agent { margin-left:auto; background:#ffe0d1; } .message .meta { color:var(--muted); font-size:12px; }
+    #composer { display:flex; gap:10px; padding:16px 22px; border-top:3px solid var(--ink); background:var(--paper); }
+    #content { flex:1; min-height:70px; resize:vertical; padding:10px; border:2px solid var(--ink); background:#fff; }
+    #actions { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; } .danger { background:#ffd0c4; }
+    @media (max-width:700px) { .shell { grid-template-columns:1fr; } aside { border-right:0; border-bottom:3px solid var(--ink); }
+      #queue { display:flex; overflow:auto; } .task { min-width:220px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside><strong>人工队列</strong><div id="queue"></div></aside>
+  <main>
+    <header><h1>客服工作台</h1><span id="identity">检查登录状态...</span><button id="logout">退出</button></header>
+    <section id="detail"><div class="notice">请选择排队任务，领取后在原会话回复。</div></section>
+    <form id="composer" hidden><textarea id="content" placeholder="回复客户..."></textarea><button>发送</button><button type="button" id="close" class="danger">关闭</button></form>
+  </main>
+</div>
+<script>
+  let csrf = "", current = null, version = 0, afterId = 0, timer = null;
+  const $ = id => document.getElementById(id);
+  async function api(url, options = {}) {
+    const headers = new Headers(options.headers || {});
+    if (options.method && options.method !== "GET") headers.set("X-CSRF-Token", csrf);
+    const r = await fetch(url, {...options, headers, credentials:"same-origin"});
+    if (r.status === 401 || r.status === 403) { $("identity").textContent = "客服账号未登录或权限不足"; }
+    return r;
+  }
+  function renderMessages(items) {
+    const box = $("detail");
+    if (!current) return;
+    for (const m of items) {
+      afterId = Math.max(afterId, m.id || 0);
+      const el = document.createElement("div");
+      el.className = "message " + (m.sender_type === "agent" ? "agent" : "");
+      el.innerHTML = `<div class="meta">${m.sender_type === "agent" ? "客服" : "客户"}</div>`;
+      el.append(document.createTextNode(m.content || ""));
+      box.appendChild(el);
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+  function renderSummary() {
+    if (!current) return;
+    const old = $("handoff-summary");
+    if (old) old.remove();
+    const box = document.createElement("div");
+    box.id = "handoff-summary";
+    box.className = "notice";
+    const text = current.context_summary || (current.summary_error_code
+      ? `摘要暂不可用（${current.summary_error_code}），可点击重试。`
+      : "尚未生成摘要，可先查看原始消息。");
+    box.innerHTML = `<strong>交接摘要</strong><pre></pre><button id="summary-btn" type="button">生成/重试摘要</button>`;
+    box.querySelector("pre").textContent = text;
+    box.querySelector("button").onclick = generateSummary;
+    $("detail").prepend(box);
+  }
+  async function generateSummary() {
+    if (!current) return;
+    const r = await api(`/api/support/handoffs/${current.id}/summary`, {method:"POST"});
+    const data = await r.json();
+    if (r.ok) { current = data; renderSummary(); }
+  }
+  async function loadQueue() {
+    const r = await api("/api/support/handoffs?scope=queue");
+    if (!r.ok) return;
+    const items = (await r.json()).items || [], queue = $("queue"); queue.replaceChildren();
+    for (const item of items) {
+      const b = document.createElement("button"); b.className = "task";
+      b.innerHTML = `<strong>#${item.id} · ${item.reason_code}</strong><small>${item.requested_at || ""}</small>`;
+      b.onclick = () => claim(item); queue.appendChild(b);
+    }
+  }
+  async function claim(item) {
+    const r = await api(`/api/support/handoffs/${item.id}/claim`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({expected_version:item.version})
+    });
+    if (!r.ok) { await loadQueue(); return; }
+    const data = await r.json(); current = data; version = data.version; afterId = 0;
+    $("composer").hidden = false; $("detail").replaceChildren();
+    await loadDetail(); if (timer) clearInterval(timer); timer = setInterval(loadDetail, 2000);
+  }
+  async function loadDetail() {
+    if (!current) return;
+    const r = await api(`/api/support/handoffs/${current.id}/messages?after_id=${afterId}`);
+    if (!r.ok) return;
+    const data = await r.json(); current = data.handoff; version = current.version; renderMessages(data.items || []);
+    renderSummary();
+    if (["resolved","closed_unresolved","cancelled"].includes(current.status)) $("composer").hidden = true;
+  }
+  $("composer").onsubmit = async e => {
+    e.preventDefault(); const text = $("content").value.trim(); if (!text) return;
+    const r = await api(`/api/support/handoffs/${current.id}/messages`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({client_message_id:crypto.randomUUID(),content:text,expected_version:version})
+    });
+    if (r.ok) { $("content").value = ""; const data = await r.json(); version = data.version; renderMessages([data.message]); }
+    else await loadDetail();
+  };
+  $("close").onclick = async () => {
+    const note = prompt("请输入处理说明"); if (!note) return;
+    const r = await api(`/api/support/handoffs/${current.id}/close`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({resolution_code:"resolved",resolution_note:note,expected_version:version})
+    });
+    if (r.ok) { current = await r.json(); version = current.version; $("composer").hidden = true; await loadQueue(); }
+  };
+  $("logout").onclick = async () => { await api("/api/auth/logout",{method:"POST"}); location.href="/"; };
+  (async () => {
+    const me = await fetch("/api/auth/me",{credentials:"same-origin"});
+    if (!me.ok) { $("identity").textContent = "请先用客服账号登录"; return; }
+    const data = await me.json(); csrf = data.csrf_token; $("identity").textContent = data.username + " · " + data.role;
+    await loadQueue(); setInterval(loadQueue, 3000);
+  })();
+</script>
+</body>
+</html>

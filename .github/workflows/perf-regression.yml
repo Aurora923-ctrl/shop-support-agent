@@ -1,0 +1,109 @@
+name: Performance regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 轻量确定性守卫：每次 push/PR 自动跑，无外部依赖，本地已验证
+  perf-guard:
+    name: Optimization guard & micro-benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      CHAT_API_KEY: test-only
+      EMBED_API_KEY: test-only
+      RERANK_API_KEY: test-only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked --group dev
+      - name: Run performance regression guard
+        run: uv run python perf/regression_check.py
+
+  # 完整负载压测：重流程，仅手动触发（CI runner 与本地规格不同，绝对数字不跨环境比较）
+  load-test:
+    name: Short load test (manual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch'
+    env:
+      PYTHONUTF8: "1"
+      # 数据准备需真实 embed：在仓库 Secrets 配置 EMBED_API_KEY / EMBED_BASE_URL
+      EMBED_API_KEY: ${{ secrets.EMBED_API_KEY }}
+      CHAT_API_KEY: test-only
+      RERANK_API_KEY: test-only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+        with:
+          enable-cache: true
+      - name: Install locked dependencies (with perf group)
+        run: uv sync --locked --group dev --group perf
+      - name: Start MySQL and Milvus stack
+        run: |
+          docker compose up -d mysql etcd minio milvus-standalone
+          echo "Waiting for MySQL..."
+          for i in {1..60}; do
+            if docker exec mysql mysqladmin ping -h localhost -proot --silent; then break; fi
+            sleep 3
+          done
+          echo "Waiting for Milvus health (standalone start can take a few minutes)..."
+          for i in {1..80}; do
+            if curl -fsS http://localhost:9091/healthz >/dev/null; then break; fi
+            sleep 5
+          done
+          docker compose ps
+      - name: Prepare knowledge base and vectors
+        run: |
+          uv run python scripts/build_kb.py
+          uv run python scripts/vectorize_kb.py
+      - name: Start perf server and run a short load test
+        run: |
+          uv run python perf/server_entry.py &
+          SERVER_PID=$!
+          for i in {1..40}; do
+            if curl -fsS http://127.0.0.1:8000/docs >/dev/null; then break; fi
+            sleep 2
+          done
+          mkdir -p reports
+          uv run locust -f perf/locustfile.py --headless --host http://127.0.0.1:8000 \
+            --tags mixed -u 20 -r 10 -t 30s --csv reports/ci-load --only-summary
+          kill $SERVER_PID || true
+      - name: Verify zero failures
+        run: |
+          python - <<'PY'
+          import csv
+          with open("reports/ci-load_stats.csv") as f:
+              rows=list(csv.DictReader(f))
+          agg=[r for r in rows if r["Name"]=="Aggregated"][0]
+          assert int(agg["Failure Count"])==0, "load test produced failures"
+          print("Aggregated: requests=%s RPS=%.2f median=%s failures=0" % (
+              agg["Request Count"], float(agg["Requests/s"]), agg["50%"]))
+          PY
+      - name: Upload load test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-load-${{ github.run_id }}
+          path: reports/ci-load_*.csv
+          if-no-files-found: ignore
+          retention-days: 14

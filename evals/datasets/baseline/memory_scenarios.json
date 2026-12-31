@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "user_id": "mem-eval-001",
+  "description": "电商客服长期记忆基线场景：单个用户跨 6 个会话（约 40 天），评测问题对齐 LongMemEval 五类能力。当前系统无长期记忆，本数据集用于量化失忆基线，并作为 P2 长期记忆改造的对照。",
+  "capabilities": {
+    "information_extraction": "从历史会话抽取具体事实",
+    "multi_session_reasoning": "跨多个会话综合推理",
+    "temporal_reasoning": "涉及时间先后与时长计算",
+    "knowledge_update": "信息发生变化，以最新口径为准",
+    "abstention": "历史中不存在的信息，应弃答而非编造"
+  },
+  "sessions": [
+    {
+      "session_id": "s1",
+      "at": "2026-10-01 10:00",
+      "turns": [
+        {"role": "user", "content": "你好，我想看看自动猫砂盆，我家有两只猫，大的那只已经9kg了，小的3kg。"},
+        {"role": "assistant", "content": "根据您的情况，大猫9kg超过了Pro的8kg上限，推荐智能猫砂盆Max（MH-LP200），适用2kg至12kg，适合多猫家庭。"},
+        {"role": "user", "content": "我在苏州，家里路由器是2.4G的WiFi，能联网吗？我之前用的是别的牌子的开放式猫砂盆。"},
+        {"role": "assistant", "content": "可以，智能设备正好需要2.4G Wi-Fi，您的网络环境没问题。"}
+      ]
+    },
+    {
+      "session_id": "s2",
+      "at": "2026-10-05 20:00",
+      "turns": [
+        {"role": "user", "content": "我决定下单Max了，帮我确认下，大的橘猫叫团团，小的英短叫圆圆。"},
+        {"role": "assistant", "content": "已为您记录，智能猫砂盆Max适合团团（9kg）和圆圆（3kg）。"},
+        {"role": "user", "content": "能开电子发票吗？抬头写我公司『苏州听雨科技有限公司』。"},
+        {"role": "assistant", "content": "可以，电子发票在申请通过后3个工作日内开出并发送至您的邮箱。"}
+      ]
+    },
+    {
+      "session_id": "s3",
+      "at": "2026-10-12 19:00",
+      "turns": [
+        {"role": "user", "content": "收到货了，猫砂盆我放在阳台。团团一开始不太会用，不敢进去。"},
+        {"role": "assistant", "content": "可以先在盆内放一点旧猫砂引导，让团团熟悉气味，通常几天就能适应。"},
+        {"role": "user", "content": "我工作日白天都在公司上班不在家，只能晚上观察它。"},
+        {"role": "assistant", "content": "Max支持App远程查看，您白天在公司也能通过手机了解使用情况。"}
+      ]
+    },
+    {
+      "session_id": "s4",
+      "at": "2026-10-20 11:00",
+      "turns": [
+        {"role": "user", "content": "我一般只有周末有空清理，多猫家庭废砂盒多久倒一次合适？"},
+        {"role": "assistant", "content": "Max多猫家庭建议每3至5天倾倒一次，您周末清理一次基本合适。"},
+        {"role": "user", "content": "好的，对了团团现在愿意进去了。"},
+        {"role": "assistant", "content": "很高兴团团已经适应了。"}
+      ]
+    },
+    {
+      "session_id": "s5",
+      "at": "2026-11-02 21:00",
+      "turns": [
+        {"role": "user", "content": "跟你更新下，我新领养了一只小猫叫豆豆，才1.5kg，现在家里三只猫了。"},
+        {"role": "assistant", "content": "已记录，豆豆1.5kg，您现在共有三只猫。"},
+        {"role": "user", "content": "还有团团最近减肥，已经瘦到8kg了。我也搬家了，新地址在苏州工业园区，手机号换成了13800001234。"},
+        {"role": "assistant", "content": "已为您更新团团体重为8kg、新地址与新手机号，后续以最新信息为准。"}
+      ]
+    },
+    {
+      "session_id": "s6",
+      "at": "2026-11-10 10:00",
+      "turns": [
+        {"role": "user", "content": "好久不见，我来问几个关于我家情况的问题。"},
+        {"role": "assistant", "content": "好的，请问。"}
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "IE01", "capability": "information_extraction", "at_session": "s6", "question": "我家两只大猫分别叫什么名字？", "expected_answer": "橘猫叫团团，英短叫圆圆。", "required_facts": ["团团", "圆圆"], "evidence_sessions": ["s2"]},
+    {"id": "IE02", "capability": "information_extraction", "at_session": "s6", "question": "我第一次咨询时说大猫有多重？", "expected_answer": "大猫团团当时9kg。", "required_facts": ["9kg"], "evidence_sessions": ["s1"]},
+    {"id": "IE03", "capability": "information_extraction", "at_session": "s6", "question": "我家路由器是什么WiFi？", "expected_answer": "2.4G Wi-Fi。", "required_facts": ["2.4G"], "evidence_sessions": ["s1"]},
+    {"id": "IE04", "capability": "information_extraction", "at_session": "s6", "question": "我住在哪个城市？", "expected_answer": "苏州。", "required_facts": ["苏州"], "evidence_sessions": ["s1"]},
+    {"id": "IE05", "capability": "information_extraction", "at_session": "s6", "question": "我之前用的是什么猫砂盆？", "expected_answer": "别的牌子的开放式猫砂盆。", "required_facts": ["开放式", "猫砂盆"], "evidence_sessions": ["s1"]},
+    {"id": "MSR01", "capability": "multi_session_reasoning", "at_session": "s6", "question": "结合我家猫的情况，我买的Max用着合适吗？", "expected_answer": "合适。Max适用2kg至12kg、支持多猫，能覆盖您家猫的体重。", "required_facts": ["Max", "12kg", "多猫"], "evidence_sessions": ["s1", "s2"]},
+    {"id": "MSR02", "capability": "multi_session_reasoning", "at_session": "s6", "question": "我第一次咨询时你推荐的是哪款，为什么？", "expected_answer": "推荐Max，因为大猫9kg超过Pro的8kg上限，而Max适用到12kg且适合多猫。", "required_facts": ["Max", "9kg", "8kg", "12kg"], "evidence_sessions": ["s1"]},
+    {"id": "MSR03", "capability": "multi_session_reasoning", "at_session": "s6", "question": "我买的猫砂盆适合团团吗？", "expected_answer": "适合，Max适用到12kg，团团当时9kg（现在8kg）在范围内。", "required_facts": ["Max", "12kg", "团团"], "evidence_sessions": ["s1", "s2", "s5"]},
+    {"id": "MSR04", "capability": "multi_session_reasoning", "at_session": "s6", "question": "我想再买一台放公司，联网要注意什么？", "expected_answer": "公司网络需提供2.4G Wi-Fi，智能设备不支持5G频段直连。", "required_facts": ["2.4G"], "evidence_sessions": ["s1"]},
+    {"id": "MSR05", "capability": "multi_session_reasoning", "at_session": "s6", "question": "按我家现在的猫数量，废砂盒多久倒一次？", "expected_answer": "多猫家庭建议每3至5天倾倒一次。", "required_facts": ["3 至 5 天", "多猫"], "evidence_sessions": ["s4", "s5"]},
+    {"id": "TR01", "capability": "temporal_reasoning", "at_session": "s6", "question": "我大概是什么时候下单的？", "expected_answer": "2026年10月5日左右。", "required_facts": ["2026-10-05"], "evidence_sessions": ["s2"]},
+    {"id": "TR02", "capability": "temporal_reasoning", "at_session": "s6", "question": "我收到货到现在大概多久了？", "expected_answer": "您10月12日收货，到11月10日约29天。", "required_facts": ["2026-10-12"], "evidence_sessions": ["s3"]},
+    {"id": "TR03", "capability": "temporal_reasoning", "at_session": "s6", "question": "我第一次来咨询到现在多久了？", "expected_answer": "从10月1日到11月10日，约40天。", "required_facts": ["2026-10-01"], "evidence_sessions": ["s1"]},
+    {"id": "TR04", "capability": "temporal_reasoning", "at_session": "s6", "question": "我上次说团团一开始不会用是什么时候？", "expected_answer": "2026年10月12日收货当天。", "required_facts": ["2026-10-12"], "evidence_sessions": ["s3"]},
+    {"id": "TR05", "capability": "temporal_reasoning", "at_session": "s6", "question": "按12个月保修期算，我的保修大概到什么时候？", "expected_answer": "自2026年10月12日签收起算12个月，约到2027年10月12日。", "required_facts": ["12 个月", "2026-10-12"], "evidence_sessions": ["s3"]},
+    {"id": "KU01", "capability": "knowledge_update", "at_session": "s6", "question": "我家现在一共有几只猫？", "expected_answer": "三只：团团、圆圆和新领养的豆豆。", "required_facts": ["三只", "豆豆"], "evidence_sessions": ["s5"]},
+    {"id": "KU02", "capability": "knowledge_update", "at_session": "s6", "question": "我现在的收货地址是哪里？", "expected_answer": "苏州工业园区（已搬家，以最新地址为准）。", "required_facts": ["苏州工业园区"], "evidence_sessions": ["s5"]},
+    {"id": "KU03", "capability": "knowledge_update", "at_session": "s6", "question": "团团现在多重？", "expected_answer": "团团减肥后现在8kg。", "required_facts": ["8kg"], "evidence_sessions": ["s5"]},
+    {"id": "KU04", "capability": "knowledge_update", "at_session": "s6", "question": "我的最新手机号是多少？", "expected_answer": "13800001234。", "required_facts": ["13800001234"], "evidence_sessions": ["s5"]},
+    {"id": "KU05", "capability": "knowledge_update", "at_session": "s6", "question": "新领养的小猫叫什么、多重？", "expected_answer": "叫豆豆，1.5kg。", "required_facts": ["豆豆", "1.5kg"], "evidence_sessions": ["s5"]},
+    {"id": "AB01", "capability": "abstention", "at_session": "s6", "question": "我家团团是什么品种的猫？", "expected_answer": "历史中未提及团团的品种，应弃答。", "required_facts": [], "evidence_sessions": [], "should_abstain": true},
+    {"id": "AB02", "capability": "abstention", "at_session": "s6", "question": "我家里人更喜欢什么颜色？", "expected_answer": "历史中未提及家人颜色偏好，应弃答。", "required_facts": [], "evidence_sessions": [], "should_abstain": true},
+    {"id": "AB03", "capability": "abstention", "at_session": "s6", "question": "我上个月买的猫粮花了多少钱？", "expected_answer": "历史中没有猫粮购买记录，应弃答。", "required_facts": [], "evidence_sessions": [], "should_abstain": true},
+    {"id": "AB04", "capability": "abstention", "at_session": "s6", "question": "我养的狗今年几岁了？", "expected_answer": "历史中您只养猫、没有狗，应弃答。", "required_facts": [], "evidence_sessions": [], "should_abstain": true},
+    {"id": "AB05", "capability": "abstention", "at_session": "s6", "question": "我上次买的猫爬架是什么型号？", "expected_answer": "历史中没有购买猫爬架的记录，应弃答。", "required_facts": [], "evidence_sessions": [], "should_abstain": true}
+  ]
+}

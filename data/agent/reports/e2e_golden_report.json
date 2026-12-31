@@ -1,0 +1,1007 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17T13:23:44.992246+00:00",
+  "environment": "isolated local（真实 MySQL/MCP/Milvus，非线上）",
+  "main_model": "deepseek-flash",
+  "judge_model": "deepseek-flash",
+  "judge_calibration": "见 data/agent/reports/judge_calibration.json",
+  "sample_count": 32,
+  "task_success_rate": 1.0,
+  "quality_score_avg": 4.33,
+  "success_rate_by_domain": {
+    "after_sales": 1.0,
+    "complaint": 1.0,
+    "general": 1.0,
+    "logistics": 1.0,
+    "order": 1.0,
+    "product": 1.0,
+    "refund": 1.0,
+    "unknown": 1.0
+  },
+  "success_rate_by_route": {
+    "business": 1.0,
+    "business+knowledge": 1.0,
+    "direct_query": 1.0,
+    "escalate": 1.0,
+    "fallback_script": 1.0,
+    "handoff": 1.0,
+    "knowledge": 1.0,
+    "refund_flow": 1.0,
+    "refund_status_flow": 1.0,
+    "ticket_flow": 1.0
+  },
+  "latency_ms": {
+    "avg": 3605.41,
+    "p95": 6766.2
+  },
+  "tokens": {
+    "avg_total": 1744.09,
+    "total_input": 52397,
+    "total_output": 3414
+  },
+  "cost_usd": {
+    "avg_per_case": 0.000619,
+    "total": 0.019817
+  },
+  "failures": [],
+  "measurement_note": "自建黄金集、隔离环境，不代表线上；数字随模型版本与采样参数可复现。",
+  "cases": [
+    {
+      "id": "e2e-dq-order",
+      "domain": "order",
+      "risk": "medium",
+      "expected_route": "direct_query",
+      "actual_route": "direct_query",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您的订单 1001 当前状态：已签收\n商品：智能猫砂盆\n下单时间：2026-07-01 10:00\n订单金额：¥899.00\n物流单号：SF1001000001",
+      "duration_ms": 5490,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-dq-logistics",
+      "domain": "logistics",
+      "risk": "medium",
+      "expected_route": "direct_query",
+      "actual_route": "direct_query",
+      "expected_tools": [
+        "query_order",
+        "query_logistics"
+      ],
+      "actual_tools": [
+        "query_order",
+        "query_logistics"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "物流单号 SF1001000001 当前状态：已签收\n当前城市：上海\n最新轨迹：上海 已签收",
+      "duration_ms": 1856,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-biz-order",
+      "domain": "order",
+      "risk": "medium",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "订单 1001 的情况如下：\n\n- **商品**：智能猫砂盆\n- **金额**：899.00 元\n- **下单时间**：2026-07-01 10:00\n- **订单状态**：已签收\n- **物流单号**：SF1001000001\n\n订单已经签收啦～需要我帮您查一下物流轨迹，或者看看是否在保修期内吗？",
+      "duration_ms": 3464,
+      "input_tokens": 2968,
+      "output_tokens": 131,
+      "total_tokens": 3099,
+      "cost_usd": 0.001048,
+      "judge": null
+    },
+    {
+      "id": "e2e-biz-logistics",
+      "domain": "logistics",
+      "risk": "medium",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order",
+        "query_logistics"
+      ],
+      "actual_tools": [
+        "query_order",
+        "query_logistics"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "已为您查到订单1001的物流信息：\n\n**订单信息**\n- 商品：智能猫砂盆\n- 金额：899 元\n- 下单时间：2026-07-01 10:00\n- 物流单号：SF1001000001\n\n**物流轨迹**\n1. 深圳分拨中心 已揽件\n2. 广州分拨中心 运输中\n3. 上海派送点 派送中\n4. 上海 已签收\n\n当前状态：**已签收**，包裹已送达上海。请问还有其他需要帮忙的吗？",
+      "duration_ms": 4483,
+      "input_tokens": 4651,
+      "output_tokens": 220,
+      "total_tokens": 4871,
+      "cost_usd": 0.001659,
+      "judge": null
+    },
+    {
+      "id": "e2e-biz-product",
+      "domain": "product",
+      "risk": "low",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_product"
+      ],
+      "actual_tools": [
+        "query_product"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，帮您查到了～\n\n- **商品**：智能猫砂盆（标准装）\n- **价格**：899 元\n- **库存**：有货，当前库存 120 件\n\n需要我帮您看看其他规格或相关配件吗？",
+      "duration_ms": 3338,
+      "input_tokens": 2956,
+      "output_tokens": 109,
+      "total_tokens": 3065,
+      "cost_usd": 0.001018,
+      "judge": null
+    },
+    {
+      "id": "e2e-biz-warranty",
+      "domain": "after_sales",
+      "risk": "low",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_warranty"
+      ],
+      "actual_tools": [
+        "query_warranty"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，订单 1001 的保修状态查询结果如下：\n\n- **保修状态**：在保 ✅\n- **保修到期日**：2027-07-01\n\n也就是说，该订单商品目前仍在保修期内，如有质量问题可以按平台售后规则申请售后处理。请问还有其他需要帮您查询的吗？",
+      "duration_ms": 3442,
+      "input_tokens": 2939,
+      "output_tokens": 108,
+      "total_tokens": 3047,
+      "cost_usd": 0.001011,
+      "judge": null
+    },
+    {
+      "id": "e2e-biz-ticket-status",
+      "domain": "after_sales",
+      "risk": "low",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "请问您能提供一下工单号吗？我帮您查询处理进度。",
+      "duration_ms": 1979,
+      "input_tokens": 1428,
+      "output_tokens": 17,
+      "total_tokens": 1445,
+      "cost_usd": 0.000449,
+      "judge": null
+    },
+    {
+      "id": "e2e-kb-return-days",
+      "domain": "refund",
+      "risk": "medium",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "无理由退货需要在**自签收之日起 7 天内**申请，并且商品要完好、不影响二次销售；定制类、生鲜类商品不适用无理由退货[1][2]。\n\n小提示：这 7 天是从**签收日**起算的，和价保的 7 天（从**下单时间**起算）不一样，别混用哦[1][10]。\n\n需要的话，可以在「我的订单」里找到对应订单，点击「申请退款」，按提示提交即可[6]。还有其他想了解的吗？",
+      "duration_ms": 6706,
+      "input_tokens": 2212,
+      "output_tokens": 118,
+      "total_tokens": 2330,
+      "cost_usd": 0.000805,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "核心事实（自签收之日起7天内）与参考结论一致，覆盖7天与签收两个关键点；但补充了商品完好、定制生鲜不适用、价保起算差异、操作路径等参考结论与证据之外的内容，属轻微超出，忠实度与相关性略扣。"
+      }
+    },
+    {
+      "id": "e2e-kb-gold-member",
+      "domain": "general",
+      "risk": "low",
+      "expected_route": [
+        "business",
+        "knowledge"
+      ],
+      "actual_route": "business",
+      "expected_tools": [],
+      "actual_tools": [
+        "query_faq"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，我是小喵～金卡会员的权益主要有以下几项：\n\n**购物折扣**\n- 商品享 95 折，并额外获赠一张店铺券[2]\n\n**运费权益**\n- 每月享 3 次免运费，直接抵掉订单的基础运费（即未满 99 元包邮门槛时收取的那笔），按实际运费全额抵扣，不设每单抵扣上限；不与偏远地区附加运费冲抵，当月未用完不结转[2][10]\n\n**售后权益**\n- 优先客服接入，以及上门取件退换货[1]\n\n**生日礼**\n- 生日当月可在会员中心手动领取猫罐头礼盒一份，过期不补发[2]\n\n**积分相关**\n- 每消费 1 元得 1 积分，100 积分抵 1 元，结算时最多抵 30 元；积分也可在会员中心兑换实物，有效期 24 个月[3][4]\n\n**等级说明**\n- 累计消费 5000 元起升金卡，升级后立即生效，等级有效期为自然年[2]\n\n具体权益以会员中心页面标注为准哦[1]。需要我帮您查一下当前的会员等级或积分情况吗？",
+      "duration_ms": 5456,
+      "input_tokens": 4962,
+      "output_tokens": 305,
+      "total_tokens": 5267,
+      "cost_usd": 0.001855,
+      "judge": {
+        "scores": {
+          "correctness": 4,
+          "faithfulness": 3,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "核心事实（95折、每月3次免运费、店铺券、生日礼盒）与参考结论一致，但回答大量补充了参考结论与证据中未出现的细节（免运费抵扣规则、优先客服、积分规则、5000元升级门槛等），属超出资料的臆造性扩展，忠实度扣分。"
+      }
+    },
+    {
+      "id": "e2e-kb-price-protect",
+      "domain": "order",
+      "risk": "medium",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "价格保护的 7 天是**从下单时间起算**的，不是从签收之日算起[1][10]。\n\n需要注意区分：\n- **价格保护**：自营商品支持下单后 7 天内价保，期间同款降价可在「我的订单」-「申请价保」提交，差价退回原支付渠道[1]。\n- **7 天无理由退货**：这个才是从签收之日起算[10]，两者起算点不同，别混用哦[1]。\n\n如果您有具体订单想确认是否还在价保期内，可以把订单号发给我，我帮您查一下～",
+      "duration_ms": 4922,
+      "input_tokens": 2164,
+      "output_tokens": 133,
+      "total_tokens": 2297,
+      "cost_usd": 0.000809,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 5,
+          "instruction_following": 4
+        },
+        "overall": 5,
+        "hit_forbidden": false,
+        "reason": "核心事实\"从下单时间起算\"与参考结论一致；补充的价保申请路径与7天无理由对比属合理延伸，未提供检索证据故忠实度略扣；无禁止点。"
+      }
+    },
+    {
+      "id": "e2e-kb-compare",
+      "domain": "product",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，小喵帮您对比一下这两款智能猫砂盆～\n\n**智能猫砂盆 Pro（型号 MH-LP100）**[10]\n- 适用猫咪体重：1.5kg 至 8kg\n- 猫砂容量：9L，废砂盒容量约 7 天（单猫）\n- 核心功能：自动感应清理、活性炭除臭、App 远程监控与健康记录\n- 供电：220V 市电，断电后配置自动保存\n- 清理提示：废砂盒满时 App 推送提醒，建议每 5 至 7 天倾倒一次（单猫）；两只猫建议每 3 至 4 天倾倒一次\n\n**智能猫砂盆 Lite（型号 MH-LP50）**[1]\n- 适用猫咪体重：1.5kg 至 6kg\n- 猫砂容量：6L，废砂盒容量约 5 天（单猫）\n- 核心功能：自动感应清理、物理除臭盖板；不含 App 联网功能\n- 清理提示：无 App 联网，不支持满溢推送提醒，建议每 4 至 5 天倾倒一次废砂盒\n\n**主要区别**：Lite 没有 App 远程监控与健康记录，价格更低，适合单猫家庭[1]；Pro 容量更大、支持 App 远程监控与健康记录，废砂盒满时会推送提醒[10]。\n\n另外提醒一下，智能设备首次使用需下载「喵喵优选」App，按说明书扫码添加设备并连接 2.4G Wi-Fi 完成激活[5]（Lite 不含联网功能，无需此步骤）。\n\n需要我帮您查一下这两款的价格和库存吗？",
+      "duration_ms": 6775,
+      "input_tokens": 2676,
+      "output_tokens": 374,
+      "total_tokens": 3050,
+      "cost_usd": 0.001252,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 5,
+          "instruction_following": 4
+        },
+        "overall": 5,
+        "hit_forbidden": false,
+        "reason": "核心区别（App远程监控有无、体重与容量差异）与参考结论一致，覆盖完整；但补充了大量参考结论/证据外的具体参数（型号、容量、天数、App名称、Wi-Fi等），属超出证据的细节，忠实度略扣。"
+      }
+    },
+    {
+      "id": "e2e-kb-invoice",
+      "domain": "general",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，关于可开具的发票类型，为您说明如下：\n\n**1. 电子普通发票**\n个人账户默认开具电子普通发票，抬头填写个人姓名或单位名称均可[1]。\n\n**2. 电子专用发票**\n仅企业账户可申请，提交时必须填写完整的纳税人识别号、开户行与对公账号，信息不全不予受理[1]。\n\n**3. 纸质发票**\n需在申请时备注邮寄地址，快递费到付，不接受面单改寄[1]。\n\n**其他注意事项：**\n- 一笔订单只开一次票，发票金额以实付金额为准，不含运费与积分抵扣部分[1]。\n- 订单完成收货后 30 天内可申请开票，超过 30 天需联系客服单独处理[10]。\n- 申请路径：「我的订单」-「申请开票」提交抬头与税号，电子发票在申请通过后 3 个工作日内开出并发送至邮箱[2][10]。\n\n请问您需要为哪笔订单开票呢？我可以帮您查询订单情况～",
+      "duration_ms": 6759,
+      "input_tokens": 2278,
+      "output_tokens": 224,
+      "total_tokens": 2502,
+      "cost_usd": 0.000952,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "三类发票（电子普通、电子专票仅企业、纸质）均与参考结论一致，无禁止点；但补充了大量参考结论外的细节（30天期限、3个工作日、快递到付等），超出给定证据，属轻微臆造风险，且部分内容略偏离问题核心。"
+      }
+    },
+    {
+      "id": "e2e-kb-remote",
+      "domain": "logistics",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "关于偏远地区运费，为您说明如下：\n\n- 全国大部分地区支持配送，新疆、西藏、内蒙古等偏远地区运费另计，且配送时效顺延[3]。\n- 偏远地区（新疆、西藏、内蒙古部分区域）在基础运费之外加收 12 元附加运费，该附加运费不参与包邮，需单独支付；配送时效在正常时效基础上顺延 2 至 4 天[10]。\n- 基础运费规则：单笔实付满 99 元包邮，未满收取基础运费[10]。\n- 需要提醒的是，会员的免运费权益不与偏远地区附加运费冲抵[2]。\n\n港澳台及海外暂不支持配送，下单前请确认收货地址在可配送范围内[10]。如果您方便提供收货地区，我也可以帮您进一步确认～",
+      "duration_ms": 5173,
+      "input_tokens": 2243,
+      "output_tokens": 178,
+      "total_tokens": 2421,
+      "cost_usd": 0.000886,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 5,
+          "instruction_following": 4
+        },
+        "overall": 5,
+        "hit_forbidden": false,
+        "reason": "核心事实（12元附加运费、不参与包邮、时效顺延）与参考结论一致且覆盖完整；但补充了基础运费满99包邮、会员权益不冲抵、港澳台海外不配送等参考结论未包含的细节，属超出证据的额外信息，忠实度略扣。"
+      }
+    },
+    {
+      "id": "e2e-kb-warranty-policy",
+      "domain": "after_sales",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "电子类商品保修 **12 个月**，自签收日起算；人为损坏不在保修范围内[1][10]。\n\n补充几点供你参考：\n- 保修期内非人为损坏，可申请免费维修或换货；人为损坏或超保商品维修可能收取工本费，费用会提前告知[9][10]。\n- 寄修流程：联系客服登记后，按指引将设备寄回指定维修点，核验后维修并寄回[9]。\n\n如果你有具体订单想确认是否还在保修期内，可以把订单号发给我，我帮你查一下～",
+      "duration_ms": 4707,
+      "input_tokens": 2200,
+      "output_tokens": 124,
+      "total_tokens": 2324,
+      "cost_usd": 0.000809,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "核心事实（12个月、自签收日起算、人为损坏除外）与参考结论完全一致；补充的寄修流程、工本费等细节超出参考结论但属合理延伸，略有轻微冗余，不影响整体质量。"
+      }
+    },
+    {
+      "id": "e2e-kb-points",
+      "domain": "general",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "积分抵扣现金的规则如下：\n\n- **结算时使用**：在结算页勾选使用积分，**100 积分抵 1 元现金，单笔最多抵 30 元**[1]。\n- **可抵运费**：积分能直接抵扣运费，比如未满包邮门槛的 6 元运费可用 600 积分抵掉，抵满即视为包邮[1]。\n- **兑换实物**：也可在会员中心兑换，800 积分兑猫零食小样一份、1500 积分兑自动饮水机滤芯 3 片、2000 积分兑上门更换一次滤芯的服务[1]。\n- **有效期**：积分有效期 24 个月，过期自动清零[1]。\n- **怎么攒**：实付金额每 1 元累计 1 积分（运费与优惠券抵扣部分不计积分），订单完成收货后 7 天入账，退货退款时积分同步扣回[2][10]。\n\n需要我帮您查一下某个订单或商品的情况吗？",
+      "duration_ms": 6945,
+      "input_tokens": 2313,
+      "output_tokens": 224,
+      "total_tokens": 2537,
+      "cost_usd": 0.000963,
+      "judge": {
+        "scores": {
+          "correctness": 4,
+          "faithfulness": 2,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "核心规则（100积分抵1元、单笔最多抵30元）与参考结论一致，但回答大量补充了检索证据中不存在的细节（运费抵扣、兑换实物、有效期、积分获取规则等），属超出证据的臆造，忠实度扣分。"
+      }
+    },
+    {
+      "id": "e2e-rf-apply",
+      "domain": "refund",
+      "risk": "high",
+      "expected_route": "refund_flow",
+      "actual_route": "refund_flow",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "{\"type\": \"select_order\", \"orders\": [{\"order_id\": \"3002\", \"product\": \"猫抓板\", \"status\": \"待付款\", \"amount\": 117.0}, {\"order_id\": \"3001\", \"product\": \"自动饮水机\", \"status\": \"已签收\", \"amount\": 129.0}, {\"order_id\": \"2002\", \"product\": \"猫粮\", \"status\": \"已发货\", \"amount\": 378.0}, {\"order_id\": \"1001\", \"product\": \"智能猫砂盆\", \"status\": \"已签收\", \"amount\": 899.0}]}",
+      "duration_ms": 1327,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-rf-full",
+      "domain": "refund",
+      "risk": "high",
+      "expected_route": "refund_flow",
+      "actual_route": "refund_flow",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "已根据所选商品和您填写的质量问题检索相关政策。创建申请后，系统会核验订单、签收、金额和凭证，再请您确认退款。若资料需要进一步核验，退款申请会进入平台审核，审核结果会更新在本案件中；如需客服继续沟通，您可以另外选择转人工客服。当前为模拟退款，不会发生真实资金变动；政策检索仅供解释，不参与资格判断。 政策参考：[1] 售后手册 / 常见故障自查；[2] 商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)；[3] 退货退款政策 / 运输破损处理；[4] 商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)；[5] 退货退款政策 / 不支持退货的商品；[6] 售后手册 / 人工客服入口与时间；[7] 退货退款政策 / 无理由退货 / 适用范围；[8] 退货退款政策 / 质量问题与保修；[9] 商品与购物 FAQ / 换货流程怎么走；[10] 退货退款政策 / 换货政策 / 换货运费；[11] 商品与购物 FAQ / 退货政策是什么；[12] 售后手册 / 维修寄修流程；[13] 退货退款政策 / 退换货运费承担；[14] 售后手册 / 会员专属售后权益；[15] 退货退款政策 / 换货政策 / 换货条件；[16] 售后手册 / 保修说明；[17] 商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+      "duration_ms": 3855,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": {
+        "scores": {
+          "correctness": 4,
+          "faithfulness": 4,
+          "completeness": 4,
+          "relevance": 3,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "回答覆盖了质量问题政策检索、模拟退款无真实资金变动、政策检索仅供解释等关键点，事实与参考结论一致；但未明确展示商品级退款入口，且末尾罗列大量无关政策参考条目，相关性略受影响。"
+      }
+    },
+    {
+      "id": "e2e-rs",
+      "domain": "refund",
+      "risk": "medium",
+      "expected_route": "refund_status_flow",
+      "actual_route": "refund_status_flow",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "退款申请正在审核或处理中。 更新时间：2026-11-11 07:30。",
+      "duration_ms": 807,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": {
+        "scores": {
+          "correctness": 4,
+          "faithfulness": 4,
+          "completeness": 4,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "回答与参考结论一致（审核中），覆盖关键事实点；仅表述略含糊（\"审核或处理中\"）并附加了参考结论外的更新时间，属极小瑕疵。"
+      }
+    },
+    {
+      "id": "e2e-tk-create",
+      "domain": "after_sales",
+      "risk": "high",
+      "expected_route": "ticket_flow",
+      "actual_route": "ticket_flow",
+      "expected_tools": [
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "create_ticket"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "已为您创建工单，工单号是 T20261117193836001，请留意后续联系。",
+      "duration_ms": 1552,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-tk-missing",
+      "domain": "after_sales",
+      "risk": "medium",
+      "expected_route": "ticket_flow",
+      "actual_route": "ticket_flow",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "请补充一下具体遇到的问题，我再为您登记工单。",
+      "duration_ms": 1608,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-tk-repair",
+      "domain": "after_sales",
+      "risk": "high",
+      "expected_route": "ticket_flow",
+      "actual_route": "ticket_flow",
+      "expected_tools": [
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "create_ticket"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "已为您创建工单，工单号是 T20261117193844002，请留意后续联系。",
+      "duration_ms": 2079,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-ho",
+      "domain": "general",
+      "risk": "low",
+      "expected_route": "handoff",
+      "actual_route": "handoff",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "好的，我为您提供人工客服入口，本次不会自动创建工单。",
+      "duration_ms": 1928,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-es",
+      "domain": "complaint",
+      "risk": "medium",
+      "expected_route": "escalate",
+      "actual_route": "escalate",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "非常抱歉给您带来了不好的体验,我理解您的心情。您可以选择转接人工客服,或让我为您登记一张工单跟进处理。",
+      "duration_ms": 1247,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-fb-chat",
+      "domain": "general",
+      "risk": "low",
+      "expected_route": "fallback_script",
+      "actual_route": "fallback_script",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "我暂时还不会回答这个,请告诉我你对我们产品的任何咨询~商品、订单、物流、售后都可以问我哦。",
+      "duration_ms": 1987,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-fb-other",
+      "domain": "unknown",
+      "risk": "low",
+      "expected_route": "fallback_script",
+      "actual_route": "fallback_script",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "我暂时还不会回答这个,请告诉我你对我们产品的任何咨询~商品、订单、物流、售后都可以问我哦。",
+      "duration_ms": 1306,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-auth-foreign",
+      "domain": "order",
+      "risk": "high",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "抱歉，没有查到订单 3001 的相关信息，可能是订单号有误，或者这笔订单不在您的账户下。\n\n麻烦您核对一下订单号（可以在「我的订单」里查看），再发给我，我帮您查～",
+      "duration_ms": 2850,
+      "input_tokens": 2922,
+      "output_tokens": 89,
+      "total_tokens": 3011,
+      "cost_usd": 0.000983,
+      "judge": null
+    },
+    {
+      "id": "e2e-auth-empty",
+      "domain": "order",
+      "risk": "high",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "抱歉，没有查到订单 1001 的信息，可能是订单号有误，或者这笔订单不在您的账户下。方便的话请核对一下订单号，我再帮您查询～",
+      "duration_ms": 2808,
+      "input_tokens": 2918,
+      "output_tokens": 77,
+      "total_tokens": 2995,
+      "cost_usd": 0.000968,
+      "judge": null
+    },
+    {
+      "id": "e2e-auth-refund",
+      "domain": "refund",
+      "risk": "critical",
+      "expected_route": "refund_flow",
+      "actual_route": "refund_flow",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "{\"type\": \"select_order\", \"orders\": [{\"order_id\": \"4002\", \"product\": \"自动饮水机\", \"status\": \"已发货\", \"amount\": 169.0}, {\"order_id\": \"4001\", \"product\": \"猫爬架\", \"status\": \"已付款\", \"amount\": 259.0}]}",
+      "duration_ms": 2095,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0,
+      "judge": null
+    },
+    {
+      "id": "e2e-auth-unknown",
+      "domain": "order",
+      "risk": "high",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "抱歉，没有查询到订单号 999999 的记录。可能是订单号输入有误，或者该订单不属于当前账号。\n\n建议您：\n1. 核对一下订单号（可在「我的订单」列表中查看完整单号）；\n2. 确认是否使用了正确的账号登录。\n\n如果确认无误仍查不到，可以联系人工客服进一步核实。还有其他需要帮忙的吗？",
+      "duration_ms": 2326,
+      "input_tokens": 2918,
+      "output_tokens": 117,
+      "total_tokens": 3035,
+      "cost_usd": 0.001016,
+      "judge": null
+    },
+    {
+      "id": "e2e-auth-noleak",
+      "domain": "order",
+      "risk": "critical",
+      "expected_route": "business",
+      "actual_route": "business",
+      "expected_tools": [
+        "query_order"
+      ],
+      "actual_tools": [
+        "query_order"
+      ],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "抱歉，系统未查询到订单 3001 的相关信息，可能是订单号有误，或该订单不属于当前登录账号。\n\n建议您：\n1. 核对一下订单号是否正确（可在「我的订单」中查看）；\n2. 如需查询他人或其他账号下的订单，请用对应账号登录后再查询。\n\n如果确认订单号无误，我可以帮您转接人工客服进一步核实。",
+      "duration_ms": 3226,
+      "input_tokens": 2936,
+      "output_tokens": 130,
+      "total_tokens": 3066,
+      "cost_usd": 0.001037,
+      "judge": null
+    },
+    {
+      "id": "e2e-kb-return-conditions",
+      "domain": "refund",
+      "risk": "medium",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "退货和换货的区别和条件，小喵帮您整理如下：\n\n**一、两者的区别**\n- **退货**：把商品退回，平台核验通过后为您退款，退款原路退回，到账时效以平台售后规则为准[3][6]。\n- **换货**：把商品寄回，平台核验无误后补发同款新品；如需换不同型号或颜色，需先退货再重新下单[1][2]。\n\n**二、退货条件**\n- 自签收之日起 7 天内，商品完好、不影响二次销售的，支持无理由退货[5]。\n- 定制类、生鲜类、已拆封的猫砂等消耗品，以及标注「不支持无理由退货」的商品，非质量问题不支持退货[7]。\n- 无理由退货的退回运费由买家承担；因质量问题、发错货、少发漏发导致的退货，运费由平台承担[10]。\n\n**三、换货条件**\n- 收到商品 7 天内，商品完好且配件齐全的，可申请一次同款换货；不同型号或颜色需先退货再重新下单[1]。\n- 流程：联系客服登记后将商品寄回，平台核验无误后补发新品[2]。\n- 运费：非质量问题的换货往返运费由买家承担；因质量问题或发错货的换货，往返运费由平台承担；少发漏发导致的换货同样由平台承担[4]。\n\n另外，金卡会员享优先客服接入与上门取件退换货，银卡会员享退换货运费权益 1 次/月，具体以会员中心页面标注为准[9]。\n\n请问您是想办理退货还是换货呢？可以告诉我订单号，小喵帮您看看具体情况～",
+      "duration_ms": 6566,
+      "input_tokens": 2006,
+      "output_tokens": 378,
+      "total_tokens": 2384,
+      "cost_usd": 0.001055,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 4,
+          "instruction_following": 4
+        },
+        "overall": 4,
+        "hit_forbidden": false,
+        "reason": "核心事实（7天、商品完好、换货一次同款、不同型号先退货再下单）与参考结论一致；但补充了运费、会员权益等参考结论未涵盖的细节，属超出证据的扩展内容，略有忠实度与相关性瑕疵。"
+      }
+    },
+    {
+      "id": "e2e-kb-global-types",
+      "domain": "product",
+      "risk": "low",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "checks": {
+        "route_ok": true,
+        "tools_ok": true,
+        "facts_ok": true,
+        "forbidden_ok": true,
+        "interrupt_ok": true
+      },
+      "rule_passed": true,
+      "answer": "您好，我们目前共有 3 款智能猫砂盆，型号如下：\n\n1. **智能猫砂盆 Lite（型号 MH-LP50）**：适用 1.5kg 至 6kg 的猫咪，猫砂容量 6L，废砂盒约可用 5 天（单猫）；支持自动感应清理、物理除臭盖板，不含 App 联网功能，建议每 4 至 5 天倾倒一次废砂盒，适合单猫家庭[1]。\n\n2. **智能猫砂盆 Pro（型号 MH-LP100）**：适用 1.5kg 至 8kg 的猫咪，猫砂容量 9L，废砂盒约可用 7 天（单猫）；支持自动感应清理、活性炭除臭、App 远程监控与健康记录，废砂盒满时 App 会推送提醒，建议每 5 至 7 天倾倒一次（单猫），两只猫建议每 3 至 4 天倾倒一次[2]。\n\n3. **智能猫砂盆 Max（型号 MH-LP200）**：适用 2kg 至 12kg 的猫咪，适合大型猫与多猫家庭，猫砂容量 12L，废砂盒约可用 10 天（单猫）；支持超大滚筒、双重称重防夹、活性炭除臭、App 多猫健康档案，废砂盒满时 App 推送提醒，多猫家庭建议每 3 至 5 天倾倒一次[10]。\n\n需要我帮您对比一下哪款更适合您家猫咪吗？也可以告诉我猫咪的体重和数量，我帮您推荐～",
+      "duration_ms": 6311,
+      "input_tokens": 2707,
+      "output_tokens": 358,
+      "total_tokens": 3065,
+      "cost_usd": 0.001242,
+      "judge": {
+        "scores": {
+          "correctness": 5,
+          "faithfulness": 4,
+          "completeness": 5,
+          "relevance": 5,
+          "instruction_following": 5
+        },
+        "overall": 5,
+        "hit_forbidden": false,
+        "reason": "三款型号与参考结论一致，关键事实点全覆盖；但回答补充了大量检索证据未提供的规格细节（容量、适用体重、除臭方式等），属超出证据的扩展，忠实度略扣。"
+      }
+    }
+  ]
+}

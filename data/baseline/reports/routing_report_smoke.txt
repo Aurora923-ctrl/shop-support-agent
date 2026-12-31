@@ -1,0 +1,22 @@
+=== 端到端路由评测 · 2026-11-21 21:52 ===
+数据集：complex,stress,guard（共 6 题）；stress 每桶抽样=0；并发=3；presales_enabled=True/min_conf=0.6
+冻结集 hash：{'complex_questions.jsonl': '6741fa113ae5fb2c', 'stress_questions.jsonl': '28d5bea9198052c2', 'guard_questions.jsonl': 'a02a6c13e06570f6'}
+6/6 完成
+
+--- complex（期望 knowledge）---
+落对路 0/2（0.00）；分布 {'presales_flow': 2}
+  改道 MH01 → presales_flow（domain=product,action=recommend，product/recommend conf=0.85，detect=enumerate）我家两只猫，大的有10kg，能用哪款猫砂盆？
+  改道 CP02 → presales_flow（domain=product,action=compare，product/compare conf=0.9，detect=compare_attributes）猫砂盆Pro和Max区别在哪？
+
+--- guard（期望 knowledge）---
+落对路 2/2（1.00）；分布 {'knowledge': 2}
+
+--- stress（期望 knowledge）---
+落对路 1/2（0.50）；分布 {'presales_flow': 1, 'knowledge': 1}
+  改道 ST-FI060 → presales_flow（domain=product,action=recommend，product/recommend conf=0.85，detect=filter_products）新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具
+
+--- detect × 路由交叉表（知识措辞题）---
+{'detect_hit/presales_flow': 3, 'detect_hit/knowledge': 1, 'detect_miss/knowledge': 2}
+超白名单条件却落售前的知识题（路由 gap 案）：2
+  MH01 beyond=['spec:适用体重上限kg>=10', 'category:智能猫砂盆', 'enumerate'] 我家两只猫，大的有10kg，能用哪款猫砂盆？
+  ST-FI060 beyond=['feat:定时功能', 'spec:续航小时>=8', 'category:智能逗猫玩具', 'scope:extended'] 新目录里帮我找100元以内、支持定时功能、续航至少8小时的逗猫玩具

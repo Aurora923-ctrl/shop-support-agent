@@ -1,0 +1,907 @@
+{
+ "meta": {
+  "generated_at": "2026-11-21 23:15",
+  "gate": "G2",
+  "arms": [
+   "L",
+   "B"
+  ],
+  "datasets": "complex,stress,guard",
+  "n_questions": 3,
+  "smoke": true,
+  "dataset_hashes": {
+   "complex_questions.jsonl": "6741fa113ae5fb2c",
+   "stress_questions.jsonl": "28d5bea9198052c2",
+   "guard_questions.jsonl": "a02a6c13e06570f6",
+   "routing_labels.json": "f75097dda1caa0a4"
+  },
+  "chat_model": "deepseek-flash",
+  "threshold": 0.26,
+  "graph_config": {
+   "timeout_ms": 800,
+   "max_rows": 50,
+   "concurrency": 3
+  },
+  "caliber": "知识路组件级基准（bypass 上游路由）"
+ },
+ "aggregate": {
+  "L": {
+   "complex": {
+    "multi_hop": {
+     "label": "多跳推理",
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.5,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3611.6,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 3611.6,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1809.0,
+     "stop_reasons": {}
+    },
+    "overall": {
+     "label": "总体",
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.5,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3611.6,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 3611.6,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1809.0,
+     "stop_reasons": {}
+    }
+   },
+   "stress": {
+    "policy_applicability": {
+     "label": "政策例外join",
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.666,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3536.9,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 3904.8,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1782.5,
+     "stop_reasons": {}
+    },
+    "overall": {
+     "label": "总体",
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.666,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3536.9,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 3904.8,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1782.5,
+     "stop_reasons": {}
+    }
+   }
+  },
+  "B": {
+   "complex": {
+    "multi_hop": {
+     "label": "多跳推理",
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.5,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2561.0,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2561.0,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1810.0,
+     "stop_reasons": {}
+    },
+    "overall": {
+     "label": "总体",
+     "n": 1,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.5,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 2561.0,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 2561.0,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1810.0,
+     "stop_reasons": {}
+    }
+   },
+   "stress": {
+    "policy_applicability": {
+     "label": "政策例外join",
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.875,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3645.7,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 4462.7,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1805.0,
+     "stop_reasons": {}
+    },
+    "overall": {
+     "label": "总体",
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.875,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3645.7,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 4462.7,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1805.0,
+     "stop_reasons": {}
+    }
+   }
+  }
+ },
+ "stress_by_difficulty": {
+  "L": {
+   "filter": {},
+   "enumerate": {},
+   "compare": {},
+   "policy_applicability": {
+    "hard": {
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.666,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3536.9,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 3904.8,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1782.5,
+     "stop_reasons": {}
+    }
+   }
+  },
+  "B": {
+   "filter": {},
+   "enumerate": {},
+   "compare": {},
+   "policy_applicability": {
+    "hard": {
+     "n": 2,
+     "section_recall": 1.0,
+     "point_coverage": 1.0,
+     "top1_fact_coverage": 0.875,
+     "refusal_rate": 0.0,
+     "confusion_rate": 0.0,
+     "distractor_rate": 0.0,
+     "pass_rate": 1.0,
+     "avg_latency_ms": 3645.7,
+     "trigger_rate": 0.0,
+     "avg_rounds_triggered": 0.0,
+     "p95_latency_triggered_ms": 0.0,
+     "p95_latency_nontriggered_ms": 4462.7,
+     "avg_llm_calls_triggered": 0.0,
+     "avg_llm_calls_nontriggered": 2.0,
+     "avg_search_calls_triggered": 0.0,
+     "avg_tokens_triggered": 0.0,
+     "avg_tokens_nontriggered": 1805.0,
+     "stop_reasons": {}
+    }
+   }
+  }
+ },
+ "detect_routing": {
+  "both_hit": 0,
+  "both_total": 0,
+  "text_false_positive": 0,
+  "text_total": 1,
+  "mechanism_hit": 0,
+  "mechanism_total": 0,
+  "misses": [],
+  "false_positives": []
+ },
+ "graph_metrics": {
+  "n_entered": 2,
+  "n_ok": 2,
+  "status_dist": {
+   "ok": 2
+  },
+  "enter_rate": 0.667,
+  "graph_rerank_scores": {
+   "n": 2,
+   "min": 0.9966,
+   "p25": 0.9966,
+   "median": 0.9966,
+   "p75": 0.9968,
+   "max": 0.9968,
+   "mean": 0.9967
+  },
+  "text_rerank_scores": {
+   "n": 28,
+   "min": 0.0083,
+   "p25": 0.0918,
+   "median": 0.667,
+   "p75": 0.9142,
+   "max": 0.9959,
+   "mean": 0.5297
+  },
+  "topk_retention": {
+   "base": 2,
+   "kept": 2,
+   "rate": 1.0,
+   "lost_ids": []
+  },
+  "enumeration_completeness": {
+   "base": 0,
+   "full": 0,
+   "rate": null,
+   "missing": []
+  },
+  "guard_entered_ids": [],
+  "guard_simple_faq_p95_ms": 0.0,
+  "entered_p95_ms": 4462.7,
+  "graph_hop_ms": {
+   "n": 2,
+   "min": 4.0,
+   "p25": 4.0,
+   "median": 4.0,
+   "p75": 93.0,
+   "max": 93.0,
+   "mean": 48.5
+  }
+ },
+ "attribution_l_to_b": {
+  "complex": {
+   "raw": {
+    "n_paired": 1,
+    "n_base_weak": 0,
+    "repairs": [],
+    "n_repairs": 0,
+    "repair_rate": 0.0,
+    "regressions": [],
+    "n_regressions": 0,
+    "avg_coverage_delta": 0.0
+   },
+   "fault_excluded": {
+    "n_paired": 1,
+    "n_base_weak": 0,
+    "repairs": [],
+    "n_repairs": 0,
+    "repair_rate": 0.0,
+    "regressions": [],
+    "n_regressions": 0,
+    "avg_coverage_delta": 0.0
+   }
+  },
+  "stress": {
+   "raw": {
+    "n_paired": 2,
+    "n_base_weak": 0,
+    "repairs": [],
+    "n_repairs": 0,
+    "repair_rate": 0.0,
+    "regressions": [],
+    "n_regressions": 0,
+    "avg_coverage_delta": 0.0
+   },
+   "fault_excluded": {
+    "n_paired": 2,
+    "n_base_weak": 0,
+    "repairs": [],
+    "n_repairs": 0,
+    "repair_rate": 0.0,
+    "regressions": [],
+    "n_regressions": 0,
+    "avg_coverage_delta": 0.0
+   }
+  }
+ },
+ "attribution_disclosure": {
+  "gr1_nonhit_diff": [],
+  "gr1_fault_excluded": [],
+  "gr3_nonhit_diff": [],
+  "gr3_fault_excluded": []
+ },
+ "gr5_faq_recheck": null,
+ "upstream_faults": {
+  "L": {
+   "n": 3,
+   "round0_selfcheck_faults": 0,
+   "final_selfcheck_faults": 0,
+   "gap_model_errors": 0,
+   "milvus_degraded": 0,
+   "executor_errors": 0
+  },
+  "B": {
+   "n": 3,
+   "round0_selfcheck_faults": 0,
+   "final_selfcheck_faults": 0,
+   "gap_model_errors": 0,
+   "milvus_degraded": 0,
+   "executor_errors": 0
+  }
+ },
+ "effect_gate": {
+  "primary_n": 0,
+  "repairs_n": 0,
+  "repairs": [],
+  "details": []
+ },
+ "redline_checks": [
+  {
+   "name": "GR1 图谱不抬升属性混淆(命中子集+剔除上游故障)",
+   "pass": true,
+   "detail": "全部桶 B≤L（判定子集 2 案；非命中差异披露 0 案，故障剔除 0 案）"
+  },
+  {
+   "name": "GR2 应拒/知识缺失不新增放行(B vs L)",
+   "pass": true,
+   "detail": "B 放行 0 案，新增 0"
+  },
+  {
+   "name": "GR3 precise 守卫无回归(命中子集+剔除上游故障)",
+   "pass": true,
+   "detail": "precise 0 题图谱命中子集 0（单实体守卫设计不进图），图谱零参与；全集参考 通过 None→None，混淆 None→None"
+  },
+  {
+   "name": "GR4 守卫60题进图=0",
+   "pass": true,
+   "detail": "进图 0 案"
+  },
+  {
+   "name": "GR5 简单FAQ桶P95无回归(10%噪声带)",
+   "pass": true,
+   "detail": "L 0.0ms → B 0.0ms"
+  },
+  {
+   "name": "GR6 效果门主责案修复>0",
+   "pass": false,
+   "detail": "主责 0 案，修复 0：[]"
+  },
+  {
+   "name": "GR7 C1分数分布+B6留存率+枚举完整性已测量",
+   "pass": true,
+   "detail": "图谱分数 n=2，留存 2/2，枚举完整 0/0"
+  }
+ ],
+ "cases": {
+  "L": [
+   {
+    "id": "MH11",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 0.5,
+    "confidence": 0.7981,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "退货退款政策 / 不支持退货的商品",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "complex",
+    "group": "multi_hop",
+    "difficulty": "",
+    "query": "定制类商品支持无理由退货吗？",
+    "latency_ms": 3611.6,
+    "counters": {
+     "search_calls": 1,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1651,
+     "output_tokens": 158
+    },
+    "round0_conf": 0.7981,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9957,
+      0.9947,
+      0.987,
+      0.667,
+      0.4792,
+      0.4288,
+      0.0329,
+      0.0166,
+      0.016,
+      0.0151
+     ],
+     "graph_answers": []
+    }
+   },
+   {
+    "id": "ST-PO058",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.8148,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 不支持退货的商品",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "stress",
+    "group": "policy_applicability",
+    "difficulty": "hard",
+    "query": "200元以下的定制项圈能无理由退吗",
+    "latency_ms": 3169.1,
+    "counters": {
+     "search_calls": 1,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1500,
+     "output_tokens": 177
+    },
+    "round0_conf": 0.8148,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9213,
+      0.6504,
+      0.5749,
+      0.117,
+      0.116,
+      0.0921,
+      0.0219,
+      0.0121,
+      0.0084,
+      0.0076
+     ],
+     "graph_answers": []
+    }
+   },
+   {
+    "id": "ST-PO064",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 0.333,
+    "confidence": 0.7573,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "商品扩展目录 / 智能定位项圈 刻字防水定制版(型号 MH-COLLAR100)",
+     "退货退款政策 / 不支持退货的商品",
+     "商品扩展目录 / 智能定位项圈 刻字健康定制版(型号 MH-COLLAR110)"
+    ],
+    "dataset": "stress",
+    "group": "policy_applicability",
+    "difficulty": "hard",
+    "query": "定制项圈里防水的有哪些，能无理由退吗",
+    "latency_ms": 3904.8,
+    "counters": {
+     "search_calls": 3,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1705,
+     "output_tokens": 183
+    },
+    "round0_conf": 0.7573,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9145,
+      0.9802,
+      0.7537,
+      0.9384,
+      0.7497,
+      0.9175,
+      0.7428,
+      0.9113,
+      0.6576,
+      0.7818
+     ],
+     "graph_answers": []
+    }
+   }
+  ],
+  "B": [
+   {
+    "id": "MH11",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 0.5,
+    "confidence": 0.7982,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "退货退款政策 / 不支持退货的商品",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "complex",
+    "group": "multi_hop",
+    "difficulty": "",
+    "query": "定制类商品支持无理由退货吗？",
+    "latency_ms": 2561.0,
+    "counters": {
+     "search_calls": 1,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1651,
+     "output_tokens": 159
+    },
+    "round0_conf": 0.7982,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": null,
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [],
+     "graph_scores": [],
+     "text_scores": [
+      0.9959,
+      0.9947,
+      0.987,
+      0.667,
+      0.4792,
+      0.4288,
+      0.0331,
+      0.017,
+      0.0157,
+      0.0155
+     ],
+     "graph_answers": []
+    }
+   },
+   {
+    "id": "ST-PO058",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 0.75,
+    "confidence": 0.8135,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "图谱/filter_products",
+     "商品扩展目录 / 扩展目录政策例外说明",
+     "退货退款政策 / 不支持退货的商品"
+    ],
+    "dataset": "stress",
+    "group": "policy_applicability",
+    "difficulty": "hard",
+    "query": "200元以下的定制项圈能无理由退吗",
+    "latency_ms": 2828.7,
+    "counters": {
+     "search_calls": 1,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1562,
+     "output_tokens": 167
+    },
+    "round0_conf": 0.8135,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "filter_products",
+     "beyond_sql_slots": [
+      "category:智能定位项圈",
+      "policy:custom"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "b767a7fbd289",
+     "total_count": 2,
+     "truncated": false,
+     "elapsed_ms": 93,
+     "hit_ids": [
+      "graph:b767a7fbd289:0"
+     ],
+     "rerank_scores": [
+      0.9968
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:b767a7fbd289:0"
+     ],
+     "graph_scores": [
+      0.9968
+     ],
+     "text_scores": [
+      0.9213,
+      0.6504,
+      0.5749,
+      0.117,
+      0.116,
+      0.0918,
+      0.0216,
+      0.0123,
+      0.0083
+     ],
+     "graph_answers": [
+      "共2款符合:1. 智能定位项圈 刻字防水定制版(型号MH-COLLAR100,价格:189元)；2. 智能定位项圈 刻字定制版(型号MH-COLLAR90,价格:159元)。以上均为定制类商品,不支持7天无理由退货"
+     ]
+    }
+   },
+   {
+    "id": "ST-PO064",
+    "section_recall": 1.0,
+    "point_coverage": 1.0,
+    "top1_fact_coverage": 1.0,
+    "confidence": 0.8016,
+    "will_refuse": false,
+    "attr_confused": false,
+    "distractors": [],
+    "passed": true,
+    "top_sections": [
+     "图谱/enumerate",
+     "退货退款政策 / 不支持退货的商品",
+     "退货退款政策 / 无理由退货 / 适用范围"
+    ],
+    "dataset": "stress",
+    "group": "policy_applicability",
+    "difficulty": "hard",
+    "query": "定制项圈里防水的有哪些，能无理由退吗",
+    "latency_ms": 4462.7,
+    "counters": {
+     "search_calls": 3,
+     "understand_calls": 1,
+     "selfcheck_calls": 1,
+     "gap_calls": 0,
+     "llm_calls": 2,
+     "input_tokens": 1701,
+     "output_tokens": 180
+    },
+    "round0_conf": 0.8016,
+    "round0_strong": true,
+    "round0_self_check": "",
+    "round0_selfcheck_fault": false,
+    "final_self_check": "",
+    "final_selfcheck_fault": false,
+    "gap_model_errors": 0,
+    "triggered": false,
+    "retries": 0,
+    "rounds": 0,
+    "queries": [],
+    "stop_reason": "",
+    "conf_delta": null,
+    "fallback_source": "",
+    "degraded": false,
+    "error": "",
+    "violations": [],
+    "round_records": [],
+    "graph_rec": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:防水",
+      "category:智能定位项圈",
+      "policy:custom",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "a98fb5720184",
+     "total_count": 2,
+     "truncated": false,
+     "elapsed_ms": 4,
+     "hit_ids": [
+      "graph:a98fb5720184:0"
+     ],
+     "rerank_scores": [
+      0.9966
+     ]
+    },
+    "graph_final": {
+     "n_hits": 10,
+     "graph_ids": [
+      "graph:a98fb5720184:0"
+     ],
+     "graph_scores": [
+      0.9966
+     ],
+     "text_scores": [
+      0.9803,
+      0.9367,
+      0.9184,
+      0.9142,
+      0.9108,
+      0.7812,
+      0.7511,
+      0.7506,
+      0.7395
+     ],
+     "graph_answers": [
+      "共2款符合:1. 智能定位项圈 刻字防水定制版(型号MH-COLLAR100,价格:189元)；2. 智能定位项圈 刻字健康定制版(型号MH-COLLAR110,价格:249元)。以上均为定制类商品,不支持7天无理由退货"
+     ]
+    }
+   }
+  ]
+ }
+}

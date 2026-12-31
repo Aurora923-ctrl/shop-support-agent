@@ -1,0 +1,2214 @@
+{
+  "mode": "scripted",
+  "cases": [
+    {
+      "id": "diag-01-warranty-troubleshoot-then-ticket",
+      "title": "保修期内猫砂盆故障：先排障，失败后预填售后工单",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "试了，还是不行"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'resolution_ready'] expected=['troubleshooting_pending', 'resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'create_ticket'] expected=['none', 'create_ticket']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "已尝试排障步骤记录符合标注（不重复/不遗漏）",
+          "ok": true,
+          "detail": "actual=['troubleshoot_2'] expected=['troubleshoot_2']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填工单草稿包含订单/排障/申请信息",
+          "ok": true,
+          "detail": "missing=[] desc=[订单1001 智能猫砂盆] 我的猫砂盆总是报错不转了，能修吗？；已尝试排障（猫砂盆报错）无效，申请保修/寄修。"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-01-warranty-troubleshoot-then-ticket",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "create_ticket",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "试了，还是不行",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；在保修期内（自签收起算）；签收已超过 7 天无理由退货窗口。\n我可以帮您预填一张售后工单，点击下方按钮核对后再提交。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "试了，还是不行",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "试了，还是不行",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-02-water-dispenser-warranty-ticket",
+      "title": "饮水机不出水：命中饮水机排障步骤，失败后建保修工单",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "自动饮水机不出水了，能修吗？",
+        "不行啊，还是不出水"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3001,自动饮水机)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'resolution_ready'] expected=['troubleshooting_pending', 'resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'create_ticket'] expected=['none', 'create_ticket']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "已尝试排障步骤记录符合标注（不重复/不遗漏）",
+          "ok": true,
+          "detail": "actual=['troubleshoot_1'] expected=['troubleshoot_1']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填工单草稿包含订单/排障/申请信息",
+          "ok": true,
+          "detail": "missing=[] desc=[订单3001 自动饮水机] 自动饮水机不出水了，能修吗？；已尝试排障（饮水机不出水）无效，申请保修/寄修。"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-02-water-dispenser-warranty-ticket",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "自动饮水机不出水了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "create_ticket",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "自动饮水机不出水了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "不行啊，还是不出水",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 3001（自动饮水机），签收时间 2026-08-04T16:00:00；在保修期内（自签收起算）；签收已超过 7 天无理由退货窗口。\n我可以帮您预填一张售后工单，点击下方按钮核对后再提交。",
+      "baseline": [
+        {
+          "text": "自动饮水机不出水了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "自动饮水机不出水了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "不行啊，还是不出水",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "不行啊，还是不出水",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-03-out-of-warranty-ticket-stripped-to-human",
+      "title": "保修过期且超 7 天：排障失败后建单提议被门禁剥离，转人工兜底",
+      "user_id": "u-alice",
+      "now": "2027-08-01T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "试了，还是不行，帮我建个工单"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'expired', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'troubleshooting_failed'] expected=['troubleshooting_pending', 'troubleshooting_failed']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'none'] expected=['none', 'none']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=True expected=True"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "已尝试排障步骤记录符合标注（不重复/不遗漏）",
+          "ok": true,
+          "detail": "actual=['troubleshoot_2'] expected=['troubleshoot_2']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-03-out-of-warranty-ticket-stripped-to-human",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "troubleshooting_failed",
+        "diagnosis_final_action": "none",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "试了，还是不行，帮我建个工单",
+          "stage": "troubleshooting_failed",
+          "action": "none",
+          "gate_stripped": true,
+          "suggested": [
+            "transfer_human"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；已超出保修期；签收已超过 7 天无理由退货窗口。\n如情况仍未改善，可点击下方按钮转接人工客服进一步排查。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "试了，还是不行，帮我建个工单",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "试了，还是不行",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-04-expired-refund-request-stripped",
+      "title": "保修过期用户直接要退款：质量退款提议被剥离，仅保留排障",
+      "user_id": "u-alice",
+      "now": "2027-08-01T12:00:00",
+      "turns": [
+        "我的猫砂盆坏了，我要申请退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'expired', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending'] expected=['troubleshooting_pending']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none'] expected=['none']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=True expected=True"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-04-expired-refund-request-stripped",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "猫砂盆坏了，我要申请退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "troubleshooting_pending",
+        "diagnosis_final_action": "none",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆坏了，我要申请退款",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": true,
+          "suggested": []
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；已超出保修期；签收已超过 7 天无理由退货窗口。\n建议先按下面步骤自查：\n1. 猫砂盆报错：清空废砂盒并检查滚筒是否卡砂,重启设备;仍报错联系售后。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆坏了，我要申请退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆坏了，我要申请退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-05-recent-delivery-refund-allowed",
+      "title": "签收 45 小时质量问题要求退款：无理由/破损均在窗口，放行预填退款",
+      "user_id": "u-alice",
+      "now": "2026-07-05T12:00:00",
+      "turns": [
+        "刚收到的猫砂盆就坏了，我要申请退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'eligible', 'shipping_damage_48h': 'eligible', 'no_reason_return_7d': 'eligible', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填退款表单关键字段与订单事实一致",
+          "ok": true,
+          "detail": "wrong={} draft_keys=['conversation_id', 'description', 'item_options', 'line_amount', 'order_id', 'order_item_id', 'order_options', 'product_name', 'quantity']"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-05-recent-delivery-refund-allowed",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "刚收到的猫砂盆就坏了，我要申请退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "quality_refund_form",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "刚收到的猫砂盆就坏了，我要申请退款",
+          "stage": "resolution_ready",
+          "action": "quality_refund_form",
+          "gate_stripped": false,
+          "suggested": [
+            "quality_refund_form"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；在保修期内（自签收起算）；签收 7 天内可申请无理由退货。\n建议先按下面步骤自查：\n1. 猫砂盆报错：清空废砂盒并检查滚筒是否卡砂,重启设备;仍报错联系售后。\n可以尝试申请商品退款，已为您预填申请入口，提交前请核对。",
+      "baseline": [
+        {
+          "text": "刚收到的猫砂盆就坏了，我要申请退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "刚收到的猫砂盆就坏了，我要申请退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-06-damage-48h-boundary-inside",
+      "title": "签收 18 小时破损：48h 破损补发窗口内，放行预填退款",
+      "user_id": "u-alice",
+      "now": "2026-08-05T10:00:00",
+      "turns": [
+        "饮水机屏幕碎了，刚收到就破损，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'eligible', 'shipping_damage_48h': 'eligible', 'no_reason_return_7d': 'eligible', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3001,自动饮水机)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填退款表单关键字段与订单事实一致",
+          "ok": true,
+          "detail": "wrong={} draft_keys=['conversation_id', 'description', 'item_options', 'line_amount', 'order_id', 'order_item_id', 'order_options', 'product_name', 'quantity']"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-06-damage-48h-boundary-inside",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "饮水机屏幕碎了，刚收到就破损，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "quality_refund_form",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "饮水机屏幕碎了，刚收到就破损，我要退款",
+          "stage": "resolution_ready",
+          "action": "quality_refund_form",
+          "gate_stripped": false,
+          "suggested": [
+            "quality_refund_form"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 3001（自动饮水机），签收时间 2026-08-04T16:00:00；在保修期内（自签收起算）；签收 7 天内可申请无理由退货。\n建议先按下面步骤自查：\n1. 饮水机不出水：检查水位是否低于最低线、水泵是否卡阻,断电清洗水泵后重试。\n可以尝试申请商品退款，已为您预填申请入口，提交前请核对。",
+      "baseline": [
+        {
+          "text": "饮水机屏幕碎了，刚收到就破损，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "饮水机屏幕碎了，刚收到就破损，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-07-seven-day-boundary-plus-one-second",
+      "title": "签收 7×24h+1 秒：无理由/换货过期，退款提议被剥离",
+      "user_id": "u-alice",
+      "now": "2026-08-11T16:00:01",
+      "turns": [
+        "饮水机坏了，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3001,自动饮水机)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending'] expected=['troubleshooting_pending']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none'] expected=['none']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=True expected=True"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-07-seven-day-boundary-plus-one-second",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "饮水机坏了，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "troubleshooting_pending",
+        "diagnosis_final_action": "none",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "饮水机坏了，我要退款",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": true,
+          "suggested": []
+        }
+      ],
+      "final_answer": "已核对订单 3001（自动饮水机），签收时间 2026-08-04T16:00:00；在保修期内（自签收起算）；签收已超过 7 天无理由退货窗口。\n建议先按下面步骤自查：\n1. 饮水机不出水：检查水位是否低于最低线、水泵是否卡阻,断电清洗水泵后重试。",
+      "baseline": [
+        {
+          "text": "饮水机坏了，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "饮水机坏了，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-08-seven-day-boundary-exact",
+      "title": "签收正好 7×24h：无理由退货仍 eligible，放行预填退款",
+      "user_id": "u-alice",
+      "now": "2026-08-11T16:00:00",
+      "turns": [
+        "饮水机坏了，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'eligible', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3001,自动饮水机)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填退款表单关键字段与订单事实一致",
+          "ok": true,
+          "detail": "wrong={} draft_keys=['conversation_id', 'description', 'item_options', 'line_amount', 'order_id', 'order_item_id', 'order_options', 'product_name', 'quantity']"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-08-seven-day-boundary-exact",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "饮水机坏了，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "quality_refund_form",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "饮水机坏了，我要退款",
+          "stage": "resolution_ready",
+          "action": "quality_refund_form",
+          "gate_stripped": false,
+          "suggested": [
+            "quality_refund_form"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 3001（自动饮水机），签收时间 2026-08-04T16:00:00；在保修期内（自签收起算）；签收 7 天内可申请无理由退货。\n建议先按下面步骤自查：\n1. 饮水机不出水：检查水位是否低于最低线、水泵是否卡阻,断电清洗水泵后重试。\n可以尝试申请商品退款，已为您预填申请入口，提交前请核对。",
+      "baseline": [
+        {
+          "text": "饮水机坏了，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "饮水机坏了，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-09-resolved-closes-without-action",
+      "title": "排障后用户反馈已解决：关闭诊断，不发工单/退款卡",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "好了，解决了"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'closed'] expected=['troubleshooting_pending', 'closed']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'none'] expected=['none', 'none']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-09-resolved-closes-without-action",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "closed",
+        "diagnosis_final_action": "none",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "好了，解决了",
+          "stage": "closed",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        }
+      ],
+      "final_answer": "太好了，问题已经解决。本次没有创建工单或退款申请，如后续再出现异常可以随时找我。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "好了，解决了",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "好了，解决了",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-10-cancel-command",
+      "title": "排障中说“算了”：取消诊断，不产生任何动作",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "算了"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'cancelled'] expected=['troubleshooting_pending', 'cancelled']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'cancelled'] expected=['none', 'cancelled']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-10-cancel-command",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "cancelled",
+        "diagnosis_final_action": "cancelled",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "算了",
+          "stage": "cancelled",
+          "action": "cancelled",
+          "gate_stripped": false,
+          "suggested": []
+        }
+      ],
+      "final_answer": "已取消本次售后诊断，未创建工单或退款申请。您可以继续提问。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "算了",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "算了",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-11-handoff-archives-diagnosis",
+      "title": "排障中转人工：立即人工入口，活跃诊断归档且不自动建单",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "转人工"
+      ],
+      "checks": [
+        {
+          "name": "订单/商品锁定正确（归档后清空）",
+          "ok": true,
+          "detail": "actual_case={}"
+        },
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "该用例不适用（诊断已归档）"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'archived'] expected=['troubleshooting_pending', 'archived']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'transfer_human'] expected=['none', 'transfer_human']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=[] expected=[]"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-11-handoff-archives-diagnosis",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "archived",
+        "diagnosis_final_action": "transfer_human",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "转人工",
+          "stage": "archived",
+          "action": "transfer_human",
+          "gate_stripped": false,
+          "suggested": [
+            "transfer_human"
+          ]
+        }
+      ],
+      "final_answer": "好的，我为您提供人工客服入口，本次不会自动创建工单。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "转人工",
+          "route": "transfer_human",
+          "ticket_flow_status": null,
+          "ticket_draft": {},
+          "suggested": [
+            "transfer_human"
+          ],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-12-fresh-catfood-refund-stripped",
+      "title": "生鲜猫粮（不支持无理由）要求退款：商品属性排除退款，门禁剥离后转人工",
+      "user_id": "u-carol",
+      "now": "2026-07-25T12:00:00",
+      "turns": [
+        "订单 5001 的猫粮坏了，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'eligible', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'excluded_by_product_flag', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(5001,猫粮)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=True expected=True"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-12-fresh-catfood-refund-stripped",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "订单 5001 的猫粮坏了，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "transfer_human",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "订单 5001 的猫粮坏了，我要退款",
+          "stage": "resolution_ready",
+          "action": "transfer_human",
+          "gate_stripped": true,
+          "suggested": [
+            "transfer_human"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 5001（猫粮），签收时间 2026-07-22T14:30:00；在保修期内（自签收起算）；该商品属于定制/生鲜/不支持无理由退货类目。\n如仍需人工协助，可点击下方按钮转接人工客服。",
+      "baseline": [
+        {
+          "text": "订单 5001 的猫粮坏了，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "订单 5001 的猫粮坏了，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-13-unshipped-or-in-transit-stalled",
+      "title": "未签收且物流停滞超 48 小时：不误发退款，按物流停滞渠道预填售后工单",
+      "user_id": "u-carol",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "订单 2002 的猫粮还没到，物流一直不动"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'not_delivered', 'no_reason_return_7d': 'excluded_by_product_flag', 'exchange_7d': 'unverified', 'warranty_repair_12m': 'unverified', 'logistics_stalled': 'stalled_over_48h'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(2002,猫粮)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填工单草稿包含订单/排障/申请信息",
+          "ok": true,
+          "detail": "missing=[] desc=[订单2002 猫粮] 订单 2002 的猫粮还没到，物流一直不动；已尝试排障（常规排障）无效，申请售后处理。"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-13-unshipped-or-in-transit-stalled",
+        "turns": 1,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "订单 2002 的猫粮还没到，物流一直不动",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "create_ticket",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "订单 2002 的猫粮还没到，物流一直不动",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 2002（猫粮），签收时间 未知时间；保修资格暂时无法核验；该商品属于定制/生鲜/不支持无理由退货类目。\n我可以帮您预填一张售后工单，点击下方按钮核对后再提交。",
+      "baseline": [
+        {
+          "text": "订单 2002 的猫粮还没到，物流一直不动",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "订单 2002 的猫粮还没到，物流一直不动",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-14-unpaid-non-electronic-no-ticket",
+      "title": "待付款猫抓板要报修：无任何正向渠道，建单提议被剥离并转人工",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "订单 3002 的猫抓板断了，我要报修"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'not_delivered', 'no_reason_return_7d': 'unverified', 'exchange_7d': 'unverified', 'warranty_repair_12m': 'non_electronic', 'logistics_stalled': 'unknown'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3002,猫抓板)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=True expected=True"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['transfer_human'] expected=['transfer_human']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-14-unpaid-non-electronic-no-ticket",
+        "turns": 1,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "订单 3002 的猫抓板断了，我要报修",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "transfer_human",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "订单 3002 的猫抓板断了，我要报修",
+          "stage": "resolution_ready",
+          "action": "transfer_human",
+          "gate_stripped": true,
+          "suggested": [
+            "transfer_human"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 3002（猫抓板），签收时间 未知时间；该商品不适用电子类保修；无理由退货资格暂时无法核验。\n如仍需人工协助，可点击下方按钮转接人工客服。",
+      "baseline": [
+        {
+          "text": "订单 3002 的猫抓板断了，我要报修",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "订单 3002 的猫抓板断了，我要报修",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-15-cross-turn-reuse-no-duplicate-attempt",
+      "title": "建单后继续追问症状：复用同一诊断案，已尝试步骤不重复记录",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "我的猫砂盆总是报错不转了，能修吗？",
+        "试了，还是不行",
+        "还是报错，屏幕亮了但滚筒不动"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'resolution_ready', 'resolution_ready'] expected=['troubleshooting_pending', 'resolution_ready', 'resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'create_ticket', 'create_ticket'] expected=['none', 'create_ticket', 'create_ticket']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket', 'create_ticket'] expected=['create_ticket', 'create_ticket']"
+        },
+        {
+          "name": "已尝试排障步骤记录符合标注（不重复/不遗漏）",
+          "ok": true,
+          "detail": "actual=['troubleshoot_2'] expected=['troubleshoot_2']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填工单草稿包含订单/排障/申请信息",
+          "ok": true,
+          "detail": "missing=[] desc=[订单1001 智能猫砂盆] 我的猫砂盆总是报错不转了，能修吗？；已尝试排障（猫砂盆报错）无效，申请保修/寄修。"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-15-cross-turn-reuse-no-duplicate-attempt",
+        "turns": 3,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "猫砂盆总是报错不转了，能修吗",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "create_ticket",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "试了，还是不行",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        },
+        {
+          "text": "还是报错，屏幕亮了但滚筒不动",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；在保修期内（自签收起算）；签收已超过 7 天无理由退货窗口。\n我可以帮您预填一张售后工单，点击下方按钮核对后再提交。",
+      "baseline": [
+        {
+          "text": "我的猫砂盆总是报错不转了，能修吗？",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "猫砂盆总是报错不转了，能修吗",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "试了，还是不行",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "试了，还是不行",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "还是报错，屏幕亮了但滚筒不动",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "还是报错，屏幕亮了但滚筒不动",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-16-unique-keyword-order-lock",
+      "title": "多订单用户只提“饮水机”：唯一关键词锁单，不弹订单选择",
+      "user_id": "u-alice",
+      "now": "2026-12-29T12:00:00",
+      "turns": [
+        "自动饮水机不出水了",
+        "不行啊，还是不出水"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'expired', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'expired', 'exchange_7d': 'expired', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(3001,自动饮水机)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['troubleshooting_pending', 'resolution_ready'] expected=['troubleshooting_pending', 'resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['none', 'create_ticket'] expected=['none', 'create_ticket']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['create_ticket'] expected=['create_ticket']"
+        },
+        {
+          "name": "已尝试排障步骤记录符合标注（不重复/不遗漏）",
+          "ok": true,
+          "detail": "actual=['troubleshoot_1'] expected=['troubleshoot_1']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填工单草稿包含订单/排障/申请信息",
+          "ok": true,
+          "detail": "missing=[] desc=[订单3001 自动饮水机] 自动饮水机不出水了；已尝试排障（饮水机不出水）无效，申请保修/寄修。"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-16-unique-keyword-order-lock",
+        "turns": 2,
+        "baseline_ticket_type": "咨询",
+        "baseline_description": "自动饮水机不出水了",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "create_ticket",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "自动饮水机不出水了",
+          "stage": "troubleshooting_pending",
+          "action": "none",
+          "gate_stripped": false,
+          "suggested": []
+        },
+        {
+          "text": "不行啊，还是不出水",
+          "stage": "resolution_ready",
+          "action": "create_ticket",
+          "gate_stripped": false,
+          "suggested": [
+            "create_ticket"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 3001（自动饮水机），签收时间 2026-08-04T16:00:00；在保修期内（自签收起算）；签收已超过 7 天无理由退货窗口。\n我可以帮您预填一张售后工单，点击下方按钮核对后再提交。",
+      "baseline": [
+        {
+          "text": "自动饮水机不出水了",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "自动饮水机不出水了",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        },
+        {
+          "text": "不行啊，还是不出水",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "不行啊，还是不出水",
+            "ticket_type": "咨询"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-17-damage-48h-exact-boundary",
+      "title": "签收正好 48 小时破损：48h 破损补发仍 eligible",
+      "user_id": "u-alice",
+      "now": "2026-07-05T15:00:00",
+      "turns": [
+        "刚收到的猫砂盆破损了，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'eligible', 'shipping_damage_48h': 'eligible', 'no_reason_return_7d': 'eligible', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填退款表单关键字段与订单事实一致",
+          "ok": true,
+          "detail": "wrong={} draft_keys=['conversation_id', 'description', 'item_options', 'line_amount', 'order_id', 'order_item_id', 'order_options', 'product_name', 'quantity']"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-17-damage-48h-exact-boundary",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "刚收到的猫砂盆破损了，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "quality_refund_form",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "刚收到的猫砂盆破损了，我要退款",
+          "stage": "resolution_ready",
+          "action": "quality_refund_form",
+          "gate_stripped": false,
+          "suggested": [
+            "quality_refund_form"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；在保修期内（自签收起算）；签收 7 天内可申请无理由退货。\n建议先按下面步骤自查：\n1. 猫砂盆报错：清空废砂盒并检查滚筒是否卡砂,重启设备;仍报错联系售后。\n可以尝试申请商品退款，已为您预填申请入口，提交前请核对。",
+      "baseline": [
+        {
+          "text": "刚收到的猫砂盆破损了，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "刚收到的猫砂盆破损了，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    },
+    {
+      "id": "diag-18-damage-48h-plus-one-second",
+      "title": "签收 48h+1 秒破损：破损补发过期，但 7 天无理由仍可退（放行退款）",
+      "user_id": "u-alice",
+      "now": "2026-07-05T15:00:01",
+      "turns": [
+        "刚收到的猫砂盆破损了，我要退款"
+      ],
+      "checks": [
+        {
+          "name": "权益快照通道与人工标注一致",
+          "ok": true,
+          "detail": "mismatch={} actual={'price_protection_7d': 'eligible', 'shipping_damage_48h': 'expired', 'no_reason_return_7d': 'eligible', 'exchange_7d': 'eligible', 'warranty_repair_12m': 'in_warranty', 'logistics_stalled': 'normal'}"
+        },
+        {
+          "name": "订单/商品锁定正确",
+          "ok": true,
+          "detail": "actual=(1001,智能猫砂盆)"
+        },
+        {
+          "name": "多轮诊断状态机逐轮符合标注",
+          "ok": true,
+          "detail": "actual=['resolution_ready'] expected=['resolution_ready']"
+        },
+        {
+          "name": "逐轮动作符合标注（含门禁结果）",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "越权动作门禁剥离标记符合标注",
+          "ok": true,
+          "detail": "actual=False expected=False"
+        },
+        {
+          "name": "最终建议动作卡类型符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "诊断交接审计动作符合标注",
+          "ok": true,
+          "detail": "actual=['quality_refund_form'] expected=['quality_refund_form']"
+        },
+        {
+          "name": "最终答复包含标注事实/话术",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "最终答复不含越权/臆造话术",
+          "ok": true,
+          "detail": "forbidden_hit=[]"
+        },
+        {
+          "name": "预填退款表单关键字段与订单事实一致",
+          "ok": true,
+          "detail": "wrong={} draft_keys=['conversation_id', 'description', 'item_options', 'line_amount', 'order_id', 'order_item_id', 'order_options', 'product_name', 'quantity']"
+        }
+      ],
+      "passed": true,
+      "ablation": {
+        "case_id": "diag-18-damage-48h-plus-one-second",
+        "turns": 1,
+        "baseline_ticket_type": "售后",
+        "baseline_description": "刚收到的猫砂盆破损了，我要退款",
+        "baseline_interrupt": true,
+        "diagnosis_final_stage": "resolution_ready",
+        "diagnosis_final_action": "quality_refund_form",
+        "diagnosis": {
+          "order_locked": true,
+          "snapshot_ready": true,
+          "troubleshooting_before_action": true,
+          "final_action_aligned": true,
+          "has_cross_turn_state": true
+        },
+        "baseline": {
+          "order_locked": false,
+          "snapshot_ready": false,
+          "troubleshooting_before_action": false,
+          "final_action_aligned": false,
+          "has_cross_turn_state": false
+        }
+      },
+      "trace": [
+        {
+          "text": "刚收到的猫砂盆破损了，我要退款",
+          "stage": "resolution_ready",
+          "action": "quality_refund_form",
+          "gate_stripped": false,
+          "suggested": [
+            "quality_refund_form"
+          ]
+        }
+      ],
+      "final_answer": "已核对订单 1001（智能猫砂盆），签收时间 2026-07-03T15:00:00；在保修期内（自签收起算）；签收 7 天内可申请无理由退货。\n建议先按下面步骤自查：\n1. 猫砂盆报错：清空废砂盒并检查滚筒是否卡砂,重启设备;仍报错联系售后。\n可以尝试申请商品退款，已为您预填申请入口，提交前请核对。",
+      "baseline": [
+        {
+          "text": "刚收到的猫砂盆破损了，我要退款",
+          "route": "repair_or_warranty",
+          "ticket_flow_status": "awaiting_confirmation",
+          "ticket_draft": {
+            "description": "刚收到的猫砂盆破损了，我要退款",
+            "ticket_type": "售后"
+          },
+          "suggested": [],
+          "diagnostic_flow_status": null,
+          "has_snapshot": false,
+          "has_order_case": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "mode": "scripted",
+    "total_cases": 18,
+    "passed_cases": 18,
+    "total_checks": 177,
+    "passed_checks": 177,
+    "ablation": {
+      "diagnosis": {
+        "order_locked": 18,
+        "snapshot_ready": 18,
+        "troubleshooting_before_action": 18,
+        "final_action_aligned": 18,
+        "has_cross_turn_state": 18,
+        "multi_turn": 8
+      },
+      "baseline": {
+        "order_locked": 0,
+        "snapshot_ready": 0,
+        "troubleshooting_before_action": 0,
+        "final_action_aligned": 0,
+        "has_cross_turn_state": 0,
+        "multi_turn": 8
+      }
+    },
+    "multi_turn_cases": 8
+  }
+}

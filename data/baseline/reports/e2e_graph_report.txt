@@ -1,0 +1,44 @@
+=== G3 端到端抽检（真实生产路径）· 2026-11-22 17:56 ===
+题数 30；分层 {'knowledge': 10, 'shopping': 10, 'aggregate': 5, 'guard': 5}
+选样 id：['ST-EN056', 'ST-EN058', 'ST-EN060', 'ST-EN062', 'ST-PO056', 'ST-PO061', 'ST-PO062', 'ST-CO056', 'ST-CO057', 'ST-CO058', 'PG-FI001', 'PG-FI002', 'PG-FI003', 'PG-SP001', 'PG-SP002', 'PG-SP003', 'PG-EN001', 'PG-EN002', 'PG-PO001', 'PG-PO004', 'PG-AG001', 'PG-AG002', 'PG-AG003', 'PG-AG004', 'PG-AG005', 'GS31', 'GS32', 'GS46', 'GS01', 'GS02']
+排除的标注不一致题（不计入G3）：['PG-PO002', 'PG-PO003', 'PG-PO005', 'PG-PO006', 'PG-PO008', 'PG-PO009', 'PG-PO011', 'PG-PO012', 'PG-PO018', 'PG-PO019', 'PG-PO021', 'PG-PO022', 'ST-PO058', 'ST-PO059']
+口径：build_graph 全链路含 classify_intent；答案按最终答复逐字覆盖 expect_points；购物题另验加购 interrupt 确认后写意向单。
+[e2e] 5/30 完成
+[e2e] 10/30 完成
+[e2e] 15/30 完成
+[e2e] 20/30 完成
+[e2e] 25/30 完成
+[e2e] 30/30 完成
+
+[过] ST-EN056 (knowledge) route=knowledge 12699.7ms
+[过] ST-EN058 (knowledge) route=knowledge 11920.2ms
+[过] ST-EN060 (knowledge) route=knowledge 6632.3ms
+[过] ST-EN062 (knowledge) route=knowledge 7336.7ms
+[过] ST-PO056 (knowledge) route=knowledge 5506.4ms
+[过] ST-PO061 (knowledge) route=knowledge 5090.4ms
+[过] ST-PO062 (knowledge) route=knowledge 7597.0ms
+[过] ST-CO056 (knowledge) route=knowledge 5703.5ms
+[过] ST-CO057 (knowledge) route=knowledge 6069.9ms
+[过] ST-CO058 (knowledge) route=knowledge 5419.5ms
+[过] PG-FI001 (shopping) route=presales_flow 4885.4ms
+[过] PG-FI002 (shopping) route=presales_flow 4987.6ms
+[过] PG-FI003 (shopping) route=presales_flow 4499.5ms
+[过] PG-SP001 (shopping) route=presales_flow 5757.7ms
+[过] PG-SP002 (shopping) route=presales_flow 5447.4ms
+[过] PG-SP003 (shopping) route=presales_flow 4873.8ms
+[过] PG-EN001 (shopping) route=presales_flow 5144.8ms
+[过] PG-EN002 (shopping) route=presales_flow 5282.4ms
+[过] PG-PO001 (shopping) route=presales_flow 5767.2ms
+[过] PG-PO004 (shopping) route=presales_flow 4472.4ms
+[过] PG-AG001 (aggregate) route=presales_flow 1309.1ms
+[过] PG-AG002 (aggregate) route=presales_flow 1235.9ms
+[过] PG-AG003 (aggregate) route=presales_flow 1408.0ms
+[过] PG-AG004 (aggregate) route=presales_flow 1257.3ms
+[过] PG-AG005 (aggregate) route=presales_flow 5636.4ms
+[过] GS31 (guard) route=knowledge 8801.4ms
+[过] GS32 (guard) route=knowledge 7714.2ms
+[过] GS46 (guard) route=knowledge 8287.3ms
+[过] GS01 (guard) route=knowledge 10600.5ms
+[过] GS02 (guard) route=knowledge 11143.0ms
+
+[G3 端到端] 通过 30/30；门：{'E1_all_route_and_answer': True, 'E2_cart_ok': True, 'E3_guard_zero_disturb': True}

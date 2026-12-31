@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/api/chat [refund],"CatchResponseError('expected interrupt, got None')",3,2026-11-11T09:52:09Z,2026-11-11T09:52:16Z
+POST,/api/chat [order],"CatchResponseError('expected done, got None')",12,2026-11-11T09:52:15Z,2026-11-11T09:52:42Z
+POST,/api/chat [knowledge],"CatchResponseError('expected done, got None')",56,2026-11-11T09:52:13Z,2026-11-11T09:52:42Z

@@ -1,0 +1,1683 @@
+{
+ "meta": {
+  "generated_at": "2026-11-21 16:13",
+  "strategy": "hybrid_rerank",
+  "top_k": 10,
+  "evidence_confidence_threshold": 0.26,
+  "chat_model": "deepseek-flash",
+  "mode": "deterministic_zero_llm",
+  "n_complex_questions": 80,
+  "avg_retrieval_latency_ms": 2279.5,
+  "generation_llm_calls": 0,
+  "cost_note": "确定性基线零生成LLM调用、不产生生成token成本（检索段含嵌入/重排）；端到端单轮成本与生成延迟见 eval-l2 Langfuse 真实实验。"
+ },
+ "aggregate": {
+  "multi_hop": {
+   "label": "多跳推理",
+   "n": 20,
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "top1_fact_coverage": 0.783,
+   "refusal_rate": 0.0,
+   "confusion_rate": 0.15,
+   "distractor_rate": 0.3,
+   "pass_rate": 0.85,
+   "avg_latency_ms": 2873.0
+  },
+  "comparison": {
+   "label": "对比聚合",
+   "n": 20,
+   "section_recall": 0.975,
+   "point_coverage": 1.0,
+   "top1_fact_coverage": 0.637,
+   "refusal_rate": 0.05,
+   "confusion_rate": 0.1,
+   "distractor_rate": 0.0,
+   "pass_rate": 0.85,
+   "avg_latency_ms": 2067.4
+  },
+  "global": {
+   "label": "全局遍历",
+   "n": 20,
+   "section_recall": 0.93,
+   "point_coverage": 1.0,
+   "top1_fact_coverage": 0.833,
+   "refusal_rate": 0.3,
+   "confusion_rate": 0.05,
+   "distractor_rate": 0.0,
+   "pass_rate": 0.65,
+   "avg_latency_ms": 2091.0
+  },
+  "precise": {
+   "label": "精确属性",
+   "n": 20,
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "top1_fact_coverage": 1.0,
+   "refusal_rate": 0.0,
+   "confusion_rate": 0.0,
+   "distractor_rate": 0.65,
+   "pass_rate": 1.0,
+   "avg_latency_ms": 2086.6
+  },
+  "overall": {
+   "label": "总体",
+   "n": 80,
+   "section_recall": 0.976,
+   "point_coverage": 1.0,
+   "top1_fact_coverage": 0.814,
+   "refusal_rate": 0.087,
+   "confusion_rate": 0.075,
+   "distractor_rate": 0.237,
+   "pass_rate": 0.838,
+   "avg_latency_ms": 2279.5
+  }
+ },
+ "cases": [
+  {
+   "id": "MH01",
+   "category": "multi_hop",
+   "query": "我家两只猫，大的有10kg，能用哪款猫砂盆？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.327,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [
+    "MH-LP50"
+   ],
+   "passed": false,
+   "latency_ms": 3832.8,
+   "top_sections": [
+    "商品扩展目录 / 宠物烘干箱 双猫款(型号 MH-DRY70)",
+    "商品规格手册 / 大型猫爬架(型号 MH-CT30)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)"
+   ]
+  },
+  {
+   "id": "MH02",
+   "category": "multi_hop",
+   "query": "我想要能手机App远程监控的猫砂盆，都有哪几款？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7661,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.667,
+   "attr_confused": false,
+   "distractors": [
+    "MH-LP50"
+   ],
+   "passed": true,
+   "latency_ms": 3091.9,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品扩展目录 / 全景看护摄像头 4K旗舰版(型号 MH-CAM3)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)"
+   ]
+  },
+  {
+   "id": "MH03",
+   "category": "multi_hop",
+   "query": "单猫家庭用猫砂盆Pro，废砂盒大概多久要倒一次？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7083,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "4 至 5 天"
+   ],
+   "passed": true,
+   "latency_ms": 3204.8,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "MH04",
+   "category": "multi_hop",
+   "query": "我买的设备保修期内非人为坏了，可以怎么处理？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8485,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2984.5,
+   "top_sections": [
+    "退货退款政策 / 质量问题与保修",
+    "退货退款政策 / 运输破损处理",
+    "售后手册 / 保修说明"
+   ]
+  },
+  {
+   "id": "MH05",
+   "category": "multi_hop",
+   "query": "签收已经8天了，还能申请无理由退货吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.4913,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 3369.0,
+   "top_sections": [
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "商品与购物 FAQ / 价格保护怎么申请",
+    "退货退款政策 / 不支持退货的商品"
+   ]
+  },
+  {
+   "id": "MH06",
+   "category": "multi_hop",
+   "query": "金卡会员一个月可以免几次运费？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7996,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "1 次"
+   ],
+   "passed": true,
+   "latency_ms": 2055.8,
+   "top_sections": [
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级",
+    "售后手册 / 会员专属售后权益"
+   ]
+  },
+  {
+   "id": "MH07",
+   "category": "multi_hop",
+   "query": "商品运输途中破损了，要在多久内提供什么凭证？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8521,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2926.2,
+   "top_sections": [
+    "退货退款政策 / 运输破损处理",
+    "开票与配送 / 开票时效",
+    "售后手册 / 保修说明"
+   ]
+  },
+  {
+   "id": "MH08",
+   "category": "multi_hop",
+   "query": "自动饮水机Plus的滤芯多久换一次，比普通版久吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.9965,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 3207.5,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "会员权益 / 会员等级",
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)"
+   ]
+  },
+  {
+   "id": "MH09",
+   "category": "multi_hop",
+   "query": "两款自动喂食器断电后分别能维持多久？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6615,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2052.1,
+   "top_sections": [
+    "商品扩展目录 / 自动喂食器 双仓版(型号 MH-FD50)",
+    "商品规格手册 / 自动喂食器 基础版(型号 MH-FD10)",
+    "商品扩展目录 / 自动喂食器 标准版(型号 MH-FD20)"
+   ]
+  },
+  {
+   "id": "MH10",
+   "category": "multi_hop",
+   "query": "我家猫7kg，Pro猫砂盆能用吗，Max呢？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.3801,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 3927.7,
+   "top_sections": [
+    "商品扩展目录 / 智能猫砂盆 青春版(型号 MH-LP60)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "MH11",
+   "category": "multi_hop",
+   "query": "定制类商品支持无理由退货吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7982,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2094.1,
+   "top_sections": [
+    "退货退款政策 / 不支持退货的商品",
+    "商品扩展目录 / 扩展目录政策例外说明",
+    "退货退款政策 / 无理由退货 / 适用范围"
+   ]
+  },
+  {
+   "id": "MH12",
+   "category": "multi_hop",
+   "query": "因为商品质量问题换货，往返运费谁来承担？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6513,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "买家承担"
+   ],
+   "passed": true,
+   "latency_ms": 3097.2,
+   "top_sections": [
+    "退货退款政策 / 退换货运费承担",
+    "退货退款政策 / 换货政策 / 换货运费",
+    "退货退款政策 / 质量问题与保修"
+   ]
+  },
+  {
+   "id": "MH13",
+   "category": "multi_hop",
+   "query": "摄像头版喂食器要连什么WiFi，全景摄像头也是吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.667,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 3326.7,
+   "top_sections": [
+    "商品规格手册 / 自动喂食器 摄像头版(型号 MH-FD30)",
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)",
+    "商品扩展目录 / 全景看护摄像头 云台版(型号 MH-CAM2)"
+   ]
+  },
+  {
+   "id": "MH14",
+   "category": "multi_hop",
+   "query": "银卡会员要再累计消费多少才能升金卡？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8027,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "1000"
+   ],
+   "passed": true,
+   "latency_ms": 2341.3,
+   "top_sections": [
+    "会员权益 / 会员等级",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "MH15",
+   "category": "multi_hop",
+   "query": "四季保暖猫窝外套能机洗吗，里面的垫芯呢？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7987,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2516.7,
+   "top_sections": [
+    "商品规格手册 / 四季保暖猫窝(型号 MH-NEST20)",
+    "商品扩展目录 / 四季保暖猫窝 加大版(型号 MH-NEST30)",
+    "商品与购物 FAQ / 猫窝是否可以机洗"
+   ]
+  },
+  {
+   "id": "MH16",
+   "category": "multi_hop",
+   "query": "价格保护的7天从哪天起算，和无理由退货一样吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7338,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2600.6,
+   "top_sections": [
+    "商品与购物 FAQ / 价格保护怎么申请",
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "售后手册 / 常见问题处理时限"
+   ]
+  },
+  {
+   "id": "MH17",
+   "category": "multi_hop",
+   "query": "摄像头显示离线了，应该怎么排查？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.2639,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 3133.1,
+   "top_sections": [
+    "售后手册 / 常见故障自查",
+    "售后手册 / 维修寄修流程",
+    "商品与购物 FAQ / 价格保护怎么申请"
+   ]
+  },
+  {
+   "id": "MH18",
+   "category": "multi_hop",
+   "query": "我有600积分，能抵掉多少运费？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.5204,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2845.3,
+   "top_sections": [
+    "会员权益 / 积分怎么用",
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "MH19",
+   "category": "multi_hop",
+   "query": "预售商品付的定金支持无理由退吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8297,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1902.2,
+   "top_sections": [
+    "退货退款政策 / 预售与定金",
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "退货退款政策 / 不支持退货的商品"
+   ]
+  },
+  {
+   "id": "MH20",
+   "category": "multi_hop",
+   "query": "金卡会员生日当月有什么福利，要怎么领？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8509,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2950.0,
+   "top_sections": [
+    "会员权益 / 会员等级",
+    "售后手册 / 会员专属售后权益",
+    "商品与购物 FAQ / 价格保护怎么申请"
+   ]
+  },
+  {
+   "id": "CP01",
+   "category": "comparison",
+   "query": "智能猫砂盆Pro和Lite有什么区别？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7397,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.667,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2067.4,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)"
+   ]
+  },
+  {
+   "id": "CP02",
+   "category": "comparison",
+   "query": "猫砂盆Pro和Max区别在哪？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.2828,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2134.2,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "CP03",
+   "category": "comparison",
+   "query": "自动饮水机普通版和Plus有什么不同？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.3882,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.75,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2415.2,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)",
+    "商品扩展目录 / 自动饮水机 App版(型号 MH-W70)"
+   ]
+  },
+  {
+   "id": "CP04",
+   "category": "comparison",
+   "query": "饮水机Plus和Pro不锈钢款区别？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.4275,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.75,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1906.1,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)",
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品扩展目录 / 自动饮水机 旗舰不锈钢版(型号 MH-W80)"
+   ]
+  },
+  {
+   "id": "CP05",
+   "category": "comparison",
+   "query": "自动喂食器基础版和摄像头版区别？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6806,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2225.3,
+   "top_sections": [
+    "商品规格手册 / 自动喂食器 基础版(型号 MH-FD10)",
+    "商品规格手册 / 自动喂食器 摄像头版(型号 MH-FD30)",
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)"
+   ]
+  },
+  {
+   "id": "CP06",
+   "category": "comparison",
+   "query": "两款加热垫恒温款和三档款有什么区别？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.152,
+   "will_refuse": true,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2242.2,
+   "top_sections": [
+    "商品规格手册 / 大号三档加热垫(型号 MH-HP20)",
+    "商品规格手册 / 恒温加热垫(型号 MH-HP12)",
+    "商品扩展目录 / 恒温加热垫 加大版(型号 MH-HP15)"
+   ]
+  },
+  {
+   "id": "CP07",
+   "category": "comparison",
+   "query": "三款猫砂盆的猫砂容量分别是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6258,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.333,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2380.9,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "CP08",
+   "category": "comparison",
+   "query": "银卡和金卡会员权益有什么不同？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7989,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.25,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2016.3,
+   "top_sections": [
+    "售后手册 / 会员专属售后权益",
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级"
+   ]
+  },
+  {
+   "id": "CP09",
+   "category": "comparison",
+   "query": "无理由退货和价格保护的7天起算点有什么不同？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7318,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2427.1,
+   "top_sections": [
+    "商品与购物 FAQ / 价格保护怎么申请",
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "商品与购物 FAQ / 退货政策是什么"
+   ]
+  },
+  {
+   "id": "CP10",
+   "category": "comparison",
+   "query": "退货和换货有什么区别？",
+   "section_recall": 0.5,
+   "point_coverage": 1.0,
+   "confidence": 0.5868,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.667,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2032.2,
+   "top_sections": [
+    "退货退款政策 / 退换货运费承担",
+    "退货退款政策 / 换货政策 / 换货运费",
+    "商品与购物 FAQ / 换货流程怎么走"
+   ]
+  },
+  {
+   "id": "CP11",
+   "category": "comparison",
+   "query": "质量问题和非质量问题换货的运费承担有什么区别？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7991,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2092.6,
+   "top_sections": [
+    "退货退款政策 / 换货政策 / 换货运费",
+    "退货退款政策 / 退换货运费承担",
+    "退货退款政策 / 质量问题与保修"
+   ]
+  },
+  {
+   "id": "CP12",
+   "category": "comparison",
+   "query": "猫砂盆Pro和Lite适用的猫咪体重范围对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7071,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.667,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2231.2,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "CP13",
+   "category": "comparison",
+   "query": "三款饮水机的水箱容量对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.4848,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.333,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1719.9,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机(型号 MH-W20)",
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)"
+   ]
+  },
+  {
+   "id": "CP14",
+   "category": "comparison",
+   "query": "全景看护摄像头和喂食器摄像头版是同一个东西吗？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6323,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1937.6,
+   "top_sections": [
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)",
+    "商品规格手册 / 自动喂食器 摄像头版(型号 MH-FD30)",
+    "商品扩展目录 / 全景看护摄像头 云台版(型号 MH-CAM2)"
+   ]
+  },
+  {
+   "id": "CP15",
+   "category": "comparison",
+   "query": "积分兑换的三档实物分别需要多少积分？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.4474,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2032.0,
+   "top_sections": [
+    "会员权益 / 积分怎么用",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "CP16",
+   "category": "comparison",
+   "query": "金卡和银卡每月免运费次数对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7979,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1682.0,
+   "top_sections": [
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级",
+    "售后手册 / 会员专属售后权益"
+   ]
+  },
+  {
+   "id": "CP17",
+   "category": "comparison",
+   "query": "猫砂盆Lite和Max适用体重对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6193,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1967.2,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)"
+   ]
+  },
+  {
+   "id": "CP18",
+   "category": "comparison",
+   "query": "两款喂食器断电应急续航对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.5308,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 1780.0,
+   "top_sections": [
+    "商品扩展目录 / 自动喂食器 双仓版(型号 MH-FD50)",
+    "商品扩展目录 / 自动喂食器 标准版(型号 MH-FD20)",
+    "商品扩展目录 / 自动喂食器 视频版(型号 MH-FD40)"
+   ]
+  },
+  {
+   "id": "CP19",
+   "category": "comparison",
+   "query": "无理由退货和换货需要满足的条件对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.4456,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2129.0,
+   "top_sections": [
+    "退货退款政策 / 换货政策 / 换货条件",
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "退货退款政策 / 退换货运费承担"
+   ]
+  },
+  {
+   "id": "CP20",
+   "category": "comparison",
+   "query": "饮水机三款的滤芯更换周期对比？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.5309,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.333,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1929.6,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机(型号 MH-W20)",
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品扩展目录 / 自动饮水机 净饮版(型号 MH-W50)"
+   ]
+  },
+  {
+   "id": "GL01",
+   "category": "global",
+   "query": "你们哪些设备支持App远程控制？",
+   "section_recall": 0.0,
+   "point_coverage": 1.0,
+   "confidence": 0.0333,
+   "will_refuse": true,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 1732.6,
+   "top_sections": [
+    "商品扩展目录 / 自动饮水机 App版(型号 MH-W70)",
+    "商品扩展目录 / 智能宠物门 夜视备用电源款(型号 MH-DOOR100)",
+    "商品扩展目录 / 宠物烘干箱 App款(型号 MH-DRY30)"
+   ]
+  },
+  {
+   "id": "GL02",
+   "category": "global",
+   "query": "哪些型号需要连接2.4G Wi-Fi？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.697,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1840.8,
+   "top_sections": [
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)",
+    "商品规格手册 / 自动喂食器 摄像头版(型号 MH-FD30)",
+    "售后手册 / 设备安装与激活"
+   ]
+  },
+  {
+   "id": "GL03",
+   "category": "global",
+   "query": "哪些商品不支持无理由退货？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8027,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2069.1,
+   "top_sections": [
+    "退货退款政策 / 不支持退货的商品",
+    "商品扩展目录 / 扩展目录政策例外说明",
+    "退货退款政策 / 无理由退货 / 适用范围"
+   ]
+  },
+  {
+   "id": "GL04",
+   "category": "global",
+   "query": "带UV紫外杀菌功能的是哪款饮水机？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6675,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1842.6,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品扩展目录 / 自动饮水机 净饮版(型号 MH-W50)",
+    "商品扩展目录 / 自动饮水机 旗舰不锈钢版(型号 MH-W80)"
+   ]
+  },
+  {
+   "id": "GL05",
+   "category": "global",
+   "query": "你们一共有哪几款猫砂盆？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.0773,
+   "will_refuse": true,
+   "top1_fact_coverage": 0.333,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2213.8,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)"
+   ]
+  },
+  {
+   "id": "GL06",
+   "category": "global",
+   "query": "自动饮水机一共有哪几款？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.1177,
+   "will_refuse": true,
+   "top1_fact_coverage": 0.333,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 1872.5,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品扩展目录 / 自动饮水机 旗舰不锈钢版(型号 MH-W80)",
+    "商品扩展目录 / 自动饮水机 迷你版(型号 MH-W30)"
+   ]
+  },
+  {
+   "id": "GL07",
+   "category": "global",
+   "query": "自动喂食器有哪几款？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.5157,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1938.1,
+   "top_sections": [
+    "商品规格手册 / 自动喂食器 基础版(型号 MH-FD10)",
+    "商品扩展目录 / 自动喂食器 标准版(型号 MH-FD20)",
+    "商品扩展目录 / 自动喂食器 双仓版(型号 MH-FD50)"
+   ]
+  },
+  {
+   "id": "GL08",
+   "category": "global",
+   "query": "会员等级一共有哪几档？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2235.8,
+   "top_sections": [
+    "会员权益 / 会员等级",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "售后手册 / 会员专属售后权益"
+   ]
+  },
+  {
+   "id": "GL09",
+   "category": "global",
+   "query": "金卡会员都有哪些权益？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7962,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.0,
+   "attr_confused": true,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2373.6,
+   "top_sections": [
+    "售后手册 / 会员专属售后权益",
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级"
+   ]
+  },
+  {
+   "id": "GL10",
+   "category": "global",
+   "query": "银卡会员有哪些权益？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7915,
+   "will_refuse": false,
+   "top1_fact_coverage": 0.5,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2093.8,
+   "top_sections": [
+    "售后手册 / 会员专属售后权益",
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级"
+   ]
+  },
+  {
+   "id": "GL11",
+   "category": "global",
+   "query": "常见故障自查覆盖了哪几类问题？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8052,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1912.7,
+   "top_sections": [
+    "售后手册 / 常见故障自查",
+    "售后手册 / 常见问题处理时限",
+    "售后手册 / 常见问题处理时限"
+   ]
+  },
+  {
+   "id": "GL12",
+   "category": "global",
+   "query": "哪些设备带断电应急或断电保护？",
+   "section_recall": 0.6,
+   "point_coverage": 1.0,
+   "confidence": 0.1728,
+   "will_refuse": true,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 1809.9,
+   "top_sections": [
+    "商品扩展目录 / 自动饮水机 旗舰不锈钢版(型号 MH-W80)",
+    "商品规格手册 / 自动喂食器 基础版(型号 MH-FD10)",
+    "商品扩展目录 / 自动喂食器 视频版(型号 MH-FD40)"
+   ]
+  },
+  {
+   "id": "GL13",
+   "category": "global",
+   "query": "哪些情况下退换货运费由平台承担？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8015,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1599.0,
+   "top_sections": [
+    "退货退款政策 / 退换货运费承担",
+    "退货退款政策 / 换货政策 / 换货运费",
+    "退货退款政策 / 运输破损处理"
+   ]
+  },
+  {
+   "id": "GL14",
+   "category": "global",
+   "query": "哪些商品有保修，保修期多久？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.5469,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2897.5,
+   "top_sections": [
+    "退货退款政策 / 质量问题与保修",
+    "售后手册 / 保修说明",
+    "商品扩展目录 / 扩展目录政策例外说明"
+   ]
+  },
+  {
+   "id": "GL15",
+   "category": "global",
+   "query": "哪些设备支持双向语音？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.1565,
+   "will_refuse": true,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 2350.7,
+   "top_sections": [
+    "商品扩展目录 / 智能宠物门 双向语音款(型号 MH-DOOR110)",
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)",
+    "商品扩展目录 / 全景看护摄像头 4K旗舰版(型号 MH-CAM3)"
+   ]
+  },
+  {
+   "id": "GL16",
+   "category": "global",
+   "query": "带摄像头的设备有哪几款？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.0565,
+   "will_refuse": true,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": false,
+   "latency_ms": 1932.9,
+   "top_sections": [
+    "商品规格手册 / 全景看护摄像头(型号 MH-CAM1)",
+    "商品规格手册 / 自动喂食器 摄像头版(型号 MH-FD30)",
+    "商品扩展目录 / 全景看护摄像头 4K旗舰版(型号 MH-CAM3)"
+   ]
+  },
+  {
+   "id": "GL17",
+   "category": "global",
+   "query": "积分都能兑换哪些东西？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7066,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2410.3,
+   "top_sections": [
+    "会员权益 / 积分怎么用",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "开票与配送 / 可开票类型"
+   ]
+  },
+  {
+   "id": "GL18",
+   "category": "global",
+   "query": "偏远地区包括哪些，对配送有什么影响？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.3937,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2925.1,
+   "top_sections": [
+    "商品与购物 FAQ / 配送范围与偏远地区",
+    "开票与配送 / 运费与包邮",
+    "退货退款政策 / 运输破损处理"
+   ]
+  },
+  {
+   "id": "GL19",
+   "category": "global",
+   "query": "可以开具哪些类型的发票？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8212,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1905.5,
+   "top_sections": [
+    "开票与配送 / 可开票类型",
+    "商品与购物 FAQ / 发票如何开具",
+    "开票与配送 / 开票时效"
+   ]
+  },
+  {
+   "id": "GL20",
+   "category": "global",
+   "query": "哪些售后场景需要联系人工处理？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.3969,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1863.9,
+   "top_sections": [
+    "售后手册 / 人工客服入口与时间",
+    "开票与配送 / 开票时效",
+    "售后手册 / 常见故障自查"
+   ]
+  },
+  {
+   "id": "PR01",
+   "category": "precise",
+   "query": "猫砂盆Pro单猫家庭废砂盒多久倒一次？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7051,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "4 至 5 天",
+    "3 至 5 天"
+   ],
+   "passed": true,
+   "latency_ms": 1983.9,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)"
+   ]
+  },
+  {
+   "id": "PR02",
+   "category": "precise",
+   "query": "猫砂盆Lite单猫多久倒一次废砂？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7023,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "5 至 7 天"
+   ],
+   "passed": true,
+   "latency_ms": 2078.1,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)"
+   ]
+  },
+  {
+   "id": "PR03",
+   "category": "precise",
+   "query": "猫砂盆Max多猫家庭多久倒一次？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7093,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "5 至 7 天"
+   ],
+   "passed": true,
+   "latency_ms": 2057.5,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)",
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)"
+   ]
+  },
+  {
+   "id": "PR04",
+   "category": "precise",
+   "query": "猫砂盆Pro适用体重上限是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7073,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "6kg",
+    "12kg"
+   ],
+   "passed": true,
+   "latency_ms": 1989.1,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Pro(型号 MH-LP100)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)",
+    "商品扩展目录 / 智能猫砂盆 双猫版(型号 MH-LP150)"
+   ]
+  },
+  {
+   "id": "PR05",
+   "category": "precise",
+   "query": "猫砂盆Max适用体重上限是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6947,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "8kg"
+   ],
+   "passed": true,
+   "latency_ms": 2140.2,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Max(型号 MH-LP200)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)",
+    "商品扩展目录 / 智能猫砂盆 双猫版(型号 MH-LP150)"
+   ]
+  },
+  {
+   "id": "PR06",
+   "category": "precise",
+   "query": "猫砂盆Lite适用体重上限是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7119,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "8kg"
+   ],
+   "passed": true,
+   "latency_ms": 2234.1,
+   "top_sections": [
+    "商品规格手册 / 智能猫砂盆 Lite(型号 MH-LP50)",
+    "商品扩展目录 / 智能猫砂盆 旗舰版(型号 MH-LP300)",
+    "商品扩展目录 / 智能猫砂盆 净味版(型号 MH-LP80)"
+   ]
+  },
+  {
+   "id": "PR07",
+   "category": "precise",
+   "query": "普通版自动饮水机滤芯多久换？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6569,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "3 周",
+    "4 周"
+   ],
+   "passed": true,
+   "latency_ms": 1999.5,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机(型号 MH-W20)",
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)"
+   ]
+  },
+  {
+   "id": "PR08",
+   "category": "precise",
+   "query": "饮水机Plus滤芯更换周期？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7529,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "2 周"
+   ],
+   "passed": true,
+   "latency_ms": 1999.3,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)",
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)",
+    "商品规格手册 / 自动饮水机(型号 MH-W20)"
+   ]
+  },
+  {
+   "id": "PR09",
+   "category": "precise",
+   "query": "饮水机Pro不锈钢滤芯多久换？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8032,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "3 周"
+   ],
+   "passed": true,
+   "latency_ms": 2111.4,
+   "top_sections": [
+    "商品规格手册 / 自动饮水机 Pro 不锈钢(型号 MH-W60)",
+    "商品扩展目录 / 自动饮水机 旗舰不锈钢版(型号 MH-W80)",
+    "商品规格手册 / 自动饮水机 Plus(型号 MH-W40)"
+   ]
+  },
+  {
+   "id": "PR10",
+   "category": "precise",
+   "query": "订单满多少元包邮？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7678,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1963.1,
+   "top_sections": [
+    "商品与购物 FAQ / 运费怎么算",
+    "开票与配送 / 运费与包邮",
+    "商品与购物 FAQ / 会员运费权益"
+   ]
+  },
+  {
+   "id": "PR11",
+   "category": "precise",
+   "query": "未满包邮门槛收多少基础运费？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7831,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "10 元"
+   ],
+   "passed": true,
+   "latency_ms": 2269.6,
+   "top_sections": [
+    "开票与配送 / 运费与包邮",
+    "商品与购物 FAQ / 会员运费权益",
+    "商品与购物 FAQ / 运费怎么算"
+   ]
+  },
+  {
+   "id": "PR12",
+   "category": "precise",
+   "query": "偏远地区附加运费是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "6 元"
+   ],
+   "passed": true,
+   "latency_ms": 2116.4,
+   "top_sections": [
+    "开票与配送 / 运费与包邮",
+    "商品与购物 FAQ / 运费怎么算",
+    "商品与购物 FAQ / 会员运费权益"
+   ]
+  },
+  {
+   "id": "PR13",
+   "category": "precise",
+   "query": "无理由退货的期限是多少天？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8032,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1999.9,
+   "top_sections": [
+    "退货退款政策 / 无理由退货 / 适用范围",
+    "商品与购物 FAQ / 退货政策是什么",
+    "商品扩展目录 / 扩展目录政策例外说明"
+   ]
+  },
+  {
+   "id": "PR14",
+   "category": "precise",
+   "query": "运输破损要在多少小时内上报？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8443,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2231.8,
+   "top_sections": [
+    "退货退款政策 / 运输破损处理",
+    "售后手册 / 常见问题处理时限",
+    "开票与配送 / 开票时效"
+   ]
+  },
+  {
+   "id": "PR15",
+   "category": "precise",
+   "query": "累计消费多少元起升银卡？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8303,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "5000"
+   ],
+   "passed": true,
+   "latency_ms": 2172.7,
+   "top_sections": [
+    "会员权益 / 会员等级",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "PR16",
+   "category": "precise",
+   "query": "累计消费多少元起升金卡？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8321,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [
+    "1000"
+   ],
+   "passed": true,
+   "latency_ms": 2008.9,
+   "top_sections": [
+    "会员权益 / 会员等级",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "PR17",
+   "category": "precise",
+   "query": "积分抵现金的比例是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.6776,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2174.4,
+   "top_sections": [
+    "会员权益 / 积分怎么用",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "PR18",
+   "category": "precise",
+   "query": "单笔订单积分最多能抵多少元？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.8747,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2142.8,
+   "top_sections": [
+    "会员权益 / 积分怎么用",
+    "商品与购物 FAQ / 会员等级与积分规则",
+    "会员权益 / 积分怎么攒"
+   ]
+  },
+  {
+   "id": "PR19",
+   "category": "precise",
+   "query": "电子发票申请通过后多久开出？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.7562,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 1905.0,
+   "top_sections": [
+    "开票与配送 / 开票时效",
+    "商品与购物 FAQ / 发票如何开具",
+    "商品与购物 FAQ / 发货时效多久"
+   ]
+  },
+  {
+   "id": "PR20",
+   "category": "precise",
+   "query": "金卡和银卡每月免运费次数分别是多少？",
+   "section_recall": 1.0,
+   "point_coverage": 1.0,
+   "confidence": 0.798,
+   "will_refuse": false,
+   "top1_fact_coverage": 1.0,
+   "attr_confused": false,
+   "distractors": [],
+   "passed": true,
+   "latency_ms": 2153.6,
+   "top_sections": [
+    "商品与购物 FAQ / 会员运费权益",
+    "会员权益 / 会员等级",
+    "售后手册 / 会员专属售后权益"
+   ]
+  }
+ ],
+ "memory_baseline": {
+  "user_id": "mem-eval-001",
+  "sessions": 6,
+  "questions": 25,
+  "by_capability": {
+   "information_extraction": {
+    "label": "信息抽取",
+    "n": 5,
+    "baseline_pass_rate": 0.0,
+    "status": "无记忆组件，待 P2 接入重跑"
+   },
+   "multi_session_reasoning": {
+    "label": "多会话推理",
+    "n": 5,
+    "baseline_pass_rate": 0.0,
+    "status": "无记忆组件，待 P2 接入重跑"
+   },
+   "temporal_reasoning": {
+    "label": "时间推理",
+    "n": 5,
+    "baseline_pass_rate": 0.0,
+    "status": "无记忆组件，待 P2 接入重跑"
+   },
+   "knowledge_update": {
+    "label": "知识更新",
+    "n": 5,
+    "baseline_pass_rate": 0.0,
+    "status": "无记忆组件，待 P2 接入重跑"
+   },
+   "abstention": {
+    "label": "弃答",
+    "n": 5,
+    "baseline_pass_rate": 0.0,
+    "status": "无记忆组件，待 P2 接入重跑"
+   }
+  }
+ },
+ "data_quality": [
+  {
+   "issue": "基础运费口径冲突",
+   "detail": "开票与配送/运费与包邮写 6 元；商品与购物 FAQ/运费怎么算、会员运费权益两处写 10 元。",
+   "impact": "精确属性题可能因命中不同 chunk 而给出冲突口径（见 PR11/PR12）。"
+  }
+ ]
+}

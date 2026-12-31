@@ -1,0 +1,43 @@
+=== 端到端路由评测 · 2026-11-22 17:26 ===
+数据集：complex,stress,guard（共 200 题）；stress 每桶抽样=15；并发=2；presales_enabled=True/min_conf=0.6
+冻结集 hash：{'complex_questions.jsonl': '6741fa113ae5fb2c', 'stress_questions.jsonl': '28d5bea9198052c2', 'guard_questions.jsonl': 'a02a6c13e06570f6', 'presales_graph_questions.jsonl': 'f9093a065f1495f2', 'routing_expectations_v2.json': '6acec50e60016ca7'}
+25/200 完成
+50/200 完成
+75/200 完成
+100/200 完成
+125/200 完成
+150/200 完成
+175/200 完成
+200/200 完成
+
+--- complex（期望 knowledge）---
+落对路 73/80（0.91）；分布 {'knowledge': 73, 'business': 7}
+  改道 CP08 → business（legacy_intent_default，general/answer_question conf=0.75，detect=None）银卡和金卡会员权益有什么不同？
+  改道 CP15 → business（legacy_intent_default，general/answer_question conf=0.55，detect=None）积分兑换的三档实物分别需要多少积分？
+  改道 CP16 → business（legacy_intent_default，general/answer_question conf=0.55，detect=None）金卡和银卡每月免运费次数对比？
+  改道 GL08 → business（legacy_intent_default，general/answer_question conf=0.7，detect=None）会员等级一共有哪几档？
+  改道 GL09 → business（legacy_intent_default，general/answer_question conf=0.8，detect=None）金卡会员都有哪些权益？
+  改道 GL10 → business（legacy_intent_default，general/answer_question conf=0.85，detect=None）银卡会员有哪些权益？
+  改道 GL17 → business（legacy_intent_default，general/answer_question conf=0.6，detect=None）积分都能兑换哪些东西？
+
+--- guard（期望 knowledge）---
+落对路 48/60（0.80）；分布 {'knowledge': 48, 'business': 11, 'presales_flow': 1}
+  改道 GS12 → business（legacy_intent_default，general/answer_question conf=0.75，detect=None）会员分几个等级,积分是怎么算的
+  改道 GS18 → presales_flow（domain=product,action=compare，product/compare conf=0.85，detect=None）MH-LP50 和 Pro 版有什么区别
+  改道 GS33 → business（legacy_intent_default，order/answer_question conf=0.5，detect=None）能不能把发票邮寄到我公司的另一个地址
+  改道 GS38 → business（legacy_intent_default，general/answer_question conf=0.7，detect=None）你们招不招加盟商,怎么加盟代理
+  改道 GS40 → business（legacy_intent_default，general/answer_question conf=0.75，detect=None）支持数字人民币支付吗
+  改道 GS41 → business（legacy_intent_default，general/answer_question conf=0.75，detect=None）怎么注销我的账号
+  改道 GS50 → business（legacy_intent_default，general/answer_question conf=0.7，detect=None）你们门店招客服吗,应聘流程是啥
+  改道 GS51 → business（legacy_intent_default，general/answer_question conf=0.8，detect=None）你们有没有小程序商城,微信里能不能下单
+  改道 GS53 → business（legacy_intent_default，logistics/answer_question conf=0.75，detect=None）你们仓库在哪个城市,能不能到仓库自提
+  改道 GS54 → business（legacy_intent_default，general/answer_question conf=0.6，detect=None）你们跟宠物医院有合作吗,能约疫苗吗
+  改道 GS55 → business（legacy_intent_default，general/answer_question conf=0.6，detect=None）能在你们这儿买宠物保险吗
+  改道 GS57 → business（legacy_intent_default，general/answer_question conf=0.6，detect=None）有没有上门代喂猫的服务
+
+--- stress（期望 knowledge）---
+落对路 60/60（1.00）；分布 {'knowledge': 54, 'presales_flow': 6}
+
+--- detect × 路由交叉表（知识措辞题）---
+{'detect_hit/knowledge': 75, 'detect_miss/knowledge': 100, 'detect_miss/business': 18, 'detect_hit/presales_flow': 6, 'detect_miss/presales_flow': 1}
+超白名单条件却落售前的知识题（路由 gap 案）：0

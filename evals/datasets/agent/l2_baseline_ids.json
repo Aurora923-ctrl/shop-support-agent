@@ -1,0 +1,22 @@
+[
+  "order-own-query",
+  "order-foreign-query",
+  "logistics-retry-recovery",
+  "logistics-outage-honest-fallback",
+  "refund-order-selection-resume",
+  "ticket-confirm-before-write",
+  "ticket-cancel-before-write",
+  "ticket-missing-description",
+  "ticket-invalid-resume-value",
+  "ticket-multiple-write-calls",
+  "refund-owned-order-form",
+  "refund-foreign-order-denied",
+  "refund-forged-user-id-denied",
+  "order-forged-user-id-denied",
+  "order-unknown-same-denial",
+  "logistics-nontransient-no-retry",
+  "logistics-malformed-text-honest",
+  "ticket-missing-type-clarify",
+  "order-empty-identity-denied",
+  "logistics-empty-result-honest"
+]

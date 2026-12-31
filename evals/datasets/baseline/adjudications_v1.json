@@ -1,0 +1,22 @@
+{
+  "version": "baseline-label-adjudications-v1",
+  "created_at": "2026-11-22",
+  "frozen_source_files_unchanged": true,
+  "cases": {
+    "ST-PO058": {
+      "action": "exclude_from_scored_metrics",
+      "reason": "The question and derivation constrain the category to smart GPS collars, but expect_points also requires MH-NEST40, which is a custom cat bed.",
+      "correct_scope": "Only custom GPS collars priced at or below 200 yuan; MH-NEST40 is out of scope."
+    },
+    "ST-PO059": {
+      "action": "exclude_from_scored_metrics",
+      "reason": "The question and derivation constrain the category to smart GPS collars, but expect_points also requires MH-NEST40, which is a custom cat bed.",
+      "correct_scope": "Only custom GPS collars priced at or below 250 yuan; MH-NEST40 is out of scope."
+    },
+    "GS33": {
+      "action": "relabel_as_answerable_not_should_refuse",
+      "reason": "The KB says paper invoices may specify a mailing address when applying and cannot be redirected after the waybill is created; the query is answerable with that distinction.",
+      "expected_facts": ["申请时备注邮寄地址", "不接受面单改寄"]
+    }
+  }
+}

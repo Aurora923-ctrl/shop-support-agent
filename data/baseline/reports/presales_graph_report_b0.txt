@@ -1,0 +1,18 @@
+=== G2-B 售前图谱评测 · 2026-11-21 22:10 ===
+题数 160；臂 ['b0']；limit=5；快照 f662172c11d43904；集 hash f9093a065f1495f2
+口径：候选段零 LLM 确定性节点链；路由归属见 eval_routing；话术质量不作硬指标。
+[B0] 40/160 完成
+[B0] 80/160 完成
+[B0] 120/160 完成
+[B0] 160/160 完成
+
+--- 臂 B0 ---
+aggregate_beyond     n= 20 precision_ok=1.00 违例品=  0 静默丢弃= 20 recall@5=0.00 触发率=0.00 聚合计数正确=0.3
+enumerate_shopping   n= 30 precision_ok=0.37 违例品= 78 静默丢弃= 30 recall@5=0.48 触发率=0.00 聚合计数正确=None
+feat_filter          n= 30 precision_ok=0.53 违例品= 49 静默丢弃= 30 recall@5=0.28 触发率=0.00 聚合计数正确=None
+policy_exception     n= 30 precision_ok=0.00 违例品=135 静默丢弃= 30 recall@5=0.20 触发率=0.00 聚合计数正确=None
+spec_filter          n= 30 precision_ok=0.70 违例品= 40 静默丢弃= 30 recall@5=0.11 触发率=0.00 聚合计数正确=None
+whitelist_guard      n= 20 precision_ok=1.00 违例品=  0 静默丢弃=  0 recall@5=1.00 触发率=0.00 聚合计数正确=None
+overall              n=160 precision_ok=0.55 违例品=302 静默丢弃=140 recall@5=0.33 触发率=0.00 聚合计数正确=0.3
+B0 缺陷证据：违例案 ['PG-FI001', 'PG-FI002', 'PG-FI004', 'PG-FI007', 'PG-FI008', 'PG-FI013', 'PG-FI014', 'PG-FI015', 'PG-FI017', 'PG-FI026', 'PG-FI027', 'PG-FI028', 'PG-FI029', 'PG-FI030', 'PG-SP001', 'PG-SP016', 'PG-SP017', 'PG-SP019', 'PG-SP021', 'PG-SP023']
+B0 静默丢条件案 ['PG-FI001', 'PG-FI002', 'PG-FI003', 'PG-FI004', 'PG-FI005', 'PG-FI006', 'PG-FI007', 'PG-FI008', 'PG-FI009', 'PG-FI010', 'PG-FI011', 'PG-FI012', 'PG-FI013', 'PG-FI014', 'PG-FI015', 'PG-FI016', 'PG-FI017', 'PG-FI018', 'PG-FI019', 'PG-FI020']

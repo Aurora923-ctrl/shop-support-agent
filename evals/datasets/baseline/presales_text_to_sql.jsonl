@@ -1,0 +1,6 @@
+{"id":"PSQL-001","query":"找价格不超过100元的猫砂盆","reference_sql":"SELECT p.product_id FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%' AND p.price <= 100 ORDER BY p.price ASC, p.product_id ASC LIMIT 5","kind":"products"}
+{"id":"PSQL-002","query":"找标准装猫砂盆，保修至少12个月","reference_sql":"SELECT p.product_id FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%' AND p.spec = '标准装' AND p.warranty_months >= 12 ORDER BY p.price ASC, p.product_id ASC LIMIT 5","kind":"products"}
+{"id":"PSQL-003","query":"找库存最多的猫砂盆，给我五款","reference_sql":"SELECT p.product_id FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%' ORDER BY p.stock DESC, p.product_id ASC LIMIT 5","kind":"products"}
+{"id":"PSQL-004","query":"有货的猫砂盆一共有几款","reference_sql":"SELECT COUNT(DISTINCT p.product_id) AS matched_count, COUNT(DISTINCT p.product_id) AS metric_value FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%'","kind":"aggregate","value":null}
+{"id":"PSQL-005","query":"有货猫砂盆平均价格是多少","reference_sql":"SELECT COUNT(DISTINCT p.product_id) AS matched_count, AVG(p.price) AS metric_value FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%'","kind":"aggregate","value":null}
+{"id":"PSQL-006","query":"找价格不超过1元的猫砂盆","reference_sql":"SELECT p.product_id FROM v_presales_products p WHERE p.name LIKE '%猫砂盆%' AND p.price <= 1 ORDER BY p.price ASC, p.product_id ASC LIMIT 5","kind":"products"}

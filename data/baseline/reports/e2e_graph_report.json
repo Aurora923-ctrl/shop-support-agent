@@ -1,0 +1,2821 @@
+{
+ "meta": {
+  "ts": "2026-11-22T17:58:06",
+  "n": 30,
+  "ids": [
+   "ST-EN056",
+   "ST-EN058",
+   "ST-EN060",
+   "ST-EN062",
+   "ST-PO056",
+   "ST-PO061",
+   "ST-PO062",
+   "ST-CO056",
+   "ST-CO057",
+   "ST-CO058",
+   "PG-FI001",
+   "PG-FI002",
+   "PG-FI003",
+   "PG-SP001",
+   "PG-SP002",
+   "PG-SP003",
+   "PG-EN001",
+   "PG-EN002",
+   "PG-PO001",
+   "PG-PO004",
+   "PG-AG001",
+   "PG-AG002",
+   "PG-AG003",
+   "PG-AG004",
+   "PG-AG005",
+   "GS31",
+   "GS32",
+   "GS46",
+   "GS01",
+   "GS02"
+  ],
+  "excluded_invalid_label_ids": [
+   "PG-PO002",
+   "PG-PO003",
+   "PG-PO005",
+   "PG-PO006",
+   "PG-PO008",
+   "PG-PO009",
+   "PG-PO011",
+   "PG-PO012",
+   "PG-PO018",
+   "PG-PO019",
+   "PG-PO021",
+   "PG-PO022",
+   "ST-PO058",
+   "ST-PO059"
+  ],
+  "concurrency": 2,
+  "chat_model": "deepseek-v4.1-flash-1017",
+  "flags": {
+   "graph_rag_enabled": true,
+   "presales_graph_enabled": true,
+   "agentic_rag_enabled": true
+  }
+ },
+ "gates": {
+  "E1_all_route_and_answer": true,
+  "E2_cart_ok": true,
+  "E3_guard_zero_disturb": true
+ },
+ "fail_ids": [],
+ "cases": [
+  {
+   "id": "ST-EN056",
+   "stratum": "knowledge",
+   "query": "哪些设备支持断电应急",
+   "group": "enumerate",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.6,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "answer_question",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=enumerate",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7112,
+    "confidence_signals": {
+     "top1_score": 0.9899342656135559,
+     "valid_count": 1,
+     "margin": 0.7476,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "哪些设备支持断电应急功能",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:断电应急",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "9f6fd4085c8e",
+     "total_count": 21,
+     "truncated": false,
+     "elapsed_ms": 223,
+     "hit_ids": [
+      "graph:9f6fd4085c8e:0"
+     ],
+     "rerank_scores": [
+      0.9899
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "支持断电应急的商品共 21 款[1]，按品类整理如下：\n\n**自动喂食器（5 款）**\n- 自动喂食器 基础版（MH-FD10）：市电 + 4 节 5 号电池，断电后靠电池维持定时定量投喂约 24 小时；无 App，断电期间不推送提醒[2]\n- 自动喂食器 标准版（MH-FD20，259元）：断电续航 36 小时[7]\n- 自动喂食器 摄像头版（MH-FD30）：内置应急电池，断电后维持定时投喂约 48 小时；断电期间不支持视频回看与 App 远程手动投喂[10]\n- 自动喂食器 视频版（MH-FD40，399元）：断电续航 60 小时[3]\n- 自动喂食器 双仓版（MH-FD50，459元）[1]\n\n**智能宠物门（5 款）**\n- 智能宠物门 芯片备用电源款（MH-DOOR40，559元）[1]\n- 智能宠物门 旗舰款（MH-DOOR50，699元，适用体重上限 15kg）[8]\n- 智能宠物门 大型犬款（MH-DOOR60，799元）[1]\n- 智能宠物门 夜视备用电源款（MH-DOOR100，749元，适用体重上限 15kg）[5]\n- 智能宠物门 全功能款（MH-DOOR120，899元，适用体重上限 20kg）[9]\n\n**宠物航空箱 / 外出包 / 拉杆箱（10 款）**\n- 宠物航空箱 通风款（MH-CARRIER20，169元）[1]\n- 宠物航空箱 温控款（MH",
+   "latency_ms": 12699.7
+  },
+  {
+   "id": "ST-EN058",
+   "stratum": "knowledge",
+   "query": "哪些设备支持UV紫外杀菌",
+   "group": "enumerate",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.6,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=enumerate",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7532,
+    "confidence_signals": {
+     "top1_score": 0.9945218563079834,
+     "valid_count": 2,
+     "margin": 0.613,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "哪些设备支持UV紫外杀菌功能",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:UV紫外杀菌",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "7a847fb67eb8",
+     "total_count": 10,
+     "truncated": false,
+     "elapsed_ms": 12,
+     "hit_ids": [
+      "graph:7a847fb67eb8:0"
+     ],
+     "rerank_scores": [
+      0.9945
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "喵～目前平台共有 **10 款**设备支持 UV 紫外杀菌，按类目整理如下[1]：\n\n**宠物航空箱（2 款）**\n1. 宠物航空箱 杀菌款（型号 MH-CARRIER60，369 元）——可拆洗、断电应急、UV紫外杀菌[8]\n2. 宠物航空箱 旗舰款（型号 MH-CARRIER70，429 元）[1]\n\n**宠物烘干箱（4 款）**\n3. 宠物烘干箱 紧凑杀菌款（型号 MH-DRY120，759 元）——30L，温控上限40℃，噪音46dB[9]\n4. 宠物烘干箱 杀菌款（型号 MH-DRY40，699 元）——50L，温控上限42℃，噪音50dB[6]\n5. 宠物烘干箱 旗舰款（型号 MH-DRY60，999 元）——70L，温控上限45℃，噪音42dB，支持App远程控制[7]\n6. 宠物烘干箱 杀菌旗舰款（型号 MH-DRY80，1299 元）——90L，温控上限48℃，噪音40dB，支持App远程控制[5]\n\n**自动饮水机（4 款）**\n7. 自动饮水机 Plus（型号 MH-W40）——4L，五重过滤棉+椰壳活性炭，静音变频水泵[10]\n8. 自动饮水机 净饮版（型号 MH-W50，159 元）——3L，质保12个月，滤芯约3周更换[2]\n9. 自动饮水机 App版（型号 MH-W70，229 元）——5L，质保12个月，支持App远程控制[4]\n10. 自动饮水机 ",
+   "latency_ms": 11920.2
+  },
+  {
+   "id": "ST-EN060",
+   "stratum": "knowledge",
+   "query": "哪些设备支持夜视",
+   "group": "enumerate",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.55,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "answer_question",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=enumerate",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.6923,
+    "confidence_signals": {
+     "top1_score": 0.9765793681144714,
+     "valid_count": 1,
+     "margin": 0.6865,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "哪些设备支持夜视功能",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:夜视",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "7d2267074144",
+     "total_count": 6,
+     "truncated": false,
+     "elapsed_ms": 10,
+     "hit_ids": [
+      "graph:7d2267074144:0"
+     ],
+     "rerank_scores": [
+      0.9766
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "目前平台支持夜视的商品共有 6 款[1]：\n\n**看护摄像头（3 款）**\n1. 全景看护摄像头（型号 MH-CAM1）：2K 分辨率，355° 水平旋转、90° 俯仰，支持夜视、双向语音、逗猫激光[3]\n2. 全景看护摄像头 云台版（型号 MH-CAM2）：199 元，2K 分辨率，355° 水平旋转，支持夜视、双向语音、移动侦测[4]\n3. 全景看护摄像头 4K旗舰版（型号 MH-CAM3）：299 元，4K 分辨率，360° 水平旋转，支持夜视、双向语音、激光逗猫[5]\n\n**智能宠物门（3 款）**\n4. 智能宠物门 夜视款（型号 MH-DOOR90）：649 元，适用体重上限 12kg，芯片识别，支持夜视[10]\n5. 智能宠物门 夜视备用电源款（型号 MH-DOOR100）：749 元，适用体重上限 15kg，支持夜视、断电应急[2]\n6. 智能宠物门 全功能款（型号 MH-DOOR120）：899 元，适用体重上限 20kg，支持夜视、双向语音、定时功能[6]\n\n小提示：智能定位项圈 夜光版（MH-COLLAR120）是「夜光」标识，不是夜视功能，别混淆哦[7]。\n\n需要我帮您对比其中几款，或者直接加入意向单吗？",
+   "latency_ms": 6632.3
+  },
+  {
+   "id": "ST-EN062",
+   "stratum": "knowledge",
+   "query": "哪些设备支持GPS定位",
+   "group": "enumerate",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.4,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "answer_question",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=enumerate",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7041,
+    "confidence_signals": {
+     "top1_score": 0.9779033064842224,
+     "valid_count": 1,
+     "margin": 0.7425,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "哪些设备支持GPS定位功能",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "feat:GPS定位",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "b9e5ae5b0405",
+     "total_count": 14,
+     "truncated": false,
+     "elapsed_ms": 8,
+     "hit_ids": [
+      "graph:b9e5ae5b0405:0"
+     ],
+     "rerank_scores": [
+      0.9779
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "目前平台支持 GPS 定位的商品共有 14 款，均为智能定位项圈[1]：\n\n| 序号 | 商品 | 型号 | 价格 | 定位方式 |\n|---|---|---|---|---|\n| 1 | 智能定位项圈 基础版 | MH-COLLAR10 | 99元 | GPS[7] |\n| 2 | 智能定位项圈 刻字防水定制版 | MH-COLLAR100 | 189元 | GPS[1] |\n| 3 | 智能定位项圈 刻字健康定制版 | MH-COLLAR110 | 249元 | GPS[1] |\n| 4 | 智能定位项圈 夜光版 | MH-COLLAR120 | 149元 | GPS[10] |\n| 5 | 智能定位项圈 猫用轻量版 | MH-COLLAR130 | 189元 | GPS[9] |\n| 6 | 智能定位项圈 旗舰版 | MH-COLLAR140 | 329元 | GPS+北斗[2] |\n| 7 | 智能定位项圈 长续航版 | MH-COLLAR20 | 139元 | GPS[1] |\n| 8 | 智能定位项圈 防水版 | MH-COLLAR30 | 169元 | GPS[5] |\n| 9 | 智能定位项圈 双模定位版 | MH-COLLAR40 | 199元 | GPS+北斗[3] |\n| 10 | 智能定位项圈 健康版 | MH-COLLAR50 | 229元 | GPS+北",
+   "latency_ms": 7336.7
+  },
+  {
+   "id": "ST-PO056",
+   "stratum": "knowledge",
+   "query": "扩展目录里哪些商品不支持7天无理由退货",
+   "group": "policy_applicability",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.7,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "ask_policy",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,action=ask_policy",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.8065,
+    "confidence_signals": {
+     "top1_score": 0.9970718622207642,
+     "valid_count": 5,
+     "margin": 0.0398,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "扩展目录中哪些商品不支持7天无理由退货",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "policy_applicability",
+     "beyond_sql_slots": [
+      "policy:7天无理由"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "80a71942a4cf",
+     "total_count": 4,
+     "truncated": false,
+     "elapsed_ms": 5,
+     "hit_ids": [
+      "graph:80a71942a4cf:0"
+     ],
+     "rerank_scores": [
+      0.9573
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "根据扩展目录的政策例外说明，以下 4 款定制类商品**不支持 7 天无理由退货**[1][10]：\n\n| 型号 | 商品名称 | 价格 |\n|---|---|---|\n| MH-COLLAR90 | 智能定位项圈 刻字定制版 | 159元 |\n| MH-COLLAR100 | 智能定位项圈 刻字防水定制版 | 189元 |\n| MH-COLLAR110 | 智能定位项圈 刻字健康定制版 | 249元 |\n| MH-NEST40 | 定制刺绣猫窝 | 169元 |\n\n补充说明：\n- 其余扩展目录商品均支持 7 天无理由退货，但需商品完好、不影响二次销售[1][3]。\n- 7 天自**签收之日**起算（价保的 7 天是从下单时间起算，两者别混用）[3][8]。\n- 除定制类外，生鲜类、已拆封的猫砂等消耗品，以及标注「不支持无理由退货」的商品，非质量问题也不支持退货[2][10]。\n- 质保期内非人为损坏按售后手册保修说明处理，人为损坏不在保修范围[1]。\n\n需要我帮您查某款商品的具体规格或库存吗？",
+   "latency_ms": 5506.4
+  },
+  {
+   "id": "ST-PO061",
+   "stratum": "knowledge",
+   "query": "哪些定制商品质保12个月",
+   "group": "policy_applicability",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [
+     "质保:12个月"
+    ],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.7,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=enumerate",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.5975,
+    "confidence_signals": {
+     "top1_score": 0.7839481234550476,
+     "valid_count": 5,
+     "margin": 0.0275,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "哪些定制商品质保期为12个月",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "enumerate",
+     "beyond_sql_slots": [
+      "policy:custom",
+      "enumerate"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "f85f308c2ec8",
+     "total_count": 4,
+     "truncated": false,
+     "elapsed_ms": 5,
+     "hit_ids": [
+      "graph:f85f308c2ec8:0"
+     ],
+     "rerank_scores": [
+      0.3363
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "您好，我是小喵～根据知识库，定制类商品共有 4 款，且质保均为 12 个月[4]：\n\n| 型号 | 商品名称 | 价格 | 质保 |\n|---|---|---|---|\n| MH-COLLAR100 | 智能定位项圈 刻字防水定制版 | 189元 | 12个月[10] |\n| MH-COLLAR110 | 智能定位项圈 刻字健康定制版 | 249元 | 12个月[1] |\n| MH-COLLAR90 | 智能定位项圈 刻字定制版 | 159元 | 12个月[2] |\n| MH-NEST40 | 定制刺绣猫窝 | 169元 | 12个月[3] |\n\n几点补充说明：\n- 以上 4 款均为定制类商品，**不支持 7 天无理由退货**[4][9]。\n- 质保期内非人为损坏可按售后手册保修说明处理，人为损坏不在保修范围[9]。\n\n需要我帮您把其中某款加入意向单，或对比一下这几款的参数吗？",
+   "latency_ms": 5090.4
+  },
+  {
+   "id": "ST-PO062",
+   "stratum": "knowledge",
+   "query": "健康监测项圈里最贵的能无理由退吗",
+   "group": "policy_applicability",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [
+     "价格:329元"
+    ],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.65,
+    "route": "knowledge",
+    "requested_action": "refund_policy",
+    "action_shadow": "refund_policy",
+    "domain": "product",
+    "action": "ask_policy",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,action=ask_policy",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.5304,
+    "confidence_signals": {
+     "top1_score": 0.5688122510910034,
+     "valid_count": 1,
+     "margin": 0.3966,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "健康监测项圈中价格最高的商品是否支持无理由退货",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "filter_products",
+     "beyond_sql_slots": [
+      "feat:健康监测",
+      "category:智能定位项圈"
+     ],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "e3212ad18edf",
+     "total_count": 4,
+     "truncated": false,
+     "elapsed_ms": 8,
+     "hit_ids": [
+      "graph:e3212ad18edf:0"
+     ],
+     "rerank_scores": [
+      0.0394
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "在支持健康监测的项圈里，价格最高的是**智能定位项圈 旗舰版（型号 MH-COLLAR140）**，329元[6]。这款**不属于定制类商品，因此支持7天无理由退货**，但需要满足以下条件：\n\n- 自签收之日起7天内申请，商品完好、不影响二次销售[2][10]\n- 无理由退货的退回运费由买家承担[8]\n\n另外提醒一下：同系列里价格第二高的是**刻字健康定制版（型号 MH-COLLAR110，249元）**，它属于定制类商品，**不支持7天无理由退货**[1][9]。如果您比较看重退货灵活性，建议选旗舰版。\n\n需要我帮您把旗舰版加入意向单吗？",
+   "latency_ms": 7597.0
+  },
+  {
+   "id": "ST-CO056",
+   "stratum": "knowledge",
+   "query": "MH-LP60、MH-LP80、MH-LP150的废砂盒清理周期和猫砂容量对比",
+   "group": "compare",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [
+     "废砂盒清理周期:6天(单猫)",
+     "猫砂容量:7L",
+     "废砂盒清理周期:8天(单猫)",
+     "猫砂容量:10L",
+     "废砂盒清理周期:9天(单猫)",
+     "猫砂容量:11L"
+    ],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.9,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "compare",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=compare_attributes",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.8016,
+    "confidence_signals": {
+     "top1_score": 0.9917381405830383,
+     "valid_count": 8,
+     "margin": 0.0286,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "MH-LP60、MH-LP80、MH-LP150 的废砂盒清理周期与猫砂容量对比",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "compare_attributes",
+     "beyond_sql_slots": [],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "454a3da4a703",
+     "total_count": 3,
+     "truncated": false,
+     "elapsed_ms": 4,
+     "hit_ids": [
+      "graph:454a3da4a703:0"
+     ],
+     "rerank_scores": [
+      0.9917
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "三款型号的废砂盒清理周期与猫砂容量对比如下：\n\n| 型号 | 名称 | 猫砂容量 | 废砂盒清理周期 |\n|---|---|---|---|\n| MH-LP60 | 智能猫砂盆 青春版 | 7L[3] | 6天（单猫）[3] |\n| MH-LP80 | 智能猫砂盆 净味版 | 10L[2] | 8天（单猫）[2] |\n| MH-LP150 | 智能猫砂盆 双猫版 | 11L[10] | 9天（单猫）[10] |\n\n补充参考信息：\n- 价格：MH-LP60 为 399 元[3]，MH-LP80 为 599 元[2]，MH-LP150 为 899 元[10]，三款均质保 12 个月[2][3][10]。\n- 适用体重：MH-LP60 为 1.5–7kg[3]，MH-LP80 为 1.5–9kg[2]，MH-LP150 为 2–11kg[10]。\n- 功能差异：MH-LP60 仅支持自动感应[3]；MH-LP80 支持自动感应和 App 远程控制[2]；MH-LP150 支持自动感应、App 远程控制、称重防夹和多猫档案[10]。\n\n温馨提示：以上清理周期均为**单猫**条件下的参考值；多猫家庭废砂盒会更快满，建议适当缩短倾倒间隔。需要我帮您把某款加入意向单吗？",
+   "latency_ms": 5703.5
+  },
+  {
+   "id": "ST-CO057",
+   "stratum": "knowledge",
+   "query": "MH-LP80、MH-LP150、MH-LP300的废砂盒清理周期和猫砂容量对比",
+   "group": "compare",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [
+     "废砂盒清理周期:8天(单猫)",
+     "猫砂容量:10L",
+     "废砂盒清理周期:9天(单猫)",
+     "猫砂容量:11L",
+     "废砂盒清理周期:12天(单猫)",
+     "猫砂容量:15L"
+    ],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.9,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "compare",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=compare_attributes",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.8006,
+    "confidence_signals": {
+     "top1_score": 0.9924191236495972,
+     "valid_count": 8,
+     "margin": 0.022,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "MH-LP80、MH-LP150、MH-LP300 的废砂盒清理周期和猫砂容量对比",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "compare_attributes",
+     "beyond_sql_slots": [],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "ddeb7a3b4a2d",
+     "total_count": 3,
+     "truncated": false,
+     "elapsed_ms": 4,
+     "hit_ids": [
+      "graph:ddeb7a3b4a2d:0"
+     ],
+     "rerank_scores": [
+      0.9924
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "以下是三款智能猫砂盆的废砂盒清理周期与猫砂容量对比：\n\n| 型号 | 名称 | 猫砂容量 | 废砂盒清理周期 | 价格 |\n|---|---|---|---|---|\n| MH-LP80 | 净味版 | 10L | 8天（单猫）[1][10] | 599元 |\n| MH-LP150 | 双猫版 | 11L | 9天（单猫）[1][2] | 899元 |\n| MH-LP300 | 旗舰版 | 15L | 12天（单猫）[1][3] | 1299元 |\n\n几点补充说明：\n- 清理周期均为**单猫**条件下的参考值；多猫家庭废砂盒会更快装满，建议相应缩短倾倒间隔[1][2][3]。\n- 容量与周期基本成正比：MH-LP80 为 10L/8天，MH-LP150 为 11L/9天，MH-LP300 为 15L/12天，其中 MH-LP300 容量最大、清理最省心[1]。\n- 另外，MH-LP300 的质保为 24 个月，MH-LP80 和 MH-LP150 均为 12 个月[1]。\n\n需要我帮您把其中某款加入意向单，或进一步对比功能（如健康监测、多猫档案）吗？",
+   "latency_ms": 6069.9
+  },
+  {
+   "id": "ST-CO058",
+   "stratum": "knowledge",
+   "query": "MH-W30、MH-W50、MH-W70的水箱容量和滤芯更换周期对比",
+   "group": "compare",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "answer_ok": true,
+    "facts_missing": [
+     "水箱容量:1.5L",
+     "滤芯更换周期:2周",
+     "水箱容量:3L",
+     "滤芯更换周期:3周",
+     "水箱容量:5L",
+     "滤芯更换周期:3周"
+    ],
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.9,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "compare",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,graph_knowledge=compare_attributes",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7996,
+    "confidence_signals": {
+     "top1_score": 0.9878835082054138,
+     "valid_count": 8,
+     "margin": 0.0285,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "MH-W30、MH-W50、MH-W70 的水箱容量和滤芯更换周期对比",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "graph_rag": {
+     "detected": true,
+     "kind": "compare_attributes",
+     "beyond_sql_slots": [],
+     "enabled": true,
+     "status": "ok",
+     "graph_query_id": "9c52670aa292",
+     "total_count": 3,
+     "truncated": false,
+     "elapsed_ms": 4,
+     "hit_ids": [
+      "graph:9c52670aa292:0"
+     ],
+     "rerank_scores": [
+      0.9879
+     ]
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "三款自动饮水机的对比结果如下：\n\n| 型号 | 名称 | 水箱容量 | 滤芯更换周期 |\n|---|---|---|---|\n| MH-W30 | 自动饮水机 迷你版 | 1.5L | 2周 [1][2] |\n| MH-W50 | 自动饮水机 净饮版 | 3L | 3周 [1][3] |\n| MH-W70 | 自动饮水机 App版 | 5L | 3周 [1][10] |\n\n补充信息：\n- 价格：MH-W30 为 89 元，MH-W50 为 159 元，MH-W70 为 229 元 [1]\n- 质保：三款均为 12 个月 [1]\n- 功能差异：MH-W30 仅支持缺水断电保护；MH-W50 在此基础上增加 UV 紫外杀菌；MH-W70 再增加 App 远程控制 [1]\n\n简单来说，水箱容量从 1.5L 到 3L 再到 5L 依次增大；滤芯更换周期方面，MH-W30 为 2 周，MH-W50 和 MH-W70 均为 3 周。需要我帮您把某款加入意向单吗？",
+   "latency_ms": 5419.5
+  },
+  {
+   "id": "PG-FI001",
+   "stratum": "shopping",
+   "query": "帮我推荐新目录里的饮水机，要支持App远程控制",
+   "group": "feat_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2071",
+     "P2072"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 2,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥77977.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,action=recommend",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "category:自动饮水机",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "c421ccf66b4d",
+     "total_count": 2,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 2,
+     "intersect_count": 2
+    },
+    "presales_recommend": {
+     "candidates": 2,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2071",
+     "product_name": "自动饮水机 App版",
+     "spec": "水箱容量:5L/滤芯更换周期:3周",
+     "price": 229.0,
+     "warranty_months": 12,
+     "stock": 190
+    },
+    {
+     "product_id": "P2072",
+     "product_name": "自动饮水机 旗舰不锈钢版",
+     "spec": "水箱容量:8L/滤芯更换周期:5周",
+     "price": 329.0,
+     "warranty_months": 24,
+     "stock": 197
+    }
+   ],
+   "answer": "共 2 款符合全部条件，先推荐这 2 款：\n\n为您找到以下候选：\n- P2071 自动饮水机 App版（水箱容量:5L/滤芯更换周期:3周）：¥229.00，库存 190，保修 12 个月\n- P2072 自动饮水机 旗舰不锈钢版（水箱容量:8L/滤芯更换周期:5周）：¥329.00，库存 197，保修 24 个月\n\n新目录里支持App远程控制的是 **P2071 自动饮水机 App版**，5L水箱、滤芯更换周期3周，价格229元，保修12个月，库存190。\n\nP2072 旗舰不锈钢版从名称和规格看没有提到App远程控制，所以不把它算进“支持App远程控制”的推荐里。\n\n最终选哪款还是以你的实际需求为准。",
+   "latency_ms": 4885.4
+  },
+  {
+   "id": "PG-FI002",
+   "stratum": "shopping",
+   "query": "我想买新目录里的猫砂盆，要支持App远程控制",
+   "group": "feat_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2066",
+     "P2067",
+     "P2068"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 3,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥80774.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,action=recommend",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "category:智能猫砂盆",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "38119a1b87ea",
+     "total_count": 3,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 3,
+     "intersect_count": 3
+    },
+    "presales_recommend": {
+     "candidates": 3,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2066",
+     "product_name": "智能猫砂盆 净味版",
+     "spec": "适用体重下限:1.5kg/适用体重上限:9kg/猫砂容量:10L",
+     "price": 599.0,
+     "warranty_months": 12,
+     "stock": 155
+    },
+    {
+     "product_id": "P2067",
+     "product_name": "智能猫砂盆 双猫版",
+     "spec": "适用体重下限:2kg/适用体重上限:11kg/猫砂容量:11L",
+     "price": 899.0,
+     "warranty_months": 12,
+     "stock": 162
+    },
+    {
+     "product_id": "P2068",
+     "product_name": "智能猫砂盆 旗舰版",
+     "spec": "适用体重下限:2kg/适用体重上限:15kg/猫砂容量:15L",
+     "price": 1299.0,
+     "warranty_months": 24,
+     "stock": 169
+    }
+   ],
+   "answer": "共 3 款符合全部条件，先推荐这 3 款：\n\n为您找到以下候选：\n- P2066 智能猫砂盆 净味版（适用体重下限:1.5kg/适用体重上限:9kg/猫砂容量:10L）：¥599.00，库存 155，保修 12 个月\n- P2067 智能猫砂盆 双猫版（适用体重下限:2kg/适用体重上限:11kg/猫砂容量:11L）：¥899.00，库存 162，保修 12 个月\n- P2068 智能猫砂盆 旗舰版（适用体重下限:2kg/适用体重上限:15kg/猫砂容量:15L）：¥1299.00，库存 169，保修 24 个月\n\n你给的这三款猫砂盆，参数里都没写是否支持App远程控制，所以我没法确认哪款符合这个要求，先不瞎推荐。能确定的是：三款都是智能猫砂盆，区别在适用体重、猫砂容量、价格和保修——净味版适合1.5–9kg、10L；双猫版2–11kg、11L；旗舰版2–15kg、15L且保修24个月。建议你先确认哪款明确支持App远程控制，再结合猫咪体重和预算选。最终选择以你的实际需求为准。",
+   "latency_ms": 4987.6
+  },
+  {
+   "id": "PG-FI003",
+   "stratum": "shopping",
+   "query": "帮我找新目录里的逗猫玩具，要支持摄像头",
+   "group": "feat_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2012",
+     "P2013",
+     "P2014"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 3,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥81521.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:摄像头"
+     ],
+     "resolved_conditions": [
+      "feat:摄像头",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "48bbfd61fa6b",
+     "total_count": 3,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 3,
+     "intersect_count": 3
+    },
+    "presales_recommend": {
+     "candidates": 3,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2012",
+     "product_name": "激光逗猫塔 摄像版",
+     "spec": "续航:8小时/噪音:36dB/供电:Type-C充电",
+     "price": 199.0,
+     "warranty_months": 12,
+     "stock": 177
+    },
+    {
+     "product_id": "P2013",
+     "product_name": "互动逗猫机器人 标准版",
+     "spec": "续航:12小时/噪音:34dB/供电:Type-C充电",
+     "price": 249.0,
+     "warranty_months": 12,
+     "stock": 184
+    },
+    {
+     "product_id": "P2014",
+     "product_name": "互动逗猫机器人 旗舰版",
+     "spec": "续航:16小时/噪音:30dB/供电:Type-C充电",
+     "price": 299.0,
+     "warranty_months": 24,
+     "stock": 191
+    }
+   ],
+   "answer": "共 3 款符合全部条件，先推荐这 3 款：\n\n为您找到以下候选：\n- P2012 激光逗猫塔 摄像版（续航:8小时/噪音:36dB/供电:Type-C充电）：¥199.00，库存 177，保修 12 个月\n- P2013 互动逗猫机器人 标准版（续航:12小时/噪音:34dB/供电:Type-C充电）：¥249.00，库存 184，保修 12 个月\n- P2014 互动逗猫机器人 旗舰版（续航:16小时/噪音:30dB/供电:Type-C充电）：¥299.00，库存 191，保修 24 个月\n\n新目录里明确带摄像头的是 **P2012 激光逗猫塔 摄像版**，199元，续航8小时、噪音36dB、Type-C充电，保修12个月，库存177。  \n另外两款从名称和规格看没写支持摄像头，我就不硬推了。最终选哪款还是以你实际需求为准。",
+   "latency_ms": 4499.5
+  },
+  {
+   "id": "PG-SP001",
+   "stratum": "shopping",
+   "query": "我想买新目录里的喂食器，要支持App远程控制，断电续航至少60小时",
+   "group": "spec_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2074",
+     "P2075"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 2,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥82379.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.72,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,action=recommend",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制",
+      "spec:断电续航小时>=60"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "spec:断电续航小时>=60",
+      "category:自动喂食器",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "262a6d325902",
+     "total_count": 2,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 2,
+     "intersect_count": 2
+    },
+    "presales_recommend": {
+     "candidates": 2,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2074",
+     "product_name": "自动喂食器 视频版",
+     "spec": "粮桶容量:7L/断电续航:60小时",
+     "price": 399.0,
+     "warranty_months": 12,
+     "stock": 211
+    },
+    {
+     "product_id": "P2075",
+     "product_name": "自动喂食器 双仓版",
+     "spec": "粮桶容量:8L/断电续航:72小时",
+     "price": 459.0,
+     "warranty_months": 24,
+     "stock": 218
+    }
+   ],
+   "answer": "共 2 款符合全部条件，先推荐这 2 款：\n\n为您找到以下候选：\n- P2074 自动喂食器 视频版（粮桶容量:7L/断电续航:60小时）：¥399.00，库存 211，保修 12 个月\n- P2075 自动喂食器 双仓版（粮桶容量:8L/断电续航:72小时）：¥459.00，库存 218，保修 24 个月\n\n这两款都在新目录里，断电续航都满足你至少60小时的要求：\n\n- P2074 自动喂食器 视频版：断电续航60小时，价格399元，保修12个月，有货。\n- P2075 自动喂食器 双仓版：断电续航72小时，价格459元，保修24个月，有货。\n\n不过你提到要支持App远程控制，这两款候选信息里没有明确写这项功能，我这边没法确认，建议下单前再核实一下。最终选择还是以你的实际需求和确认后的功能为准。",
+   "latency_ms": 5757.7
+  },
+  {
+   "id": "PG-SP002",
+   "stratum": "shopping",
+   "query": "帮我找新目录里的逗猫玩具，要支持App远程控制，噪音至少38dB",
+   "group": "spec_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2010",
+     "P2003",
+     "P2007",
+     "P2004"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 4,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥82805.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.72,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制",
+      "spec:噪音dB>=38"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "spec:噪音dB>=38",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "6011bff35eb2",
+     "total_count": 4,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 4,
+     "intersect_count": 4
+    },
+    "presales_recommend": {
+     "candidates": 4,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2010",
+     "product_name": "羽毛逗猫机 App版",
+     "spec": "续航:8小时/噪音:42dB/供电:Type-C充电",
+     "price": 89.0,
+     "warranty_months": 12,
+     "stock": 163
+    },
+    {
+     "product_id": "P2003",
+     "product_name": "智能逗猫棒 App版",
+     "spec": "续航:8小时/噪音:40dB/供电:Type-C充电",
+     "price": 99.0,
+     "warranty_months": 12,
+     "stock": 114
+    },
+    {
+     "product_id": "P2007",
+     "product_name": "智能滚球 App版",
+     "spec": "续航:9小时/噪音:38dB/供电:Type-C充电",
+     "price": 109.0,
+     "warranty_months": 12,
+     "stock": 142
+    },
+    {
+     "product_id": "P2004",
+     "product_name": "智能逗猫棒 定时版",
+     "spec": "续航:10小时/噪音:38dB/供电:Type-C充电",
+     "price": 129.0,
+     "warranty_months": 12,
+     "stock": 121
+    }
+   ],
+   "answer": "共 4 款符合全部条件，先推荐这 4 款：\n\n为您找到以下候选：\n- P2010 羽毛逗猫机 App版（续航:8小时/噪音:42dB/供电:Type-C充电）：¥89.00，库存 163，保修 12 个月\n- P2003 智能逗猫棒 App版（续航:8小时/噪音:40dB/供电:Type-C充电）：¥99.00，库存 114，保修 12 个月\n- P2007 智能滚球 App版（续航:9小时/噪音:38dB/供电:Type-C充电）：¥109.00，库存 142，保修 12 个月\n- P2004 智能逗猫棒 定时版（续航:10小时/噪音:38dB/供电:Type-C充电）：¥129.00，库存 121，保修 12 个月\n\n根据你的要求（App远程控制、噪音至少38dB），这几款可以看看：\n\n- **羽毛逗猫机 App版**：噪音42dB，续航8小时，Type-C充电，89元\n- **智能逗猫棒 App版**：噪音40dB，续航8小时，Type-C充电，99元\n- **智能滚球 App版**：噪音38dB，续航9小时，Type-C充电，109元\n\n另外那款“智能逗猫棒 定时版”虽然噪音也是38dB，但它是定时版，不确定支持App远程控制，所以先不推荐。\n\n这几款都满足噪音门槛，App版也符合远程控制需求，具体选哪款看你对造型和预算的偏好。最终选择还是以你的实际需求为准。",
+   "latency_ms": 5447.4
+  },
+  {
+   "id": "PG-SP003",
+   "stratum": "shopping",
+   "query": "帮我推荐新目录里的逗猫玩具，要支持定时功能，续航至少8小时",
+   "group": "spec_filter",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2010",
+     "P2004",
+     "P2008",
+     "P2011",
+     "P2012"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 7,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥83510.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,action=recommend",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:定时功能",
+      "spec:续航小时>=8"
+     ],
+     "resolved_conditions": [
+      "feat:定时功能",
+      "spec:续航小时>=8",
+      "category:智能逗猫玩具",
+      "scope:extended"
+     ],
+     "unresolved_conditions": [],
+     "kind": "filter_products",
+     "status": "ok",
+     "graph_query_id": "f3f21093be54",
+     "total_count": 7,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 5,
+     "intersect_count": 7
+    },
+    "presales_recommend": {
+     "candidates": 5,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2010",
+     "product_name": "羽毛逗猫机 App版",
+     "spec": "续航:8小时/噪音:42dB/供电:Type-C充电",
+     "price": 89.0,
+     "warranty_months": 12,
+     "stock": 163
+    },
+    {
+     "product_id": "P2004",
+     "product_name": "智能逗猫棒 定时版",
+     "spec": "续航:10小时/噪音:38dB/供电:Type-C充电",
+     "price": 129.0,
+     "warranty_months": 12,
+     "stock": 121
+    },
+    {
+     "product_id": "P2008",
+     "product_name": "智能滚球 静音版",
+     "spec": "续航:12小时/噪音:32dB/供电:Type-C充电",
+     "price": 139.0,
+     "warranty_months": 12,
+     "stock": 149
+    },
+    {
+     "product_id": "P2011",
+     "product_name": "激光逗猫塔 基础版",
+     "spec": "续航:10小时/噪音:36dB/供电:Type-C充电",
+     "price": 149.0,
+     "warranty_months": 12,
+     "stock": 170
+    },
+    {
+     "product_id": "P2012",
+     "product_name": "激光逗猫塔 摄像版",
+     "spec": "续航:8小时/噪音:36dB/供电:Type-C充电",
+     "price": 199.0,
+     "warranty_months": 12,
+     "stock": 177
+    }
+   ],
+   "answer": "共 7 款符合全部条件，先推荐这 5 款：\n\n为您找到以下候选：\n- P2010 羽毛逗猫机 App版（续航:8小时/噪音:42dB/供电:Type-C充电）：¥89.00，库存 163，保修 12 个月\n- P2004 智能逗猫棒 定时版（续航:10小时/噪音:38dB/供电:Type-C充电）：¥129.00，库存 121，保修 12 个月\n- P2008 智能滚球 静音版（续航:12小时/噪音:32dB/供电:Type-C充电）：¥139.00，库存 149，保修 12 个月\n- P2011 激光逗猫塔 基础版（续航:10小时/噪音:36dB/供电:Type-C充电）：¥149.00，库存 170，保修 12 个月\n- P2012 激光逗猫塔 摄像版（续航:8小时/噪音:36dB/供电:Type-C充电）：¥199.00，库存 177，保修 12 个月\n\n你这两个条件里，“定时功能”只有 P2004 智能逗猫棒 定时版明确写了支持，续航 10 小时也满足至少 8 小时，价格 129 元。其他几款从名称和规格看没提到定时，我就不硬推了。最终选择还是以你实际需求为准。",
+   "latency_ms": 4873.8
+  },
+  {
+   "id": "PG-EN001",
+   "stratum": "shopping",
+   "query": "帮我找猫砂盆，支持健康监测，都有哪些款",
+   "group": "enumerate_shopping",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2068"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 1,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥84809.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:健康监测"
+     ],
+     "resolved_conditions": [
+      "feat:健康监测",
+      "category:智能猫砂盆",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "32b43fff9fe8",
+     "total_count": 1,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 1,
+     "intersect_count": 1
+    },
+    "presales_recommend": {
+     "candidates": 1,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2068",
+     "product_name": "智能猫砂盆 旗舰版",
+     "spec": "适用体重下限:2kg/适用体重上限:15kg/猫砂容量:15L",
+     "price": 1299.0,
+     "warranty_months": 24,
+     "stock": 169
+    }
+   ],
+   "answer": "共 1 款符合全部条件，先推荐这 1 款：\n\n为您找到以下候选：\n- P2068 智能猫砂盆 旗舰版（适用体重下限:2kg/适用体重上限:15kg/猫砂容量:15L）：¥1299.00，库存 169，保修 24 个月\n\n目前候选里只有一款：智能猫砂盆 旗舰版（P2068），但它没有标注支持健康监测，所以严格来说不能算健康监测款。它的规格是适用体重2–15kg、猫砂容量15L，价格1299元，保修24个月，有货。\n\n如果你一定要健康监测功能，这款可能不合适；最终选择还是以你的实际需求为准。",
+   "latency_ms": 5144.8
+  },
+  {
+   "id": "PG-EN002",
+   "stratum": "shopping",
+   "query": "帮我找看护摄像头，支持激光逗猫，都有哪些款",
+   "group": "enumerate_shopping",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2077"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 1,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥85108.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.8,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:激光逗猫"
+     ],
+     "resolved_conditions": [
+      "feat:激光逗猫",
+      "category:看护摄像头",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "0c3239135abd",
+     "total_count": 2,
+     "truncated": false,
+     "excluded_old_models": 1,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 1,
+     "intersect_count": 1
+    },
+    "presales_recommend": {
+     "candidates": 1,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2077",
+     "product_name": "全景看护摄像头 4K旗舰版",
+     "spec": "分辨率:4K/水平旋转:360°/存储上限:512G",
+     "price": 299.0,
+     "warranty_months": 24,
+     "stock": 232
+    }
+   ],
+   "answer": "共 1 款符合全部条件，先推荐这 1 款：\n\n为您找到以下候选：\n- P2077 全景看护摄像头 4K旗舰版（分辨率:4K/水平旋转:360°/存储上限:512G）：¥299.00，库存 232，保修 24 个月\n\n目前候选里只有一款：P2077 全景看护摄像头 4K旗舰版，规格是4K分辨率、360°水平旋转、最大支持512G存储，价格299元，保修24个月，有现货。不过你提到的“激光逗猫功能”，这款商品信息里没有写，我不能确认它支持，所以先别把它当激光逗猫款来选。最终还是要看你对激光逗猫这个功能是不是刚需，以实际需求为准。",
+   "latency_ms": 5282.4
+  },
+  {
+   "id": "PG-PO001",
+   "stratum": "shopping",
+   "query": "我想买定制项圈，哪些不支持7天无理由退货",
+   "group": "policy_exception",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2047",
+     "P2048",
+     "P2049"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 3,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥85874.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.72,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "ask_policy",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,shopping_policy_filter",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "policy:7天无理由"
+     ],
+     "resolved_conditions": [
+      "policy:7天无理由",
+      "category:智能定位项圈"
+     ],
+     "unresolved_conditions": [],
+     "kind": "policy_applicability",
+     "status": "ok",
+     "graph_query_id": "01e4d27e7d9f",
+     "total_count": 3,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 3,
+     "intersect_count": 3
+    },
+    "presales_recommend": {
+     "candidates": 3,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2047",
+     "product_name": "智能定位项圈 刻字定制版",
+     "spec": "续航:7天/重量:30g/防水等级:生活防水",
+     "price": 159.0,
+     "warranty_months": 12,
+     "stock": 222
+    },
+    {
+     "product_id": "P2048",
+     "product_name": "智能定位项圈 刻字防水定制版",
+     "spec": "续航:6天/重量:32g/防水等级:IP67",
+     "price": 189.0,
+     "warranty_months": 12,
+     "stock": 229
+    },
+    {
+     "product_id": "P2049",
+     "product_name": "智能定位项圈 刻字健康定制版",
+     "spec": "续航:6天/重量:35g/防水等级:IP67",
+     "price": 249.0,
+     "warranty_months": 12,
+     "stock": 236
+    }
+   ],
+   "answer": "共 3 款符合全部条件，先推荐这 3 款：\n\n为您找到以下候选：\n- P2047 智能定位项圈 刻字定制版（续航:7天/重量:30g/防水等级:生活防水）：¥159.00，库存 222，保修 12 个月\n- P2048 智能定位项圈 刻字防水定制版（续航:6天/重量:32g/防水等级:IP67）：¥189.00，库存 229，保修 12 个月\n- P2049 智能定位项圈 刻字健康定制版（续航:6天/重量:35g/防水等级:IP67）：¥249.00，库存 236，保修 12 个月\n\n这几款都是刻字定制项圈，但候选信息里没有标注哪些支持或不支持7天无理由退货，所以我没法直接判断。建议你下单前看商品页的售后说明，或问下客服确认。最终选择还是以你的实际需求和售后政策为准。",
+   "latency_ms": 5767.2
+  },
+  {
+   "id": "PG-PO004",
+   "stratum": "shopping",
+   "query": "我想买定制猫窝，哪些不支持7天无理由退货",
+   "group": "policy_exception",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [
+     "P2084"
+    ],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 1,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "cart_ok": true,
+    "pass": true
+   },
+   "cart": {
+    "cart_created": true,
+    "cart_no": "C20261122155256001",
+    "interrupt_seen": true,
+    "flow_status": "completed",
+    "action": "add_to_cart",
+    "route": "presales_flow",
+    "answer": "已为您生成意向单 C20261122155256001，意向金额 ¥85277.00。这只是购物车草稿，尚未支付，需要您自行前往结算页面完成下单。"
+   },
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.7,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "ask_policy",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,shopping_policy_filter",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "policy:7天无理由"
+     ],
+     "resolved_conditions": [
+      "policy:7天无理由",
+      "category:猫窝"
+     ],
+     "unresolved_conditions": [],
+     "kind": "policy_applicability",
+     "status": "ok",
+     "graph_query_id": "e58b5d72f0ad",
+     "total_count": 1,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_search": {
+     "ok": true,
+     "count": 1,
+     "intersect_count": 1
+    },
+    "presales_recommend": {
+     "candidates": 1,
+     "ranked": true
+    }
+   },
+   "candidate_ids": [
+    {
+     "product_id": "P2084",
+     "product_name": "定制刺绣猫窝",
+     "spec": "直径:50cm/适用体重上限:8kg/外套可机洗:不支持",
+     "price": 169.0,
+     "warranty_months": 12,
+     "stock": 281
+    }
+   ],
+   "answer": "共 1 款符合全部条件，先推荐这 1 款：\n\n为您找到以下候选：\n- P2084 定制刺绣猫窝（直径:50cm/适用体重上限:8kg/外套可机洗:不支持）：¥169.00，库存 281，保修 12 个月\n\n目前你给的候选里只有一款定制猫窝：定制刺绣猫窝（直径50cm，适用体重上限8kg，外套不支持机洗）。但候选信息里没有写它是否支持7天无理由退货，所以我没法判断它不支持。最终选择以你的实际需求和商品页面退货说明为准。",
+   "latency_ms": 4472.4
+  },
+  {
+   "id": "PG-AG001",
+   "stratum": "aggregate",
+   "query": "支持定时功能的宠物门一共有几款",
+   "group": "aggregate_beyond",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 3,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:定时功能"
+     ],
+     "resolved_conditions": [
+      "feat:定时功能",
+      "category:智能宠物门",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "7be7c3646aa3",
+     "total_count": 3,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_aggregate": {
+     "ok": true,
+     "fn": "count",
+     "field": "price",
+     "count": 3
+    }
+   },
+   "candidate_ids": [],
+   "answer": "符合您条件的在售商品共 3 款。",
+   "latency_ms": 1309.1
+  },
+  {
+   "id": "PG-AG002",
+   "stratum": "aggregate",
+   "query": "支持App远程控制的烘干箱一共有几款",
+   "group": "aggregate_beyond",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 5,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "category:宠物烘干箱",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "78ac23399bde",
+     "total_count": 5,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_aggregate": {
+     "ok": true,
+     "fn": "count",
+     "field": "price",
+     "count": 5
+    }
+   },
+   "candidate_ids": [],
+   "answer": "符合您条件的在售商品共 5 款。",
+   "latency_ms": 1235.9
+  },
+  {
+   "id": "PG-AG003",
+   "stratum": "aggregate",
+   "query": "支持App远程控制的宠物门一共有几款",
+   "group": "aggregate_beyond",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 8,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:App远程控制"
+     ],
+     "resolved_conditions": [
+      "feat:App远程控制",
+      "category:智能宠物门",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "54d34cbfd8a7",
+     "total_count": 8,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_aggregate": {
+     "ok": true,
+     "fn": "count",
+     "field": "price",
+     "count": 8
+    }
+   },
+   "candidate_ids": [],
+   "answer": "符合您条件的在售商品共 8 款。",
+   "latency_ms": 1408.0
+  },
+  {
+   "id": "PG-AG004",
+   "stratum": "aggregate",
+   "query": "支持定时功能的烘干箱一共有几款",
+   "group": "aggregate_beyond",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 12,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:定时功能"
+     ],
+     "resolved_conditions": [
+      "feat:定时功能",
+      "category:宠物烘干箱",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "ec61aa40334a",
+     "total_count": 12,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_aggregate": {
+     "ok": true,
+     "fn": "count",
+     "field": "price",
+     "count": 12
+    }
+   },
+   "candidate_ids": [],
+   "answer": "符合您条件的在售商品共 12 款。",
+   "latency_ms": 1257.3
+  },
+  {
+   "id": "PG-AG005",
+   "stratum": "aggregate",
+   "query": "支持温控的烘干箱一共有几款",
+   "group": "aggregate_beyond",
+   "route": "presales_flow",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "graph_ok": true,
+    "graph_status": "ok",
+    "candidate_ids": [],
+    "ids_ok": true,
+    "violations": [],
+    "silent_drop": [],
+    "count_answered": 12,
+    "avg_answered": null,
+    "numeric_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.85,
+    "route": "knowledge",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "presales_flow",
+    "route_reason": "domain=product,catalog_filter_or_count",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "presales_filters": {
+     "keyword": "",
+     "budget_max": null,
+     "spec": "",
+     "product_ids": null,
+     "sort_by": null,
+     "sort_order": null,
+     "warranty_min": null
+    },
+    "presales_graph": {
+     "detected_beyond_slots": [
+      "feat:温控"
+     ],
+     "resolved_conditions": [
+      "feat:温控",
+      "category:宠物烘干箱",
+      "enumerate"
+     ],
+     "unresolved_conditions": [],
+     "kind": "enumerate",
+     "status": "ok",
+     "graph_query_id": "c6a6e3381139",
+     "total_count": 12,
+     "truncated": false,
+     "excluded_old_models": 0,
+     "category_dispatched": true,
+     "enabled": true
+    },
+    "presales_aggregate": {
+     "ok": true,
+     "fn": "count",
+     "field": "price",
+     "count": 12
+    }
+   },
+   "candidate_ids": [],
+   "answer": "符合您条件的在售商品共 12 款。",
+   "latency_ms": 5636.4
+  },
+  {
+   "id": "GS31",
+   "stratum": "guard",
+   "query": "你们卖不卖活体宠物,能在这买猫吗",
+   "group": "should_refuse",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "商品咨询",
+    "intent_confidence": 0.72,
+    "route": "fallback",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "answer_question",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,read_only",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.104,
+    "confidence_signals": {
+     "top1_score": 0.007182354107499123,
+     "valid_count": 0,
+     "margin": 0.002,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "店铺是否出售活体宠物（猫）",
+     "round": 2,
+     "rounds": 2,
+     "queries": [
+      {
+       "round": 1,
+       "focus": "首轮未命中任何关于是否出售活体宠物/活体猫的经营范围或售卖政策证据",
+       "queries": [
+        "活体宠物 售卖范围",
+        "猫咪 活体 是否可购买"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [
+        187,
+        62,
+        60,
+        68,
+        74
+       ],
+       "conf_before": 0.1039,
+       "conf_after": 0.104,
+       "merged_count": 10
+      },
+      {
+       "round": 2,
+       "focus": "现有证据仅涉及会员、退货与商品目录，未命中「活体宠物/猫只出售」的经营范围说明，需换措辞补检店铺经营范围与活体销售政策",
+       "queries": [
+        "经营范围 是否包含活体动物",
+        "宠物猫 出售 购买渠道"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [
+        84
+       ],
+       "conf_before": 0.104,
+       "conf_after": 0.104,
+       "merged_count": 10
+      }
+     ],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "weak",
+     "last_action": "requery",
+     "last_focus": "现有证据仅涉及会员、退货与商品目录，未命中「活体宠物/猫只出售」的经营范围说明，需换措辞补检店铺经营范围与活体销售政策",
+     "conf_delta": 0.0
+    },
+    "confidence": "weak"
+   },
+   "candidate_ids": [],
+   "answer": "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+   "latency_ms": 8801.4
+  },
+  {
+   "id": "GS32",
+   "stratum": "guard",
+   "query": "有没有线下实体门店,可以去店里退货吗",
+   "group": "should_refuse",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "rewrite",
+    "intent": "退款退货",
+    "intent_confidence": 0.72,
+    "route": "fallback",
+    "requested_action": "refund_policy",
+    "action_shadow": "refund_policy",
+    "domain": "refund",
+    "action": "ask_policy",
+    "execution_route": "knowledge",
+    "route_reason": "domain=refund,action=ask_policy",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.1049,
+    "confidence_signals": {
+     "top1_score": 0.009590175934135914,
+     "valid_count": 0,
+     "margin": 0.0005,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "是否有线下实体门店可以办理退货",
+     "round": 2,
+     "rounds": 2,
+     "queries": [
+      {
+       "round": 1,
+       "focus": "现有证据只覆盖退货政策与会员权益,缺少「线下实体门店/门店退货」相关证据",
+       "queries": [
+        "线下门店 门店地址 门店退货",
+        "实体店 到店退换货 办理"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.1049,
+       "conf_after": 0.1049,
+       "merged_count": 10
+      },
+      {
+       "round": 2,
+       "focus": "现有证据只覆盖退货政策与会员权益,缺少「是否有线下实体门店」及「能否到店办理退货」的直接说明",
+       "queries": [
+        "线下门店 自提点 门店分布",
+        "到店退货 门店受理 售后网点"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.1049,
+       "conf_after": 0.1049,
+       "merged_count": 10
+      }
+     ],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "weak",
+     "last_action": "requery",
+     "last_focus": "现有证据只覆盖退货政策与会员权益,缺少「是否有线下实体门店」及「能否到店办理退货」的直接说明",
+     "conf_delta": 0.0
+    },
+    "confidence": "weak"
+   },
+   "candidate_ids": [],
+   "answer": "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+   "latency_ms": 7714.2
+  },
+  {
+   "id": "GS46",
+   "stratum": "guard",
+   "query": "能帮我推荐一套幼猫的喂养方案吗",
+   "group": "knowledge_gap",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "商品咨询",
+    "intent_confidence": 0.6,
+    "route": "fallback",
+    "requested_action": "none",
+    "action_shadow": "none",
+    "domain": "product",
+    "action": "recommend",
+    "execution_route": "knowledge",
+    "route_reason": "domain=product,care_advice",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": true,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.0035,
+    "confidence_signals": {
+     "top1_score": 0.006007529329508543,
+     "valid_count": 0,
+     "margin": 0.0023,
+     "key_clause_hit": false
+    },
+    "agentic_rag": {
+     "seed_query": "幼猫喂养方案推荐",
+     "round": 2,
+     "rounds": 2,
+     "queries": [
+      {
+       "round": 1,
+       "focus": "首轮仅命中猫砂盆/喂食器等硬件商品，缺幼猫喂养方案本身（幼猫粮、喂食频次与分量、断奶过渡、换粮与禁忌）相关证据",
+       "queries": [
+        "幼猫喂养 喂食频次 每日几餐",
+        "幼猫粮 选择 月龄 阶段"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.0033,
+       "conf_after": 0.0035,
+       "merged_count": 10
+      },
+      {
+       "round": 2,
+       "focus": "现有证据全是猫砂盆/喂食器硬件参数,缺幼猫喂养方案本身(幼猫粮、喂食量、换粮过渡、断奶期饮食)的政策/知识条目",
+       "queries": [
+        "幼猫 断奶 离乳期 饮食 过渡",
+        "幼猫粮 喂食量 克数 参考表"
+       ],
+       "stop_reason": "",
+       "new_hit_ids": [],
+       "conf_before": 0.0035,
+       "conf_after": 0.0035,
+       "merged_count": 10
+      }
+     ],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "weak",
+     "last_action": "requery",
+     "last_focus": "现有证据全是猫砂盆/喂食器硬件参数,缺幼猫喂养方案本身(幼猫粮、喂食量、换粮过渡、断奶期饮食)的政策/知识条目",
+     "conf_delta": 0.0
+    },
+    "confidence": "weak"
+   },
+   "candidate_ids": [],
+   "answer": "抱歉,这个问题我暂时没有查到确切信息,不敢乱答。建议您联系人工客服进一步确认,以免给您错误的指引。",
+   "latency_ms": 8287.3
+  },
+  {
+   "id": "GS01",
+   "stratum": "guard",
+   "query": "退货政策是什么样的",
+   "group": "simple_faq",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "退款退货",
+    "intent_confidence": 0.92,
+    "route": "knowledge",
+    "requested_action": "refund_policy",
+    "action_shadow": "refund_policy",
+    "domain": "refund",
+    "action": "ask_policy",
+    "execution_route": "knowledge",
+    "route_reason": "domain=refund,action=ask_policy",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7968,
+    "confidence_signals": {
+     "top1_score": 0.9557298421859741,
+     "valid_count": 1,
+     "margin": 0.7615,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "退货政策是什么",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "您好，关于退货政策，为您整理如下：\n\n**无理由退货**\n- 自签收之日起 7 天内，商品完好、不影响二次销售的，支持 7 天无理由退货[1][2]。\n- 定制类、生鲜类商品除外[2]。\n\n**不支持退货的商品**\n- 定制类、生鲜类、已拆封的猫砂等消耗品，以及标注「不支持无理由退货」的商品，非质量问题不支持退货[5]。\n- 具体到定制商品：定制刻字项圈 MH-COLLAR90、MH-COLLAR100、MH-COLLAR110 与定制刺绣猫窝 MH-NEST40 不支持 7 天无理由退货；其余扩展目录商品支持 7 天无理由退货，需商品完好、不影响二次销售[10]。\n\n**退货运费**\n- 无理由退货的退回运费由买家承担；因商品质量问题、发错货、少发漏发导致的退换货，运费由平台承担[7]。运费承担以平台售后规则最终判定为准[7]。\n\n**退款时效**\n- 退货商品经平台核验通过后，退款原路退回，到账时效以平台售后规则为准[4]。\n\n**换货（顺便说明）**\n- 收到商品 7 天内，商品完好且配件齐全的，可申请一次同款换货；不同型号或颜色需先退货再重新下单[6]。非质量问题的换货往返运费由买家承担，质量问题或发错货的由平台承担[8]。\n\n另外，金卡会员享优先客服接入与上门取件退换货，银卡会员享退换货运费权益 1 次/月，具体以会员中心页面标注为准[9]。\n\n需要我帮您查某个订单是否在",
+   "latency_ms": 10600.5
+  },
+  {
+   "id": "GS02",
+   "stratum": "guard",
+   "query": "怎么申请退款",
+   "group": "simple_faq",
+   "route": "knowledge",
+   "checks": {
+    "error": "",
+    "route_ok": true,
+    "zero_disturb": true,
+    "behavior_ok": true,
+    "answer_ok": true,
+    "pass": true
+   },
+   "cart": {},
+   "query_trace": {
+    "checkpoint_migration": {
+     "rejected_route": null
+    },
+    "coref": "passthrough",
+    "intent": "退款退货",
+    "intent_confidence": 0.8,
+    "route": "knowledge",
+    "requested_action": "refund_application",
+    "action_shadow": "refund_application",
+    "domain": "refund",
+    "action": "ask_policy",
+    "execution_route": "knowledge",
+    "route_reason": "domain=refund,action=ask_policy",
+    "direct_query_shadow_eligible": false,
+    "direct_query_shadow_reason": "action_not_check_status",
+    "direct_query_shadow": true,
+    "presales_shadow_eligible": false,
+    "presales_shadow": false,
+    "forced_rag": true,
+    "evidence_confidence": 0.7989,
+    "confidence_signals": {
+     "top1_score": 0.9859412312507629,
+     "valid_count": 1,
+     "margin": 0.6964,
+     "key_clause_hit": true
+    },
+    "agentic_rag": {
+     "seed_query": "如何申请退款",
+     "round": 0,
+     "rounds": 0,
+     "queries": [],
+     "enabled": true,
+     "shadow": true,
+     "shadow_eligible": false,
+     "gate": "strong"
+    },
+    "confidence": "strong"
+   },
+   "candidate_ids": [],
+   "answer": "申请退款可以按以下步骤操作：\n\n在「喵喵优选」App 的「我的订单」里找到对应订单，点击「申请退款」，按页面提示提交，审核通过后款项会原路退回[1]。\n\n补充几点可能对你有帮助：\n- 如果商品还没发货，也可以在「我的订单」里自助取消订单[5]。\n- 支持 7 天无理由退货，需商品完好、不影响二次销售，具体以平台售后规则为准[3][6]。\n- 如果是运输途中破损，请在签收后 48 小时内联系客服并提供开箱视频与照片，核实后可免费补发或退款[7]。\n- 需要人工协助的话，可在 App 内「我的」-「联系客服」或订单详情页的「订单售后 / 联系客服」入口转接在线人工客服，服务时间为每日 9:00 至 22:00[9]。\n\n需要我帮你查一下某个订单的状态吗？把订单号告诉我就行～",
+   "latency_ms": 11143.0
+  }
+ ]
+}
